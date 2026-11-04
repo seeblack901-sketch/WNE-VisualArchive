@@ -278,6 +278,46 @@ def test_gallery_sql_contains_no_offset():
     code = "\n".join(lines)
 
     assert "OFFSET" not in code.upper(), "gallery SQL must not use OFFSET"
-    # The cursor predicate is what makes it keyset.
-    assert "created_at < ?" in code
+    # The cursor predicate is what makes it keyset: a comparison against the
+    # composite sort key, not a row offset.
+    assert "SORT_KEY" in code
     assert "LIMIT ?" in code.upper()
+
+
+def test_gallery_orders_by_quality_not_insertion():
+    """The operator's complaint was 'lowest quality images first'.
+
+    The gallery must rank photographs before video posters and sharp images
+    before soft ones, not by insertion order.
+    """
+    source = (ROOT / "app.py").read_text(encoding="utf-8")
+    start = source.index("def gallery(")
+    end = source.index("@app.get(", start + 10)
+    block = source[start:end]
+    assert "ORDER BY \"+SORT_KEY" in block
+    # Photographs lead; posters are excluded from the default gallery.
+    assert "media_type!='video'" in block
+
+
+def test_gallery_default_excludes_video_posters(client):
+    """Video posters are 180x134 thumbnails. They must not lead the grid."""
+    r = client.get("/api/gallery?limit=100")
+    assert r.status_code == 200
+    for item in r.json()["items"]:
+        assert item["media_type"] != "video"
+
+
+def test_gallery_video_lane_is_reachable(client):
+    """The posters still exist, in their own lane."""
+    r = client.get("/api/gallery?limit=50&media_type=video")
+    assert r.status_code == 200
+    for item in r.json()["items"]:
+        assert item["media_type"] == "video"
+
+
+def test_gallery_quality_order_is_descending(client):
+    """Sharp and large images come first."""
+    r = client.get("/api/gallery?limit=30")
+    assert r.status_code == 200
+    widths = [i["width"] or 0 for i in r.json()["items"]]
+    assert widths == sorted(widths, reverse=True)
