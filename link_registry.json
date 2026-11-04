@@ -1,0 +1,569 @@
+{
+  "schema": "wne.link-registry.v1",
+  "checked_at": "2026-11-02",
+  "health_meaning": {
+    "live": "Resolved to a working page at the last check.",
+    "bot_blocked": "Refuses scripted agents but is reachable in a normal browser. Not a dead link.",
+    "unknown": "Local or not yet verified."
+  },
+  "sources": {
+    "nara-catalog": {
+      "name": "National Archives Catalog",
+      "url": "https://catalog.archives.gov/",
+      "focus": "Federal photographs, investigations, audiovisual records",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://catalog.archives.gov/search?q="
+    },
+    "nara-jfk": {
+      "name": "National Archives JFK Records",
+      "url": "https://www.archives.gov/research/jfk/available-online",
+      "focus": "Warren Commission, FBI, Secret Service and HSCA material",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.archives.gov/research/jfk/available-online?q="
+    },
+    "nara-2025": {
+      "name": "National Archives 2025 JFK Releases",
+      "url": "https://www.archives.gov/research/jfk/release-2025",
+      "focus": "Newer FBI documents, photographs, audio and video",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": null
+    },
+    "nara-api": {
+      "name": "National Archives Catalog API v2",
+      "url": "https://catalog.archives.gov/api/v2/records/search",
+      "focus": "Machine-readable NARA catalog records",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://catalog.archives.gov/api/v2/records/search?q="
+    },
+    "loc": {
+      "name": "Library of Congress",
+      "url": "https://www.loc.gov/",
+      "focus": "Historical photographs, films, newspapers, high-resolution TIFFs",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.loc.gov/search/?q="
+    },
+    "loc-pictures": {
+      "name": "Library of Congress Prints & Photographs",
+      "url": "https://www.loc.gov/pictures/",
+      "focus": "Archival and editorial photography collections",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.loc.gov/pictures/?q="
+    },
+    "loc-maps": {
+      "name": "Library of Congress Maps",
+      "url": "https://www.loc.gov/maps/",
+      "focus": "Historical maps and architectural drawings",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.loc.gov/maps/?q="
+    },
+    "loc-press": {
+      "name": "Library of Congress Digital Collections",
+      "url": "https://www.loc.gov/collections/",
+      "focus": "Political cartoons, artwork and newspaper photography",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.loc.gov/collections/?q="
+    },
+    "commons": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/",
+      "focus": "Reusable photographs, maps and some video",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search="
+    },
+    "commons-dealey": {
+      "name": "Wikimedia Commons - Dealey Plaza",
+      "url": "https://commons.wikimedia.org/wiki/Category:Dealey_Plaza",
+      "focus": "Modern and historical Dealey Plaza imagery",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://commons.wikimedia.org/w/index.php?search="
+    },
+    "internetarchive": {
+      "name": "Internet Archive",
+      "url": "https://archive.org/",
+      "focus": "Newsreels, public-domain film, recorded television",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://archive.org/search?query="
+    },
+    "aic": {
+      "name": "Art Institute of Chicago",
+      "url": "https://www.artic.edu/",
+      "focus": "Open-access artworks and images",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.artic.edu/artworks?query="
+    },
+    "cleveland": {
+      "name": "Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/",
+      "focus": "Open-access collection images",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.clevelandart.org/art?query="
+    },
+    "europeana": {
+      "name": "Europeana",
+      "url": "https://www.europeana.eu/en/search",
+      "focus": "European photographic and film collections",
+      "mode": "key_required",
+      "health": "bot_blocked",
+      "search_url": "https://www.europeana.eu/en/search?query="
+    },
+    "smithsonian": {
+      "name": "Smithsonian Open Access",
+      "url": "https://www.si.edu/openaccess",
+      "focus": "Museum objects, photographs and 3D models",
+      "mode": "key_required",
+      "health": "bot_blocked",
+      "search_url": "https://www.si.edu/es/search/collection-images?edan_q="
+    },
+    "si-3d": {
+      "name": "Smithsonian 3D",
+      "url": "https://3d.si.edu/",
+      "focus": "Photogrammetry and 3D models of historic sites",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": null
+    },
+    "nypl": {
+      "name": "NYPL Digital Collections",
+      "url": "https://digitalcollections.nypl.org/",
+      "focus": "Photographs, prints and moving image",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://digitalcollections.nypl.org/search/index?keywords="
+    },
+    "schomburg": {
+      "name": "Schomburg Center",
+      "url": "https://www.nypl.org/research/schomburg",
+      "focus": "Black history, Malcolm X and civil-rights material",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.nypl.org/research/schomburg?search="
+    },
+    "fbi-vault": {
+      "name": "FBI Vault",
+      "url": "https://vault.fbi.gov/",
+      "focus": "Investigative records and image exhibits",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://vault.fbi.gov/search?SearchableText="
+    },
+    "navy": {
+      "name": "Naval History and Heritage Command",
+      "url": "https://www.history.navy.mil/",
+      "focus": "Navy photography, USS Liberty and USS Cole material",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.history.navy.mil/search.html?q="
+    },
+    "dvids": {
+      "name": "DVIDS",
+      "url": "https://www.dvidshub.net/",
+      "focus": "Defense imagery and video",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.dvidshub.net/search?q="
+    },
+    "sixth-floor": {
+      "name": "Sixth Floor Museum",
+      "url": "https://www.jfk.org/?s=",
+      "focus": "Eyewitness films, home movies, oral histories and Dallas imagery",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.jfk.org/?s="
+    },
+    "sixth-floor-emuseum": {
+      "name": "Sixth Floor Museum Digital Collections",
+      "url": "https://emuseum.jfk.org/collections",
+      "focus": "Phil Willis slides and Bronson collection",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://emuseum.jfk.org/collections?search="
+    },
+    "portal-texas": {
+      "name": "Portal to Texas History",
+      "url": "https://texashistory.unt.edu/explore/collections/jfkdp/",
+      "focus": "Dallas Police JFK collection and regional archives",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://texashistory.unt.edu/search/?q="
+    },
+    "tsl": {
+      "name": "Texas State Library and Archives Commission",
+      "url": "https://www.tsl.texas.gov/",
+      "focus": "Texas government records and natural-resources datasets",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.tsl.texas.gov/search?q="
+    },
+    "dallas-city-hall": {
+      "name": "Dallas City Hall",
+      "url": "https://dallascityhall.com/",
+      "focus": "Municipal records and city archives",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://dallascityhall.com/Pages/default.aspx?q="
+    },
+    "ferrell": {
+      "name": "Mary Ferrell Foundation",
+      "url": "https://www.maryferrell.org/",
+      "focus": "Warren Commission, HSCA and intelligence documents",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.maryferrell.org/search/?q="
+    },
+    "aarc": {
+      "name": "Assassination Archives & Research Center",
+      "url": "https://www.aarclibrary.org/",
+      "focus": "Investigative reference collections and hearing transcripts",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://aarclibrary.org/search?q="
+    },
+    "history-matters": {
+      "name": "History Matters",
+      "url": "https://www.history-matters.com/",
+      "focus": "Commission exhibits and historical research",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.history-matters.com/?s="
+    },
+    "jfklibrary": {
+      "name": "JFK Presidential Library",
+      "url": "https://www.jfklibrary.org/",
+      "focus": "Presidency, White House and official Kennedy photography",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.jfklibrary.org/search?q="
+    },
+    "king-center": {
+      "name": "The King Center",
+      "url": "https://thekingcenter.org/",
+      "focus": "MLK photography, documents and recordings",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://thekingcenter.org/?s="
+    },
+    "king-institute": {
+      "name": "King Institute",
+      "url": "https://kinginstitute.stanford.edu/",
+      "focus": "Speeches, chronology and source documents",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://kinginstitute.stanford.edu/?s="
+    },
+    "nli": {
+      "name": "National Library of Israel",
+      "url": "https://www.nli.org.il/en",
+      "focus": "1940s Palestine, statehood and newspapers",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.nli.org.il/en/search?query="
+    },
+    "un-library": {
+      "name": "United Nations Digital Library",
+      "url": "https://digitallibrary.un.org/",
+      "focus": "UN documents, photographs and records",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://digitallibrary.un.org/search?ln=en&p="
+    },
+    "unispal": {
+      "name": "UNISPAL Records",
+      "url": "https://unispal.un.org/",
+      "focus": "Palestine question records and Bernadotte files",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://unispal.un.org/search?q="
+    },
+    "iwm": {
+      "name": "Imperial War Museums",
+      "url": "https://www.iwm.org.uk/collections",
+      "focus": "British Mandate, King David Hotel and war photography",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.iwm.org.uk/collections/search?query="
+    },
+    "pathe": {
+      "name": "British Pathé",
+      "url": "https://www.britishpathe.com/",
+      "focus": "Newsreels and archival footage, licence required",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.britishpathe.com/search/?searchQuery="
+    },
+    "cspan": {
+      "name": "C-SPAN",
+      "url": "https://www.c-span.org/",
+      "focus": "Hearings, hearings video and political broadcasts",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.c-span.org/search/?searchtype=Videos&query="
+    },
+    "ap-archive": {
+      "name": "AP Archive",
+      "url": "https://www.aparchive.com/",
+      "focus": "Historic news footage and stills, licence required",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.aparchive.com/search?query="
+    },
+    "ap-images": {
+      "name": "AP Images",
+      "url": "https://www.apimages.com/",
+      "focus": "Editorial photographs and contemporary coverage",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.apimages.com/search?query="
+    },
+    "getty": {
+      "name": "Getty Images",
+      "url": "https://www.gettyimages.com/",
+      "focus": "Editorial and anniversary photography, licence required",
+      "mode": "catalog_link",
+      "health": "bot_blocked",
+      "search_url": "https://www.gettyimages.com/photos/"
+    },
+    "smu": {
+      "name": "SMU Digital Collections",
+      "url": "https://www.smu.edu/libraries/digitalcollections",
+      "focus": "Historic Dallas architecture, streets and city photography",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.smu.edu/libraries/digitalcollections?q="
+    },
+    "digitalcommonwealth": {
+      "name": "Digital Commonwealth",
+      "url": "https://www.digitalcommonwealth.org/",
+      "focus": "Kennedy-era and New England press photography",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.digitalcommonwealth.org/search?search_field=all_fields&q="
+    },
+    "flickr-commons": {
+      "name": "Flickr Commons",
+      "url": "https://www.flickr.com/commons",
+      "focus": "Institutional historical photography, rights vary",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.flickr.com/search/?text="
+    },
+    "cyark": {
+      "name": "CyArk",
+      "url": "https://www.cyark.org/",
+      "focus": "High-resolution cultural heritage imagery",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.cyark.org/?s="
+    },
+    "wikimedia-wikipedia": {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/",
+      "focus": "Background articles and further-source trails",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://en.wikipedia.org/w/index.php?search="
+    },
+    "wikisource": {
+      "name": "Wikisource",
+      "url": "https://en.wikisource.org/",
+      "focus": "Primary-source texts and documents",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://en.wikisource.org/w/index.php?search="
+    },
+    "wikiquote": {
+      "name": "Wikiquote",
+      "url": "https://en.wikiquote.org/",
+      "focus": "Quoted primary statements",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://en.wikiquote.org/w/index.php?search="
+    },
+    "wikidata": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "focus": "Structured entities, dates and identifiers",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.wikidata.org/w/index.php?search="
+    },
+    "openalex": {
+      "name": "OpenAlex",
+      "url": "https://openalex.org/",
+      "focus": "Scholarly works and citation graph",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://openalex.org/works?search="
+    },
+    "crossref": {
+      "name": "Crossref",
+      "url": "https://search.crossref.org/",
+      "focus": "Scholarly DOIs and bibliographic metadata",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://search.crossref.org/search?q="
+    },
+    "gdelt": {
+      "name": "GDELT Doc 2.0",
+      "url": "https://www.gdeltproject.org/",
+      "focus": "Global news reporting across 100+ languages",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.gdeltproject.org/api/v2/doc/doc?query="
+    },
+    "wayback": {
+      "name": "Internet Archive Wayback Machine",
+      "url": "https://web.archive.org/",
+      "focus": "Recovery of deleted or moved source pages",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://web.archive.org/web/*/"
+    },
+    "osm": {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/",
+      "focus": "Contextual map tiles and coordinates",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.openstreetmap.org/search?query="
+    },
+    "doj-fara": {
+      "name": "U.S. Department of Justice FARA Records",
+      "url": "https://www.justice.gov/nsd-fara",
+      "focus": "Foreign Agents Registration Act filings",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.justice.gov/nsd-fara?search="
+    },
+    "courtlistener": {
+      "name": "CourtListener",
+      "url": "https://www.courtlistener.com/",
+      "focus": "Federal court filings and opinions",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.courtlistener.com/?q="
+    },
+    "sec-edgar": {
+      "name": "SEC EDGAR",
+      "url": "https://www.sec.gov/edgar/search/",
+      "focus": "Corporate filings and beneficial ownership",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.sec.gov/edgar/search/#/q="
+    },
+    "sipri": {
+      "name": "SIPRI Arms Transfers Database",
+      "url": "https://www.sipri.org/databases/arms-transfers",
+      "focus": "Quantified international arms transfers",
+      "mode": "api",
+      "health": "live",
+      "search_url": "https://www.sipri.org/databases/arms-transfers?q="
+    },
+    "gao": {
+      "name": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/",
+      "focus": "Investigations, audits and accountability reports",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.gao.gov/search?q="
+    },
+    "congress-gov": {
+      "name": "Congress.gov",
+      "url": "https://www.congress.gov/",
+      "focus": "Legislation, hearings and committee reports",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.congress.gov/search?q="
+    },
+    "cia-reading-room": {
+      "name": "CIA Reading Room",
+      "url": "https://www.cia.gov/readingroom/",
+      "focus": "Declassified intelligence documents",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.cia.gov/readingroom/search/site/"
+    },
+    "nsa-historical": {
+      "name": "NSA Historical Releases",
+      "url": "https://www.nsa.gov/History/",
+      "focus": "Declassified intelligence material",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.nsa.gov/?s="
+    },
+    "holocaust-museum": {
+      "name": "United States Holocaust Memorial Museum",
+      "url": "https://encyclopedia.ushmm.org/",
+      "focus": "Mandate-era and Holocaust-era context and photography",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://encyclopedia.ushmm.org/search?query="
+    },
+    "c-span-library": {
+      "name": "C-SPAN Library",
+      "url": "https://www.c-span.org/library/",
+      "focus": "Documentary and archival broadcast collections",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://www.c-span.org/library/?s="
+    },
+    "wne-story": {
+      "name": "WNE Story Engine",
+      "url": "http://127.0.0.1:8765/",
+      "focus": "Local narrative synthesis consumer",
+      "mode": "local_engine",
+      "health": "unknown",
+      "search_url": null
+    },
+    "state-dept": {
+      "name": "U.S. Department of State Office of the Historian",
+      "url": "https://history.state.gov/",
+      "focus": "Diplomatic records, treaties and released documents",
+      "mode": "catalog_link",
+      "health": "live",
+      "search_url": "https://history.state.gov/search?q="
+    }
+  },
+  "retired": {
+    "jfk-collection-landing": {
+      "url": "https://www.jfk.org/collection-landing/",
+      "status": 410,
+      "reason": "Page removed by the Sixth Floor Museum; site search still live.",
+      "replaced_by": "sixth-floor",
+      "wayback_available": true
+    },
+    "cleveland-art-collection": {
+      "url": "https://www.clevelandart.org/art/collection",
+      "status": 404,
+      "reason": "Collection path retired; site root and open-access API remain live.",
+      "replaced_by": "cleveland",
+      "wayback_available": false
+    },
+    "tnris": {
+      "url": "https://tnris.org/",
+      "status": "unreachable",
+      "reason": "Host no longer resolves; natural-resources and government records moved to the Texas State Library.",
+      "replaced_by": "tsl",
+      "wayback_available": true
+    },
+    "dallas-city-archives": {
+      "url": "https://dallascityhall.com/government/citysecretary/archives/Pages/default.aspx",
+      "status": 404,
+      "reason": "Deep archives path retired; city hall site is live.",
+      "replaced_by": "dallas-city-hall",
+      "wayback_available": false
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+    "app_id":  "wne-visual-archive",
+    "name":  "Visual Archive",
+    "version":  "2.9.0",
+    "release_zip":  "WNE_Visual_Archive_v2.9.zip",
+    "runtime":  "Python 3.10+ / FastAPI / SQLite / Pillow",
+    "working_directory":  "USER_SELECTED_WINDOWS_DIRECTORY\\WNE_Visual_Archive_v2.9",
+    "start_command":  [
+                          "cmd",
+                          "/c",
+                          "START-WINDOWS.bat"
+                      ],
+    "stop_command":  null,
+    "host":  "127.0.0.1",
+    "port":  18904,
+    "base_url":  "http://127.0.0.1:18904",
+    "health_endpoint":  "/health",
+    "expected_health":  {
+                            "status":  "ok",
+                            "app_id":  "wne-visual-archive",
+                            "version":  "2.9.0"
+                        },
+    "capabilities_endpoint":  "/capabilities",
+    "status_endpoint":  "/api/system/status",
+    "existing_endpoints":  {
+                               "events":  "GET /api/events",
+                               "atlas":  "GET /api/atlas",
+                               "featured":  "GET /api/featured",
+                               "incidents":  "GET /api/incidents",
+                               "dossiers":  "GET /api/dossiers/{event_id}",
+                               "assets":  "GET /api/assets",
+                               "spatial_export":  "GET /api/spatial/export/{event_id}",
+                               "collection_manifest":  "GET /api/events/{event_id}/collections/manifest",
+                               "provenance_audit":  "GET /api/integrity/provenance",
+                               "local_duplicates":  "GET /api/integrity/duplicates",
+                               "link_registry":  "GET /api/link-registry",
+                               "provider_health":  "GET /api/providers/health",
+                               "event_sources":  "GET /api/events/{event_id}/sources"
+                           },
+    "automatic_job_dispatch":  false,
+    "requires":  [
+                     "fastapi",
+                     "uvicorn",
+                     "python-multipart",
+                     "pillow",
+                     "httpx"
+                 ],
+    "secrets_in_manifest":  false,
+    "database":  "WNE_ARCHIVE_DATA/archive.sqlite3 (default: ./data/archive.sqlite3)",
+    "original_media_policy":  "read-only integrity analysis; existing upload path unchanged",
+    "mission_control":  "register manifest and manually start service; no automatic startup"
+}

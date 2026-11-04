@@ -1,0 +1,316 @@
+{
+  "baseline": [
+    [
+      "event-day",
+      "Event-day photography",
+      "Contemporaneous photographs, witnesses, people, vehicles and immediate locations"
+    ],
+    [
+      "then-now",
+      "Location: then and now",
+      "Historic versus modern views, GPS, camera position, street-level and aerial imagery"
+    ],
+    [
+      "official-evidence",
+      "Official investigations and exhibits",
+      "Exhibits, investigative diagrams, agency photography and original records"
+    ],
+    [
+      "agencies",
+      "Agency and institutional records",
+      "Law enforcement, military, diplomatic and government documentation"
+    ],
+    [
+      "later-inquiries",
+      "Later investigations and reviews",
+      "Hearings, oversight, disclosures, subsequent inquiries and reinterpretations"
+    ],
+    [
+      "press-context",
+      "Journalism and visual context",
+      "News photography, independent photographers, commemorations and documentary works"
+    ]
+  ],
+  "overrides": {
+    "jfk": [
+      [
+        "1963-11-22",
+        "01 \u00b7 November 22, 1963",
+        "Motorcade, spectators, Elm Street, witnesses, Texas School Book Depository"
+      ],
+      [
+        "dealey-then-now",
+        "02 \u00b7 Dealey Plaza today",
+        "Modern streets, elevated views, 360\u00b0 panoramas, historic camera-angle matching"
+      ],
+      [
+        "warren",
+        "03 \u00b7 Warren Commission",
+        "Commission exhibits, location photography, ballistics demonstrations, diagrams"
+      ],
+      [
+        "fbi-secret-service",
+        "04 \u00b7 FBI / Secret Service",
+        "Evidence photography, agents, vehicles, investigations and official records"
+      ],
+      [
+        "church-hsca",
+        "05 \u00b7 Church Committee / HSCA",
+        "Congressional inquiries, hearings, witness exhibits and subsequent reviews"
+      ],
+      [
+        "journalists-artists",
+        "06 \u00b7 Journalists / Artists",
+        "Editorial photography, independent photographers and documentary context; recreations isolated"
+      ]
+    ],
+    "uss-liberty": [
+      [
+        "attack-1967",
+        "01 \u00b7 June 8, 1967",
+        "Attack-day ship photographs, aircraft, damage and crew"
+      ],
+      [
+        "ship-then-now",
+        "02 \u00b7 Ship & Mediterranean locations",
+        "Ship plans, deck layouts, navigation, coordinates, maritime maps"
+      ],
+      [
+        "naval-inquiry",
+        "03 \u00b7 U.S. Navy Court of Inquiry",
+        "Evidence exhibits, ship damage photography, inquiry records"
+      ],
+      [
+        "agencies-diplomacy",
+        "04 \u00b7 U.S. / Israeli government records",
+        "Naval, diplomatic, military and intelligence documentation"
+      ],
+      [
+        "congressional",
+        "05 \u00b7 Congressional & later reviews",
+        "Hearings, declassified material and historical reassessments"
+      ],
+      [
+        "crew-media",
+        "06 \u00b7 Crew, memorials & media",
+        "Crew photographs, oral histories, press coverage and commemorations"
+      ]
+    ],
+    "mlk": [
+      [
+        "memphis-1968",
+        "01 \u00b7 Memphis, April 1968",
+        "Lorraine Motel, witnesses, contemporaneous images"
+      ],
+      [
+        "lorraine-now",
+        "02 \u00b7 Lorraine Motel then and now",
+        "Historic and present-day building, spatial reconstruction"
+      ],
+      [
+        "investigation",
+        "03 \u00b7 Investigation & exhibits",
+        "Crime-scene photographs, exhibits and court records"
+      ],
+      [
+        "fbi-records",
+        "04 \u00b7 FBI & federal records",
+        "Surveillance, investigative files and agency correspondence"
+      ],
+      [
+        "later-reviews",
+        "05 \u00b7 Congressional & later reviews",
+        "HSCA, civil proceedings and later archival disclosures"
+      ],
+      [
+        "press-civil-rights",
+        "06 \u00b7 Press & civil-rights archives",
+        "Photojournalists, civil-rights collections and memorial documentation"
+      ]
+    ],
+    "israel-1948": [
+      [
+        "1947-1949",
+        "01 \u00b7 1947\u20131949 photographs",
+        "People, settlements, displacement, conflict and contemporaneous events"
+      ],
+      [
+        "places-then-now",
+        "02 \u00b7 Historic sites then and now",
+        "Village maps, city plans, contemporary geographic comparisons"
+      ],
+      [
+        "un-records",
+        "03 \u00b7 UN & international exhibits",
+        "UN records, maps, resolutions and documentation"
+      ],
+      [
+        "national-archives",
+        "04 \u00b7 National & military archives",
+        "Israeli, Palestinian, British and neighboring-state records"
+      ],
+      [
+        "subsequent-research",
+        "05 \u00b7 Later inquiries & scholarship",
+        "Declassified records, oral histories and scholarly collections"
+      ],
+      [
+        "journalists-communities",
+        "06 \u00b7 Press & community archives",
+        "Newsreels, family photographs, community repositories and visual narratives"
+      ]
+    ]
+  },
+  "jfk_sources": [
+    [
+      "Dallas Police JFK Collection \u2014 Portal to Texas History",
+      "https://texashistory.unt.edu/explore/collections/jfkdp/",
+      "primary regional evidence",
+      "browse"
+    ],
+    [
+      "NARA JFK records online",
+      "https://www.archives.gov/research/jfk/available-online",
+      "federal investigations",
+      "browse"
+    ],
+    [
+      "Sixth Floor Museum collections",
+      "https://www.jfk.org/collection-landing/",
+      "eyewitness photographs and films",
+      "browse"
+    ],
+    [
+      "Sixth Floor Museum Phil Willis slides",
+      "https://emuseum.jfk.org/collections/32420/phil-willis-slides",
+      "original photographic series",
+      "browse"
+    ],
+    [
+      "Sixth Floor Museum Bronson collection",
+      "https://emuseum.jfk.org/collections/15858/bronson-collection",
+      "eyewitness photography",
+      "browse"
+    ],
+    [
+      "Library of Congress photographs",
+      "https://www.loc.gov/pictures/",
+      "prints and photographic records",
+      "live_api"
+    ],
+    [
+      "NARA JFK anniversary exhibits",
+      "https://www.archives.gov/research/jfk/50th-anniversary",
+      "commission photographic exhibits",
+      "browse"
+    ],
+    [
+      "NARA 2025 JFK releases",
+      "https://www.archives.gov/research/jfk/release-2025",
+      "later federal disclosures",
+      "browse"
+    ],
+    [
+      "JFK Presidential Library",
+      "https://www.jfklibrary.org/",
+      "presidential photography",
+      "browse"
+    ],
+    [
+      "Mary Ferrell Foundation",
+      "https://www.maryferrell.org/",
+      "assassination research",
+      "browse"
+    ],
+    [
+      "History Matters",
+      "https://www.history-matters.com/",
+      "commission exhibits",
+      "browse"
+    ],
+    [
+      "Assassination Archives and Research Center",
+      "https://www.aarclibrary.org/",
+      "commission and congressional records",
+      "browse"
+    ],
+    [
+      "UNT Portal to Texas History",
+      "https://texashistory.unt.edu/",
+      "local Dallas archives",
+      "browse"
+    ],
+    [
+      "Digital Commonwealth",
+      "https://www.digitalcommonwealth.org/",
+      "New England and Kennedy-era records",
+      "browse"
+    ],
+    [
+      "SMU Digital Collections",
+      "https://www.smu.edu/libraries/digitalcollections",
+      "Dallas streets and architecture",
+      "browse"
+    ],
+    [
+      "Flickr Commons",
+      "https://www.flickr.com/commons",
+      "institutional historic photos",
+      "browse"
+    ],
+    [
+      "Wikimedia Commons Dealey Plaza",
+      "https://commons.wikimedia.org/wiki/Category:Dealey_Plaza",
+      "modern and historical images",
+      "live_api"
+    ],
+    [
+      "Getty Images",
+      "https://www.gettyimages.com/",
+      "licensed editorial photography",
+      "licensed"
+    ],
+    [
+      "AP Images",
+      "https://www.apimages.com/",
+      "licensed wire photography",
+      "licensed"
+    ],
+    [
+      "U.S. Senate Church Committee",
+      "https://www.senate.gov/about/images/church-committee-1976-bsu.htm",
+      "senate inquiry image",
+      "browse"
+    ],
+    [
+      "Warren Commission LOC image",
+      "https://www.loc.gov/item/2016646561/",
+      "original commission-era photograph",
+      "live_api"
+    ],
+    [
+      "AARC Warren Commission exhibits",
+      "https://aarclibrary.org/publib/contents/wc/contents_wh.htm",
+      "hearing volumes and exhibits",
+      "browse"
+    ],
+    [
+      "Dallas Municipal Archives",
+      "https://dallascityhall.com/government/citysecretary/archives/Pages/default.aspx",
+      "municipal historical records",
+      "browse"
+    ],
+    [
+      "Texas State Library and Archives",
+      "https://www.tsl.texas.gov/",
+      "state records and images",
+      "browse"
+    ],
+    [
+      "NARA Catalog",
+      "https://catalog.archives.gov/",
+      "federal photographic records",
+      "browse"
+    ]
+  ]
+}

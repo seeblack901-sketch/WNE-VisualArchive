@@ -1,0 +1,82 @@
+{
+  "schema": "wne.visual-archive.atlas.v1",
+  "title": "WNE Investigation Atlas",
+  "editorial_note": "Atlas entries organize research. Inclusion is not a finding of wrongdoing, and an empty dossier means evidence has not yet been ingested.",
+  "groups": [
+    {
+      "id": "featured",
+      "title": "Featured starting points",
+      "description": "Image-led entry points into major investigations. Cover art is illustrative until replaced with rights-cleared, source-verified media.",
+      "event_ids": ["jfk", "uss-liberty", "watergate", "amdocs-lewinsky", "media-influence", "government-influence", "americans-killed", "numec", "iran-contra", "israel-china", "gwot", "israel-russia-sanctions"],
+      "research_lead_ids": []
+    },
+    {
+      "id": "assassinations-and-civic-history",
+      "title": "Assassinations & civic history",
+      "description": "Separate investigations, witnesses, official records, later reviews, and disputed interpretations.",
+      "event_ids": ["jfk", "ruby-oswald", "mlk", "rfk", "malcolm-x", "charlie-kirk", "bernadotte", "king-david", "oklahoma-city"],
+      "research_lead_ids": []
+    },
+    {
+      "id": "intelligence-and-national-security",
+      "title": "Intelligence & national security",
+      "description": "Espionage cases, nuclear questions, covert operations, official investigations, and legal outcomes.",
+      "event_ids": ["pollard", "kadish-espionage", "aipac-franklin", "aipac-prosecution", "numec", "promis", "robert-maxwell", "fllf-lebanon", "iran-contra", "dimona-kennedy"],
+      "research_lead_ids": ["white-house-surveillance-report", "azc-fara-records", "vanunu-case", "prisoner-x"]
+    },
+    {
+      "id": "wars-and-human-consequences",
+      "title": "Wars, attacks & human consequences",
+      "description": "Military events, civilian impacts, investigations, and official responses. Do not infer responsibility from association alone.",
+      "event_ids": ["uss-liberty", "uss-cole", "beirut-embassy", "lebanon-1982", "lebanon-2006", "sabra-shatila", "gaza-flotilla", "rachel-corrie", "abu-akleh", "wck-killings", "eygi-killing", "gaza-weapons"],
+      "research_lead_ids": []
+    },
+    {
+      "id": "international-relations-and-technology",
+      "title": "International relations & technology transfers",
+      "description": "Country-to-country relations, defense exports, commercial ties, and export-control questions. Transactions require item-level sourcing.",
+      "event_ids": ["israel-china", "phalcon-china", "china-tech-transfers", "harpy-drone", "venezuela-f16", "south-africa-arms", "defense-industrial", "haifa-port", "israel-russia-sanctions"],
+      "research_lead_ids": ["ukraine-assistance-policy", "syria-deconfliction", "azerbaijan-arms-records", "myanmar-interception-contract"]
+    },
+    {
+      "id": "politics-media-and-influence",
+      "title": "Politics, media & influence",
+      "description": "Track named organizations, campaigns, decisions, and funding records separately. Advocacy or identity is not proof of foreign direction.",
+      "event_ids": ["watergate", "lewin", "amdocs-lewinsky", "aipac-campaign", "christian-zionism", "media-influence", "government-influence", "bush-shamir-loans", "netanyahu-congress", "jerusalem-embassy-act"],
+      "research_lead_ids": []
+    },
+    {
+      "id": "international-law-and-institutions",
+      "title": "International law & institutions",
+      "description": "Keep UN resolutions, ICJ state proceedings, ICC individual proceedings, and advocacy reports in distinct legal lanes.",
+      "event_ids": ["israel-1948", "jcpoa", "reassessment-1975", "awacs-saudi", "truman-recognition"],
+      "research_lead_ids": ["un-resolution-3151g", "un-resolution-3379", "icj-south-africa-israel", "icc-palestine-proceedings", "nicaragua-germany-arms-case"]
+    },
+    {
+      "id": "regional-policy-files",
+      "title": "Regional policy files",
+      "description": "Country and regional dossiers for diplomacy, energy, security, and economic relationships; each requires its own evidence trail.",
+      "event_ids": ["suez-crisis", "six-day-war", "nickel-grass", "oil-embargo-1973", "iran-arms-israel", "osirak", "tunis-bombing", "haifa-port", "israel-russia-sanctions"],
+      "research_lead_ids": ["mexico-pegasus-records", "colombia-spyware-purchase", "south-africa-export-embargo", "israel-egypt-energy-ties"]
+    }
+  ],
+  "research_leads": [
+    {"id":"white-house-surveillance-report","title":"Reported surveillance devices near the White House","period":"2017–2019","question":"What did U.S. agencies assess, what evidence became public, and what did the Israeli government deny?","status":"research_lead","claim_status":"unassessed","source_targets":["U.S. government records","congressional records","original investigative reporting"]},
+    {"id":"azc-fara-records","title":"American Zionist Council FARA records","period":"1962 onward","question":"What do the registration filings establish about the named organization, its activities, and its relationship to later organizations?","status":"research_lead","claim_status":"unassessed","source_targets":["U.S. Department of Justice FARA records","National Archives","congressional records"]},
+    {"id":"vanunu-case","title":"Mordechai Vanunu: disclosure, abduction, trial, and restrictions","period":"1986 onward","question":"Build a dated record from court documents, contemporaneous reporting, and official statements.","status":"research_lead","claim_status":"unassessed","source_targets":["Israeli court records","UK court and parliamentary records","contemporary press archives"]},
+    {"id":"prisoner-x","title":"Ben Zygier / Prisoner X","period":"2010 onward","question":"What do Israeli proceedings, Australian inquiries, and official releases establish about secret detention and oversight?","status":"research_lead","claim_status":"unassessed","source_targets":["Australian parliamentary records","Israeli court records","official inquiries"]},
+    {"id":"ukraine-assistance-policy","title":"Israel's Ukraine assistance decisions","period":"2022 onward","question":"Which requests were made, what assistance was approved or declined, and when did policy change?","status":"research_lead","claim_status":"unassessed","source_targets":["Israeli government statements","Ukrainian government statements","Knesset records","arms-transfer records"]},
+    {"id":"syria-deconfliction","title":"Israel–Russia military deconfliction in Syria","period":"2015 onward","question":"What arrangements and incidents are documented by official statements and independently corroborated reporting?","status":"research_lead","claim_status":"unassessed","source_targets":["Israeli and Russian official statements","UN reporting","congressional records","independent reporting"]},
+    {"id":"azerbaijan-arms-records","title":"Israel–Azerbaijan defense trade and conflict chronology","period":"1990s onward","question":"Which specific transfers, contracts, and end users can be established from public records?","status":"research_lead","claim_status":"unassessed","source_targets":["SIPRI","trade records","government procurement","UN reporting"]},
+    {"id":"myanmar-interception-contract","title":"Reported interception-technology procurement in Myanmar","period":"2020–2021","question":"Verify the tender, supplier, customer, timing, export approval, and subsequent legal or regulatory action.","status":"research_lead","claim_status":"unassessed","source_targets":["Myanmar procurement records","Israeli export-control records","court filings","original reporting"]},
+    {"id":"un-resolution-3151g","title":"UN General Assembly Resolution 3151 G and apartheid-era relationships","period":"1973","question":"Read the adopted text, vote, and contemporaneous debate; distinguish condemnation of apartheid and collaboration from later claims about what the UN declared about Israel.","status":"research_lead","claim_status":"unassessed","source_targets":["UN Digital Library","UN meeting records","UN voting records"]},
+    {"id":"un-resolution-3379","title":"UN General Assembly Resolution 3379 and its 1991 revocation","period":"1975–1991","question":"Compare the resolution text, roll-call votes, negotiations, and revocation record.","status":"research_lead","claim_status":"unassessed","source_targets":["UN Digital Library","UN meeting records","UN voting records"]},
+    {"id":"icj-south-africa-israel","title":"South Africa v. Israel at the ICJ","period":"2023 onward","question":"Track pleadings, provisional measures, responses, and final disposition without treating interim orders as a final merits judgment.","status":"research_lead","claim_status":"unassessed","source_targets":["ICJ case docket","filed pleadings","UN records"]},
+    {"id":"icc-palestine-proceedings","title":"ICC Palestine investigation and proceedings","period":"2015 onward","question":"Track jurisdiction, filings, warrants, challenges, and procedural status; distinguish allegations from convictions.","status":"research_lead","claim_status":"unassessed","source_targets":["ICC case records","state filings","court decisions"]},
+    {"id":"nicaragua-germany-arms-case","title":"Nicaragua v. Germany and arms-export obligations","period":"2024 onward","question":"Record the application, requested measures, court orders, and the court's exact procedural findings.","status":"research_lead","claim_status":"unassessed","source_targets":["ICJ case docket","Germany and Nicaragua filings","UN records"]},
+    {"id":"mexico-pegasus-records","title":"Mexico: Pegasus procurement, targeting claims, and investigations","period":"2010s onward","question":"Link each contract and forensic finding to a named purchaser, target, investigation, and outcome.","status":"research_lead","claim_status":"unassessed","source_targets":["Mexican procurement records","court and prosecutor records","forensic reports","original reporting"]},
+    {"id":"colombia-spyware-purchase","title":"Colombia: reported spyware purchase and investigation","period":"2024 onward","question":"Verify the transaction, payment trail, supplier, purchaser, and official investigative status.","status":"research_lead","claim_status":"unassessed","source_targets":["Colombian government records","procurement and financial records","court filings","original reporting"]},
+    {"id":"south-africa-export-embargo","title":"South Africa arms embargo and reported Israel ties","period":"1970s–1980s","question":"Compare embargo rules with transaction-level evidence, official denials, and contemporaneous reporting.","status":"research_lead","claim_status":"unassessed","source_targets":["UN arms-embargo records","declassified government files","trade records","contemporary reporting"]},
+    {"id":"israel-egypt-energy-ties","title":"Israel–Egypt gas and energy relationships","period":"2010s onward","question":"Map contracts, pipeline flows, corporate interests, and policy decisions without conflating commerce with security allegations.","status":"research_lead","claim_status":"unassessed","source_targets":["company filings","energy regulators","trade data","government agreements"]}
+  ]
+}
