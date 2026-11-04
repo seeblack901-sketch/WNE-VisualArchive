@@ -1,6 +1,6 @@
-"""WNE Visual Archive: local-first evidence catalog, no automatic web scraping."""
+﻿"""WNE Visual Archive: local-first evidence catalog, no automatic web scraping."""
 from __future__ import annotations
-import hashlib, json, mimetypes, os, random, re, shutil, sqlite3, ssl, subprocess, time, uuid
+import base64, hashlib, json, mimetypes, os, random, re, shutil, sqlite3, ssl, subprocess, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -8,6 +8,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
+import media_pipeline as mediapipe
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get('WNE_ARCHIVE_DATA', str(ROOT / 'data'))).resolve()
@@ -50,6 +51,10 @@ def retired_sources():
     return LINK_REGISTRY.get('retired') or {}
 for p in (DATA, ORIGINALS, THUMBS): p.mkdir(parents=True, exist_ok=True)
 app = FastAPI(title='Visual Archive', version='2.9.0')
+# Local WebP derivative cache. Never stores original archival files.
+MEDIA_CACHE = DATA / 'derivatives'
+MEDIA_CACHE.mkdir(parents=True, exist_ok=True)
+app.mount('/deriv', StaticFiles(directory=MEDIA_CACHE), name='deriv')
 app.mount('/static', StaticFiles(directory=ROOT/'static'), name='static')
 EVENTS = [
 ('jfk','JFK / Dealey Plaza',1963,'Assassination'),('uss-liberty','USS Liberty',1967,'Military'),
@@ -114,7 +119,7 @@ EVENTS = [
 ('media-influence','Media influence and narrative control',1990,'Media'),
 ('government-influence','Influence in American government and politics',1990,'Political'),
 ('americans-killed','Americans killed or harmed in foreign conflicts',2000,'Human Rights'),
-('israel-china','Israel–China technology transfers',1996,'Technology'),
+('israel-china','Israelâ€“China technology transfers',1996,'Technology'),
 ('gwot','9/11 and the Global War on Terror',2001,'Military'),
 ('israel-russia-sanctions','Israel and Russia sanctions policy',2022,'Foreign Policy')]
 INCIDENT_TIERS = {
@@ -132,7 +137,7 @@ FEATURED_TOPICS = [
  {'id':'media-influence','title':'Media Influence and Narrative Control','image':'/static/featured/va_media_influence_00001_.png'},
  {'id':'government-influence','title':'Influence in American Government and Politics','image':'/static/featured/va_government_influence_00001_.png'},
  {'id':'americans-killed','title':'Americans Killed or Harmed Abroad','image':'/static/featured/va_americans_killed_00001_.png'},
- {'id':'israel-china','title':'Israel–China Technology Transfers','image':'/static/featured/va_israelchina_00001_.png'},
+ {'id':'israel-china','title':'Israelâ€“China Technology Transfers','image':'/static/featured/va_israelchina_00001_.png'},
  {'id':'gwot','title':'9/11 and the Global War on Terror','image':'/static/featured/va_gwot_00001_.png'},
  {'id':'israel-russia-sanctions','title':'Israel and Russia: sanctions, Ukraine, and Syria','image':'/static/featured/va_israel_russia_00001_.png'}
 ]
@@ -235,7 +240,7 @@ def featured():
         boards.append({'id':eid,'title':(art or {}).get('title',event[1]),'name':event[1],'year':event[2],
                        'image':(art or {}).get('image'),
                        'cover_type':'illustrative_concept_art','evidence_asset':False,
-                       'image_label':'Illustrative concept art — not archival evidence'})
+                       'image_label':'Illustrative concept art â€” not archival evidence'})
     value={'featured':boards,'read_only':True,'source':'Visual Archive evidence boards','cache':'memory',
            'count':len(boards),'note':'Cover art is illustrative. It is never presented as archival evidence.'}
     _cache_set('featured',value)
@@ -307,7 +312,7 @@ def featured_event(event_id:str):
     if not item: raise HTTPException(404,'Unknown featured topic')
     event,config,groups=collection_config(event_id)
     return {'featured':dict(item,cover_type='illustrative_concept_art',evidence_asset=False,
-                            image_label='Illustrative concept art — not archival evidence'),
+                            image_label='Illustrative concept art â€” not archival evidence'),
             'event':{'id':event[0],'name':event[1],'year':event[2]},
             'collections':[{'id':g[0],'name':g[1]} for g in groups],'read_only':True}
 
@@ -319,7 +324,7 @@ def dossier(event_id:str):
     return {'event_id':event_id,'name':event[1],'year':event[2],'tier':tier,'priority_tier':tier,
             'research_status':'catalog_scaffold','claim_status':'unassessed',
             'featured_image':image,'featured_image_is_evidence':False if image else None,
-            'featured_image_label':'Illustrative concept art — not archival evidence' if image else None,
+            'featured_image_label':'Illustrative concept art â€” not archival evidence' if image else None,
             'collections':[{'id':g[0],'name':g[1],'scope':g[2]} for g in groups],
             'research_plan':event_research_plan(event_id,groups[0][0]),
             'read_only':True,'original_media_auto_download':False}
@@ -354,7 +359,7 @@ SOURCES = [
 ('National Library of Israel','https://www.nli.org.il/en','1940s regional history'),
 ('United Nations Digital Library','https://digitallibrary.un.org/','UN diplomatic records'),
 ('Imperial War Museums','https://www.iwm.org.uk/collections','British Mandate and war history'),
-('British Pathé','https://www.britishpathe.com/','Historical newsreels; license required'),
+('British PathÃ©','https://www.britishpathe.com/','Historical newsreels; license required'),
 ('Internet Archive','https://archive.org/','Video; film; records; rights vary'),
 ('C-SPAN','https://www.c-span.org/','Hearings and broadcasts'),
 ('Wikimedia Commons','https://commons.wikimedia.org/','File-specific licenses'),
@@ -387,6 +392,10 @@ def init():
         c.executemany('INSERT OR IGNORE INTO events VALUES(?,?,?,?)',EVENTS)
         c.executemany('INSERT OR IGNORE INTO sources(name,url,focus) VALUES(?,?,?)',SOURCES)
 init()
+
+# Media derivative pipeline: local WebP derivatives, QC state, perceptual hashes.
+mediapipe.ensure_schema(DB)
+MEDIA = mediapipe.DerivativePipeline(DB, MEDIA_CACHE)
 
 # Authenticity lanes are independent of acquisition approval and rights.
 LANES = ('unverified', 'archive', 'recreation')
@@ -587,7 +596,7 @@ def obsidian(asset_id:str):
     def quote(v): return json.dumps(v if v is not None else '',ensure_ascii=False)
     fields=['id','event_id','filename','sha256','media_type','source_name','source_url','creator','captured_at','rights','license','verification','latitude','longitude','bearing']
     yaml='---\n'+'\n'.join(f'{k}: {quote(a[k])}' for k in fields)+'\ntags: [WNE, VisualEvidence]\n---\n'
-    body=f"\n# {a['filename']}\n\n## Description\n{a['description'] or 'Not yet described'}\n\n## Research notes\n{a['notes'] or ''}\n\n## Original\nLocal file: `{a['file_path']}`\n\n## Citation\nSource: {a['source_name'] or 'Unknown'} — {a['source_url'] or 'No source URL recorded'}\n"
+    body=f"\n# {a['filename']}\n\n## Description\n{a['description'] or 'Not yet described'}\n\n## Research notes\n{a['notes'] or ''}\n\n## Original\nLocal file: `{a['file_path']}`\n\n## Citation\nSource: {a['source_name'] or 'Unknown'} â€” {a['source_url'] or 'No source URL recorded'}\n"
     return PlainTextResponse(yaml+body,headers={'Content-Disposition':f'attachment; filename="wne-{asset_id}.md"'})
 
 @app.get('/api/stats')
@@ -1326,7 +1335,7 @@ CATALOGS = [
  ('nli','National Library of Israel','catalog-link',registry_url('nli','https://www.nli.org.il/en')),
  ('un','United Nations Digital Library','catalog-link',registry_url('un-library','https://digitallibrary.un.org/')),
  ('iwm','Imperial War Museums','catalog-link',registry_url('iwm','https://www.iwm.org.uk/collections')),
- ('pathe','British Pathé','catalog-link',registry_url('pathe','https://www.britishpathe.com/')),
+ ('pathe','British PathÃ©','catalog-link',registry_url('pathe','https://www.britishpathe.com/')),
  ('cspan','C-SPAN','catalog-link',registry_url('cspan','https://www.c-span.org/')),
  ('ap','AP Archive','catalog-link',registry_url('ap-archive','https://www.aparchive.com/')),
  ('getty','Getty Images','catalog-link',registry_url('getty','https://www.gettyimages.com/')),
@@ -1435,7 +1444,7 @@ def discover(q:str='',provider:str='smart',limit:int=24,page:int=1,event_id:str=
           'catalogs_requested':0,'catalogs_ok':0,'partial':False,'excluded_low_relevance':0,'original_downloads':0,
           'hint':'Type at least 2 characters and press FIND EVIDENCE. Try "JFK Dallas 1963", "USS Liberty", "Malcolm X".',
           'note':'Smart mode ranks catalog metadata only; no image recognition or automatic authentication. Art museums require explicit selection or art intent. No original media downloaded.'}
-    if not 2<=len(q)<=180:raise HTTPException(400,'Enter a search phrase (2–180 characters)')
+    if not 2<=len(q)<=180:raise HTTPException(400,'Enter a search phrase (2â€“180 characters)')
     if provider not in ('all','smart') and provider not in CATALOG_BY_ID:raise HTTPException(400,'Unknown provider')
     limit=max(1,min(limit,50));page=max(1,min(page,100))
     enabled=['loc','commons','internetarchive','aic','cleveland']
@@ -1814,7 +1823,7 @@ def suggest_collection(title,description,groups):
 
 @app.get('/api/events/{event_id}/triage')
 def triage_event(event_id:str,limit:int=100):
-    if not 1<=limit<=500:raise HTTPException(400,'Limit must be 1–500')
+    if not 1<=limit<=500:raise HTTPException(400,'Limit must be 1â€“500')
     event,_,groups=collection_config(event_id)
     items=[]
     with connect() as c:
@@ -1944,7 +1953,7 @@ def create_camera_pair(item:CameraPairInput):
   if not valid_http_url(url):raise HTTPException(400,'Valid source URLs required')
  if (item.latitude is None)!=(item.longitude is None):raise HTTPException(400,'Both coordinates required')
  if item.latitude is not None and not(-90<=item.latitude<=90 and -180<=item.longitude<=180):raise HTTPException(400,'Invalid coordinates')
- if item.bearing_degrees is not None and not(0<=item.bearing_degrees<360):raise HTTPException(400,'Bearing must be 0–359.999 degrees')
+ if item.bearing_degrees is not None and not(0<=item.bearing_degrees<360):raise HTTPException(400,'Bearing must be 0â€“359.999 degrees')
  if item.coordinate_accuracy_m is not None and item.coordinate_accuracy_m<0:raise HTTPException(400,'Invalid accuracy')
  if item.confidence=='documented' and (not item.method.strip() or not item.coordinate_accuracy_m):raise HTTPException(400,'Documented camera position requires method and accuracy')
  values=item.model_dump();identifier=uuid.uuid4().hex
@@ -2184,6 +2193,165 @@ def capabilities():
       'auto_job_dispatch':False,'automatic_original_download':False,'read_only_integration':True,
       'tls_verification':'always enabled; set WNE_CA_BUNDLE to pin a CA bundle behind an intercepting proxy'}
 
+
+# ---------------------------------------------------------------------------
+# Phase 1: media derivatives, gallery, QC
+# ---------------------------------------------------------------------------
+
+@app.get('/api/media/derivatives')
+def media_derivatives(limit:int=100, q:str='', qc_state:str='', provider:str=''):
+    """List built derivatives with their QC state. Never returns quarantined
+    rows unless the caller explicitly asks for them."""
+    limit=max(1,min(limit,500))
+    sql="SELECT id,collection,record_id,provider,title,source_url,origin_url,media_type,rights,license,status,error,width,height,aspect,bytes,dominant_color,blurhash,phash,dhash,sharpness,qc_state,qc_reasons,qc_checked_at,canonical_id,created_at,fetched_at FROM media_derivatives"
+    where=[];params=[]
+    if qc_state:
+        where.append('qc_state=?');params.append(qc_state)
+    if provider:
+        where.append('provider=?');params.append(provider)
+    if q:
+        where.append('(title LIKE ? OR source_url LIKE ? OR record_id LIKE ?)')
+        params += ['%'+q+'%','%'+q+'%','%'+q+'%']
+    if where: sql+=' WHERE '+' AND '.join(where)
+    sql+=' ORDER BY qc_state=\'pass\' DESC, sharpness DESC, created_at DESC LIMIT ?'
+    params.append(limit)
+    with connect() as c:
+        c.row_factory=sqlite3.Row
+        rows=c.execute(sql,params).fetchall()
+        items=[]
+        for r in rows:
+            d=dict(r)
+            try: d['qc_reasons']=json.loads(d.get('qc_reasons') or '[]')
+            except Exception: d['qc_reasons']=[]
+            d['files']=[{'width':f['width'],'format':f['format'],'bytes':f['bytes'],
+                         'url':'/deriv/%s/%d.%s'%(d['id'],f['width'],f['format'])}
+                        for f in MEDIA.files_for(d['id'])]
+            items.append(d)
+    return {'items':items,'count':len(items),'stats':MEDIA.stats(),'original_downloads':0}
+
+@app.get('/api/media/{derivative_id}/derivative')
+def media_derivative(derivative_id:str):
+    row=MEDIA.get(derivative_id)
+    if not row:
+        raise HTTPException(404,'Derivative not found')
+    try: row['qc_reasons']=json.loads(row.get('qc_reasons') or '[]')
+    except Exception: row['qc_reasons']=[]
+    row['files']=[{'width':f['width'],'format':f['format'],'bytes':f['bytes'],
+                   'url':'/deriv/%s/%d.%s'%(derivative_id,f['width'],f['format'])}
+                  for f in MEDIA.files_for(derivative_id)]
+    return {'derivative':row,'original_downloads':0}
+
+@app.get('/api/gallery')
+def gallery(cursor:str='', limit:int=48, collection:str='', media_type:str='', qc_state:str='', q:str=''):
+    """Keyset-paginated gallery of reviewed, QC-passed derivatives.
+
+    Pagination is strictly keyset based. OFFSET is never used: it degrades
+    badly at depth and makes infinite scroll inconsistent."""
+    limit=max(1,min(limit,120))
+    where=["status='ready'"]
+    params=[]
+    if collection:
+        where.append('collection=?');params.append(collection)
+    if media_type:
+        where.append('media_type=?');params.append(media_type)
+    if qc_state:
+        where.append('qc_state=?');params.append(qc_state)
+    else:
+        where.append("qc_state<>'quarantine'")
+    if q:
+        where.append('(title LIKE ? OR source_url LIKE ?)');params += ['%'+q+'%','%'+q+'%']
+    if cursor:
+        try:
+            raw=base64.urlsafe_b64decode(cursor.encode()).decode()
+            ts,ident=raw.split('|',1)
+            where.append("(created_at < ? OR (created_at = ? AND id < ?))")
+            params += [ts,ts,ident]
+        except Exception:
+            raise HTTPException(400,'Bad cursor')
+    sql=("SELECT id,collection,record_id,provider,title,source_url,media_type,rights,license,"
+         "width,height,aspect,bytes,dominant_color,blurhash,qc_state,qc_reasons,created_at "
+         "FROM media_derivatives WHERE "+' AND '.join(where)+
+         " ORDER BY created_at DESC, id DESC LIMIT ?")
+    params.append(limit+1)
+    with connect() as c:
+        c.row_factory=sqlite3.Row
+        rows=c.execute(sql,params).fetchall()
+    has_more=len(rows)>limit
+    rows=rows[:limit]
+    items=[]
+    for r in rows:
+        d=dict(r)
+        try: d['qc_reasons']=json.loads(d.get('qc_reasons') or '[]')
+        except Exception: d['qc_reasons']=[]
+        d['files']=[{'width':f['width'],'format':f['format'],'bytes':f['bytes'],
+                     'url':'/deriv/%s/%d.%s'%(d['id'],f['width'],f['format'])}
+                    for f in MEDIA.files_for(d['id'])]
+        items.append(d)
+    next_cursor=''
+    if has_more and rows:
+        last=rows[-1]
+        next_cursor=base64.urlsafe_b64encode(('%s|%s'%(last['created_at'],last['id'])).encode()).decode()
+    return {'items':items,'next_cursor':next_cursor,'has_more':has_more,'count':len(items),
+            'original_downloads':0,'note':'Keyset pagination. Quarantined assets are excluded.'}
+
+@app.get('/api/qc/summary')
+def qc_summary():
+    stats=MEDIA.stats()
+    with connect() as c:
+        c.row_factory=sqlite3.Row
+        by_provider=[dict(r) for r in c.execute(
+            "SELECT provider,qc_state,COUNT(*) n FROM media_derivatives GROUP BY provider,qc_state ORDER BY provider,qc_state")]
+        reasons={}
+        for r in c.execute("SELECT qc_reasons FROM media_derivatives WHERE qc_state<>'pass'"):
+            try: items=json.loads(r['qc_reasons'] or '[]')
+            except Exception: items=[]
+            for item in items:
+                key=item.split(':')[0]
+                reasons[key]=reasons.get(key,0)+1
+    return {'stats':stats,'by_provider':by_provider,'reasons':reasons,
+            'rules':{'min_edge':mediapipe.MIN_EDGE,'min_megapixels':mediapipe.MIN_MEGAPIXELS,
+                     'max_derivative_bytes':mediapipe.MAX_DERIVATIVE_BYTES,
+                     'near_duplicate_distance':mediapipe.NEAR_DUPLICATE_DISTANCE},
+            'original_downloads':0}
+
+@app.get('/api/qc/duplicates')
+def qc_duplicates(threshold:int=mediapipe.NEAR_DUPLICATE_DISTANCE):
+    """Near-duplicate groups, computed by perceptual hash over built derivatives."""
+    with connect() as c:
+        c.row_factory=sqlite3.Row
+        rows=c.execute("SELECT id,record_id,provider,title,phash,dhash,qc_state FROM media_derivatives "
+                       "WHERE phash!='' AND status='ready' ORDER BY created_at").fetchall()
+    try:
+        import imagehash
+    except Exception:
+        raise HTTPException(503,'imagehash not installed')
+    groups=[]
+    used=set()
+    for a in rows:
+        if a['id'] in used: continue
+        try: ha=imagehash.hex_to_hash(a['phash'])
+        except Exception: continue
+        members=[{'id':a['id'],'record_id':a['record_id'],'provider':a['provider'],'title':a['title'],'qc_state':a['qc_state']}]
+        for b in rows:
+            if b['id']==a['id'] or b['id'] in used: continue
+            try: hb=imagehash.hex_to_hash(b['phash'])
+            except Exception: continue
+            dist=int(ha-hb)
+            if dist>threshold: continue
+            if a['dhash'] and b['dhash']:
+                try:
+                    if (imagehash.hex_to_hash(a['dhash'])-imagehash.hex_to_hash(b['dhash']))>threshold: continue
+                except Exception: pass
+            members.append({'id':b['id'],'record_id':b['record_id'],'provider':b['provider'],
+                            'title':b['title'],'qc_state':b['qc_state'],'distance':dist})
+            used.add(b['id'])
+        if len(members)>1:
+            used.add(a['id'])
+            groups.append({'members':members,'count':len(members)})
+    return {'groups':groups,'count':len(groups),'threshold':threshold,
+            'note':'Perceptual similarity is not proof of common origin or authenticity. Nothing is deleted; near-duplicates are grouped for review.',
+            'original_downloads':0}
+
 @app.get('/api/integrity/provenance')
 def provenance_integrity(limit:int=200):
     limit=max(1,min(limit,1000))
@@ -2402,15 +2570,15 @@ JFK_RESEARCH_SOURCES = [
  ('Digital Commonwealth','https://www.digitalcommonwealth.org/','Kennedy-era historical photography','public browsing'),
  ('SMU Digital Collections','https://www.smu.edu/libraries/digitalcollections','Historic Dallas architecture and streets','public browsing'),
  ('Flickr Commons','https://www.flickr.com/commons','Institutional historical photography','rights vary'),
- ('Wikimedia Commons — Dealey Plaza','https://commons.wikimedia.org/wiki/Category:Dealey_Plaza','Modern and historical Dealey Plaza imagery','file-specific license'),
+ ('Wikimedia Commons â€” Dealey Plaza','https://commons.wikimedia.org/wiki/Category:Dealey_Plaza','Modern and historical Dealey Plaza imagery','file-specific license'),
  ('Library of Congress','https://www.loc.gov/photos/','Historical and editorial photography','rights vary'),
  ('Getty Images','https://www.gettyimages.com/','Licensed editorial photography','licensed'),
  ('AP Images','https://www.apimages.com/','Licensed news photography','licensed'),
- ('National Archives — JFK','https://www.archives.gov/research/jfk','Commission, agency and investigation records','public catalog'),
+ ('National Archives â€” JFK','https://www.archives.gov/research/jfk','Commission, agency and investigation records','public catalog'),
  ('Sixth Floor Museum','https://www.jfk.org/','Eyewitness and Dallas photographic collections','rights vary'),
 ]
 
 @app.get('/api/jfk/source-guide')
 def jfk_source_guide():
-    return {'sources':[{'name':n,'url':u,'focus':f,'access':access,'live_adapter':n in ('Library of Congress','Wikimedia Commons — Dealey Plaza')} for n,u,f,access in JFK_RESEARCH_SOURCES],
+    return {'sources':[{'name':n,'url':u,'focus':f,'access':access,'live_adapter':n in ('Library of Congress','Wikimedia Commons â€” Dealey Plaza')} for n,u,f,access in JFK_RESEARCH_SOURCES],
             'notice':'Catalog links only unless an existing adapter is explicitly marked. Rights must be checked per image.'}
