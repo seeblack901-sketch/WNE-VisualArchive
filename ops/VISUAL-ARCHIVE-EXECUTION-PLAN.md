@@ -6,6 +6,31 @@
 
 ---
 
+## STATUS UPDATE — 2026-11-04 (Phase 0 and Phase 1 complete)
+
+| Phase | Status |
+|---|---|
+| **0 — Safety net** | ✅ **DONE.** Git repo in the app dir (3 commits). DB backup + `PRAGMA integrity_check`. `Start-VisualArchive.bat` supervisor with logging + `-Watch` auto-restart (verified: killed the service, back healthy in 12s). Baseline recorded. |
+| **1 — Real images, derivatives, QC** | ✅ **DONE.** 104/104 derivatives built, 0 failed, 0 original downloads. Fetch failures 33 → 0. Bytes −55%. QC gate live. Keyset gallery live. |
+| 2 — Dedupe + cover integrity | ⬜ Next. Source-identity grouping first (12 LOC↔Commons pairs verified), then `canonical_id` + band-split hash index, then kill the 10.2 MB concept art, then seed 6 JFK collections. |
+| 3 — The museum | ⬜ After Phase 2. Dark ground `#0B0D0F`, one accent `#E8563F`, Playfair/Inter/IBM Plex Mono, no rounded media, delete hardcoded palette overrides, fix 3 AA contrast failures, Lighthouse ≥ 95. |
+| 4 — Speed + infinite scroll | 🟡 Partial. Keyset gallery + GZip + ETag + TTL cache done. `IntersectionObserver` sentinel, DOM cap, `/api/bootstrap`, cache tiers not yet done. |
+| 5 — IA restructure, text UI, Article Finder | ⬜ Not started. `/api/text/search` and `/api/phrase-timeline` still have **zero UI**. Article Finder on 18889 not running. |
+| 6 — More archives, coverage dashboard | ⬜ Not started. 5 live APIs → target 11+. |
+
+**Handoff:** `HANDOFF-VISUAL-ARCHIVE.md` (also inside the app repo at `ops/`).
+**Live app git log:** `3bd25af` (ops+handoff) → `12887bb` (Phase 1) → `9c16118` (baseline).
+
+### Measured, Phase 1
+
+```
+BEFORE   71 images loaded, 33 FAILED    8.72 MB    avg 126 KB/image
+AFTER   100 images ready,  0 FAILED    3.89 MB    avg  40 KB/image
+TESTS    61 passed / 1 failed   ->   89 passed / 1 skipped / 0 failed
+```
+
+---
+
 ## Where this actually stands
 
 The rebuild prompt is the *what*. This is the *what order, and how you know it's working.*
