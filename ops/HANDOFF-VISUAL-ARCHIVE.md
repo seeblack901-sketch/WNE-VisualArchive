@@ -56,11 +56,39 @@ AFTER   100 images ready,  0 FAILED    3.89 MB    avg  40 KB/image
 
 ```
 BEFORE   61 passed, 1 failed
-AFTER    89 passed, 1 skipped, 0 FAILED
+AFTER    93 passed, 1 skipped, 0 FAILED
 ```
 
-The previously-failing triage test now passes too. **27 new regression guards**
+The previously-failing triage test now passes too. **31 new regression guards**
 in `tests/test_media_pipeline.py`.
+
+### Gallery ranking — the "lowest quality images first" fix
+
+The gallery ordered by `created_at DESC` — **insertion order**. The grid led
+with 180×102 video posters.
+
+The gallery now uses a **single computed sort key**, so the `ORDER BY` and the
+keyset predicate can never drift apart:
+
+| Component | Order |
+|---|---|
+| `media_rank` | photographs (0) before video posters (1) |
+| `qc_rank` | pass (0) before warn (1) before quarantine (2) |
+| `sharpness` | descending (Laplacian variance) |
+| `width` | descending |
+| `id` | ascending, stable tiebreaker |
+
+Every component is fixed-width, so plain string comparison is correct.
+`/api/gallery` now **excludes video posters by default**; they remain
+reachable via `?media_type=video`. Nothing is lost — they just stop leading.
+
+**Verified:** 40 unique ids across 5 pages, **zero duplicates**. Photographs
+at 960×664 and 960×716 now lead instead of 180×102 posters.
+
+> This was found *after* the first ranking attempt shipped. The first attempt
+> used a hand-written `AND`/`OR` precedence chain and returned the same page
+> forever. **The single-sort-key approach is the fix** — do not hand-roll a
+> multi-column keyset predicate.
 
 ---
 
@@ -188,6 +216,11 @@ image, and each group carries a "N near-duplicates" chip with a reveal toggle.
 
 **Measured so far:** 17 near-duplicate hits at threshold 6 across 95 images.
 
+**Careful with the gallery predicate.** The gallery now orders by a computed
+`SORT_KEY`. If you add `canonical_id` filtering, fold it into the same
+`WHERE` clause — do **not** add a second keyset predicate on top, or the two
+will disagree and pages will repeat.
+
 ### 2.3 Kill the concept art
 
 `static/featured/*.png` — 11 files, **10.2 MB**, 1024×768 PNG, one generic
@@ -312,7 +345,7 @@ $app = "M:\WNE\.VISUAL ARCHIVE\WNE_Visual_Archive_v2.7\WNE_Visual_Archive_v2.7"
 
 # 1. Tests
 cd $app; python -m pytest tests -q
-#    expect: 89 passed, 1 skipped
+#    expect: 93 passed, 1 skipped
 
 # 2. Service
 (Invoke-WebRequest "http://127.0.0.1:18904/health" -UseBasicParsing).Content
@@ -321,12 +354,25 @@ cd $app; python -m pytest tests -q
 (Invoke-WebRequest "http://127.0.0.1:18904/api/qc/summary" -UseBasicParsing).Content
 #    expect: total 104, ready 104, failed 0, original_downloads 0
 
-# 4. Gallery serves keyset pages
-(Invoke-WebRequest "http://127.0.0.1:18904/api/gallery?limit=5" -UseBasicParsing).Content
+# 4. Gallery serves keyset pages, best first
+$g = (Invoke-WebRequest "http://127.0.0.1:18904/api/gallery?limit=5" -UseBasicParsing).Content | ConvertFrom-Json
+$g.items | Select-Object title,width,height,media_type,qc_state
+#    expect: photographs at 960px-ish FIRST, no video posters
 
-# 5. Git is clean
+# 5. Pagination has no duplicates
+$seen=@{}; $cur=""; $dup=0
+foreach($p in 1..5){
+  $u="http://127.0.0.1:18904/api/gallery?limit=8"
+  if($cur){$u+="&cursor="+[uri]::EscapeDataString($cur)}
+  $r=(Invoke-WebRequest $u -UseBasicParsing).Content | ConvertFrom-Json
+  foreach($i in $r.items){ if($seen.ContainsKey($i.id)){$dup++}else{$seen[$i.id]=1} }
+  $cur=$r.next_cursor
+}
+"unique $($seen.Count), duplicates $dup"   # expect duplicates 0
+
+# 6. Git is clean
 cd $app; git log --oneline; git status --short
 ```
 
-If step 1 shows fewer than 89 passed, something regressed — check
-`git diff 12887bb` before changing anything.
+If step 1 shows fewer than 93 passed, something regressed — check
+`git diff 40302fd` before changing anything.
