@@ -12,3 +12,5 @@ data/derivatives/
 data/thumbs/
 data/originals/
 build/__pycache__/
+ops/watchdog.log
+ops/watchdog.pid
