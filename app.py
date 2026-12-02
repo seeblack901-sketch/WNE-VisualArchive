@@ -1301,17 +1301,6 @@ def case_records(event_id:str='', status:str='', israel:str='', q:str='', limit:
             'note': 'Status separates documented findings from allegations. Verify each record at its linked source.',
             'read_only': True}
 
-@app.get('/api/case-records/{record_id}')
-def case_record(record_id:str):
-    with connect() as con:
-        row = con.execute('SELECT * FROM case_records WHERE id=?', (record_id,)).fetchone()
-    if not row:
-        raise HTTPException(404, 'Unknown case record')
-    d = dict(row)
-    ev = next((e for e in EVENTS if e[0] == d.get('event_id')), None)
-    d['event_name'] = ev[1] if ev else d.get('event_id')
-    d['event_year'] = ev[2] if ev else None
-    return d
 # ---- Cross-service inbound routing -------------------------------------------
 # Social Media Hunter / X Hunter / Montage Hunter post discovery leads here.
 # Metadata only. Nothing is downloaded. Everything lands in the approval queue.
@@ -1415,7 +1404,12 @@ GALLERY_FILE = ROOT / 'static' / 'gallery' / 'gallery.json'
 LOCAL_PICKS_FILE = ROOT / 'static' / 'gallery' / 'local_picks.json'
 
 def _gallery_load():
-    """Curated local picks plus crawled derivatives, merged and de-duplicated."""
+    """Curated local picks plus crawled derivatives, merged and de-duplicated.
+
+    Crawled rows are read from the derivative tables directly. The app's own
+    MEDIA helper sets journal_mode=WAL, which needs a write lock the crawler
+    may hold; that used to abort the merge and hide every crawled photo.
+    """
     data = {}
     for path in (LOCAL_PICKS_FILE, GALLERY_FILE):
         try:
@@ -1436,47 +1430,63 @@ def _gallery_load():
                 if ah:
                     seen.add(ah)
                 bucket.append(it)
-    # Crawled derivatives: QC-passed thumbnails only, never quarantined rows.
+
+    crawled = 0
     try:
-        with connect() as con:
-            con.row_factory = sqlite3.Row
-            rows = con.execute("""SELECT id, collection, title, provider, source_url, rights, license,
-                                  width, height, sharpness, phash, dhash, qc_state
-                                  FROM media_derivatives
-                                  WHERE status='ready' AND media_type='image'
-                                    AND qc_state IN ('pass','warn') AND collection IS NOT NULL
-                                  ORDER BY collection, sharpness DESC""").fetchall()
-            for r in rows:
-                event = (r['collection'] or '').split('/')[0]
-                if not event:
-                    continue
-                files = MEDIA.files_for(r['id'])
-                if not files:
-                    continue
-                thumb = next((f for f in files if f['width'] == 640), files[0])
-                full = next((f for f in files if f['width'] == 1280), files[-1])
-                bucket = data.setdefault(event, [])
-                if any(i.get('source_url') == r['source_url'] for i in bucket):
-                    continue
-                bucket.append({
-                    'caption': (r['title'] or 'Untitled')[:140],
-                    'why': f"Catalog lead from {r['provider']}. Verify provenance and rights at source.",
-                    'source_rel': '',
-                    'thumb': f"/deriv/{r['id']}/{thumb['width']}.{thumb['format']}",
-                    'full': f"/deriv/{r['id']}/{full['width']}.{full['format']}",
-                    'width': r['width'], 'height': r['height'],
-                    'megapixels': round((r['width'] or 0) * (r['height'] or 0) / 1e6, 2),
-                    'origin': 'discovery', 'rights': r['rights'] or 'unknown',
-                    'license': r['license'] or '',
-                    'source_name': r['provider'] or '',
-                    'source_url': r['source_url'] or '',
-                    'sharpness': r['sharpness'],
-                    'qc_state': r['qc_state'],
-                    'ahash': r['phash'] or '', 'dhash': r['dhash'] or '',
-                })
-    except sqlite3.Error:
-        pass
+        con = sqlite3.connect(str(DB), timeout=20)
+        con.row_factory = sqlite3.Row
+        rows = con.execute("""SELECT id, collection, title, provider, source_url, rights, license,
+                                     width, height, sharpness, phash, dhash, qc_state
+                              FROM media_derivatives
+                              WHERE status='ready' AND media_type='image'
+                                AND qc_state IN ('pass','warn') AND collection IS NOT NULL
+                              ORDER BY collection, sharpness DESC""").fetchall()
+        files_by_id = {}
+        if rows:
+            for f in con.execute("""SELECT derivative_id, width, format FROM media_derivative_files
+                                    WHERE derivative_id IN (%s)""" % ','.join('?' * len(rows)),
+                                  [r['id'] for r in rows]).fetchall():
+                files_by_id.setdefault(f['derivative_id'], []).append(
+                    {'width': f['width'], 'format': f['format']})
+        con.close()
+    except Exception:
+        rows = []
+
+    for r in rows:
+        try:
+            event = (r['collection'] or '').split('/')[0]
+            if not event:
+                continue
+            files = files_by_id.get(r['id']) or []
+            if not files:
+                continue
+            thumb = next((f for f in files if f['width'] == 640), files[0])
+            full = next((f for f in files if f['width'] == 1280), files[-1])
+            bucket = data.setdefault(event, [])
+            if any(i.get('source_url') == r['source_url'] for i in bucket):
+                continue
+            bucket.append({
+                'caption': (r['title'] or 'Untitled')[:140],
+                'why': "Catalog lead from %s. Verify provenance and rights at source." % (r['provider'] or 'a catalog'),
+                'source_rel': '',
+                'thumb': "/deriv/%s/%d.%s" % (r['id'], thumb['width'], thumb['format']),
+                'full': "/deriv/%s/%d.%s" % (r['id'], full['width'], full['format']),
+                'width': r['width'], 'height': r['height'],
+                'megapixels': round((r['width'] or 0) * (r['height'] or 0) / 1e6, 2),
+                'origin': 'discovery', 'rights': r['rights'] or 'unknown',
+                'license': r['license'] or '',
+                'source_name': r['provider'] or '',
+                'source_url': r['source_url'] or '',
+                'sharpness': r['sharpness'],
+                'qc_state': r['qc_state'],
+                'ahash': r['phash'] or '', 'dhash': r['dhash'] or '',
+            })
+            crawled += 1
+        except Exception:
+            continue
+    data['__crawled__'] = crawled
     return data
+
 
 def _gallery_meta(event_id):
     ev = next((e for e in EVENTS if e[0] == event_id), None)
@@ -1493,45 +1503,7 @@ CASE_TABLE_SQL = """CREATE TABLE IF NOT EXISTS case_records(
   actors TEXT, what_happened TEXT, israel_connection TEXT, status TEXT,
   source TEXT, source_url TEXT, note TEXT, created_at TEXT)"""
 
-def init_case_records():
-    with connect() as con:
-        con.executescript(CASE_TABLE_SQL)
 init_case_records()
-
-def _source_url(source):
-    s = (source or '').strip()
-    if not s:
-        return ''
-    if s.startswith('http'):
-        return s
-    if '.' in s and ' ' not in s:
-        return 'https://' + s
-    return ''
-
-@app.get('/api/case-records')
-def case_records(event_id:str='', status:str='', israel:str='', q:str='', limit:int=200):
-    """Structured case index with filters on event, status, Israel connection and free text."""
-    limit = max(1, min(limit, 500))
-    sql = 'SELECT * FROM case_records WHERE 1=1'; args = []
-    if event_id:
-        sql += ' AND event_id=?'; args.append(event_id)
-    if status:
-        sql += ' AND status=?'; args.append(status)
-    if israel:
-        sql += ' AND israel_connection=?'; args.append(israel)
-    if q:
-        sql += ' AND (name LIKE ? OR actors LIKE ? OR what_happened LIKE ? OR note LIKE ?)'
-        args.extend(['%' + q + '%'] * 4)
-    sql += ' ORDER BY y0, name LIMIT ?'; args.append(limit)
-    with connect() as con:
-        rows = [dict(r) for r in con.execute(sql, args)]
-        statuses = [r[0] for r in con.execute('SELECT DISTINCT status FROM case_records ORDER BY status')]
-        israel_kinds = [r[0] for r in con.execute('SELECT DISTINCT israel_connection FROM case_records ORDER BY israel_connection')]
-        totals = {r[0]: r[1] for r in con.execute('SELECT status, COUNT(*) FROM case_records GROUP BY status')}
-    return {'records': rows, 'count': len(rows), 'statuses': statuses,
-            'israel_connections': israel_kinds, 'status_totals': totals,
-            'note': 'Status separates documented findings from allegations. Verify each record at its linked source.',
-            'read_only': True}
 
 @app.get('/api/case-records/{record_id}')
 def case_record(record_id:str):
@@ -1643,35 +1615,6 @@ def gallery_event(event_id:str):
 GALLERY_FILE = ROOT / 'static' / 'gallery' / 'gallery.json'
 LOCAL_PICKS_FILE = ROOT / 'static' / 'gallery' / 'local_picks.json'
 
-def _gallery_load():
-    data = {}
-    for path in (LOCAL_PICKS_FILE, GALLERY_FILE):
-        try:
-            part = json.loads(path.read_text(encoding='utf-8'))
-        except (OSError, json.JSONDecodeError):
-            continue
-        for event, items in (part or {}).items():
-            if not isinstance(items, list):
-                continue
-            bucket = data.setdefault(event, [])
-            seen = {i.get('ahash') for i in bucket}
-            for it in items:
-                if not isinstance(it, dict) or not it.get('thumb'):
-                    continue
-                ah = it.get('ahash')
-                if ah and ah in seen:
-                    continue
-                if ah:
-                    seen.add(ah)
-                bucket.append(it)
-    return data
-
-def _gallery_meta(event_id):
-    ev = next((e for e in EVENTS if e[0] == event_id), None)
-    if not ev:
-        return None
-    return {'id': ev[0], 'name': ev[1], 'year': ev[2], 'category': ev[3]}
-
 # ---- Case records ------------------------------------------------------------
 # Structured, searchable index of Israel-linked cases. Status separates what is
 # documented from what is alleged, so a single status never overstates the
@@ -1681,135 +1624,7 @@ CASE_TABLE_SQL = """CREATE TABLE IF NOT EXISTS case_records(
   actors TEXT, what_happened TEXT, israel_connection TEXT, status TEXT,
   source TEXT, source_url TEXT, note TEXT, created_at TEXT)"""
 
-def init_case_records():
-    with connect() as con:
-        con.executescript(CASE_TABLE_SQL)
 init_case_records()
-
-def _source_url(source):
-    s = (source or '').strip()
-    if not s:
-        return ''
-    if s.startswith('http'):
-        return s
-    if '.' in s and ' ' not in s:
-        return 'https://' + s
-    return ''
-
-@app.get('/api/case-records')
-def case_records(event_id:str='', status:str='', israel:str='', q:str='', limit:int=200):
-    """Structured case index with filters on event, status, Israel connection and free text."""
-    limit = max(1, min(limit, 500))
-    sql = 'SELECT * FROM case_records WHERE 1=1'; args = []
-    if event_id:
-        sql += ' AND event_id=?'; args.append(event_id)
-    if status:
-        sql += ' AND status=?'; args.append(status)
-    if israel:
-        sql += ' AND israel_connection=?'; args.append(israel)
-    if q:
-        sql += ' AND (name LIKE ? OR actors LIKE ? OR what_happened LIKE ? OR note LIKE ?)'
-        args.extend(['%' + q + '%'] * 4)
-    sql += ' ORDER BY y0, name LIMIT ?'; args.append(limit)
-    with connect() as con:
-        rows = [dict(r) for r in con.execute(sql, args)]
-        statuses = [r[0] for r in con.execute('SELECT DISTINCT status FROM case_records ORDER BY status')]
-        israel_kinds = [r[0] for r in con.execute('SELECT DISTINCT israel_connection FROM case_records ORDER BY israel_connection')]
-        totals = {r[0]: r[1] for r in con.execute('SELECT status, COUNT(*) FROM case_records GROUP BY status')}
-    return {'records': rows, 'count': len(rows), 'statuses': statuses,
-            'israel_connections': israel_kinds, 'status_totals': totals,
-            'note': 'Status separates documented findings from allegations. Verify each record at its linked source.',
-            'read_only': True}
-
-@app.get('/api/case-records/{record_id}')
-def case_record(record_id:str):
-    with connect() as con:
-        row = con.execute('SELECT * FROM case_records WHERE id=?', (record_id,)).fetchone()
-    if not row:
-        raise HTTPException(404, 'Unknown case record')
-    d = dict(row)
-    ev = next((e for e in EVENTS if e[0] == d.get('event_id')), None)
-    d['event_name'] = ev[1] if ev else d.get('event_id')
-    d['event_year'] = ev[2] if ev else None
-    return d
-
-@app.get('/api/gallery/events')
-def gallery_events():
-    """Events that have a curated photograph gallery, ordered by year."""
-    data = _gallery_load()
-    out = []
-    for event_id, items in data.items():
-        meta = _gallery_meta(event_id)
-        if not meta:
-            continue
-        out.append({**meta, 'photo_count': len(items),
-                    'total_megapixels': round(sum(i.get('megapixels', 0) for i in items), 1),
-                    'origins': sorted({i.get('origin', 'unknown') for i in items})})
-    out.sort(key=lambda x: (x.get('year') or 0, x['name']))
-    return {'events': out, 'count': len(out),
-            'note': 'Six distinct photographs per event. Duplicates are collapsed by perceptual hash; images below the quality gate are excluded.'}
-
-@app.get('/api/gallery/{event_id}')
-def gallery_event(event_id:str):
-    """One event gallery with photographs, presentation order, articles and claims."""
-    meta = _gallery_meta(event_id)
-    if not meta:
-        raise HTTPException(404, 'Unknown event')
-    data = _gallery_load()
-    photos = data.get(event_id, [])
-    # presentation order: highest resolution first so the strongest frame opens the set
-    present = sorted(photos, key=lambda i: -(i.get('megapixels') or 0))
-    articles = []
-    claims = []
-    try:
-        with connect() as c:
-            for r in c.execute("SELECT id,title,source_url,publication,published_at FROM articles WHERE event_id=? ORDER BY rowid LIMIT 12", (event_id,)):
-                articles.append(dict(r))
-            for r in c.execute("SELECT id,statement,status,origin_ref,first_use_year,last_use_year FROM claims WHERE event_id=? ORDER BY rowid LIMIT 12", (event_id,)):
-                claims.append(dict(r))
-    except sqlite3.Error:
-        pass
-    return {**meta, 'photos': photos, 'photo_count': len(photos),
-            'present_order': [p.get('thumb') for p in present],
-            'articles': articles, 'claims': claims,
-            'quality': {'min_megapixels': 1.2, 'min_long_edge': 1200,
-                        'dedupe': 'average hash + difference hash, Hamming <= 6 / <= 8'},
-            'read_only': True}
-
-@app.get('/api/gallery/search')
-def gallery_search(q:str='', limit:int=40):
-    """Search galleries by event, caption, person, place or moment."""
-    q = (q or '').strip()
-    if len(q) < 2:
-        return {'query': q, 'results': [], 'hint': 'Type at least 2 characters.'}
-    like = f'%{q}%'
-    data = _gallery_load()
-    results = []
-    for event_id, items in data.items():
-        meta = _gallery_meta(event_id)
-        if not meta:
-            continue
-        if like.strip('%') in (meta['name'] + ' ' + meta['category']):
-            results.append({'type': 'event', 'event_id': event_id, 'title': meta['name'],
-                            'year': meta['year'], 'photo_count': len(items)})
-        for it in items:
-            cap = (it.get('caption') or '') + ' ' + (it.get('why') or '') + ' ' + (it.get('source_rel') or '')
-            if like in cap:
-                results.append({'type': 'photo', 'event_id': event_id, 'event_name': meta['name'],
-                                'year': meta['year'], 'caption': it.get('caption'),
-                                'thumb': it.get('thumb'), 'full': it.get('full'),
-                                'width': it.get('width'), 'height': it.get('height')})
-    try:
-        with connect() as c:
-            for r in c.execute("SELECT id,event_id,statement,status FROM claims WHERE statement LIKE ? LIMIT 20", (like,)):
-                results.append({'type': 'claim', 'event_id': r['event_id'], 'id': r['id'],
-                                'title': r['statement'], 'status': r['status']})
-            for r in c.execute("SELECT id,event_id,title FROM articles WHERE title LIKE ? LIMIT 20", (like,)):
-                results.append({'type': 'article', 'event_id': r['event_id'], 'id': r['id'],
-                                'title': r['title']})
-    except sqlite3.Error:
-        pass
-    return {'query': q, 'results': results[:limit], 'count': min(len(results), limit)}
 
 # ---- Nexus: the master research map (230 events, 93 nodes, 47 relationships) ----
 # Imported from the WNE nexus workbook. Every event carries a status and an
