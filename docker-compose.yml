@@ -7,11 +7,12 @@ services:
       dockerfile: Dockerfile
     ports:
       - "127.0.0.1:18904:18904"
+    # Named volume, not a Windows bind mount: SQLite needs POSIX shared memory
+    # for WAL, which a bind mount over 9p/gRPC cannot provide.
     volumes:
-      - ./data:/app/data
+      - va-data:/app/data
     environment:
       - WNE_ARCHIVE_DATA=/app/data
-      - WNE_CA_BUNDLE=
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18904/health"]
@@ -19,3 +20,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+
+volumes:
+  va-data:

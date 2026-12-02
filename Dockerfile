@@ -18,6 +18,7 @@ COPY app.py event_collections.json event_sources.json investigation_atlas.json \
 COPY static ./static
 COPY app-manifests ./app-manifests
 COPY qc_agent.py provenance_audit.py media_pipeline.py ./
+COPY build ./build
 
 RUN useradd --create-home --uid 10001 wne \
  && mkdir -p /app/data /app/data/originals /app/data/thumbs /app/data/display_variants \

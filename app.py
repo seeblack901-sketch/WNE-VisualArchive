@@ -370,7 +370,17 @@ MAX_UPLOAD = 2 * 1024 * 1024 * 1024
 
 def now(): return datetime.now(timezone.utc).isoformat()
 def connect():
-    c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; c.execute('PRAGMA journal_mode=WAL'); return c
+    # WAL needs POSIX shared memory, which a Docker bind mount on Windows cannot
+    # provide. Fall back to a rollback journal there instead of failing to boot.
+    c=sqlite3.connect(DB, timeout=30); c.row_factory=sqlite3.Row
+    try:
+        c.execute('PRAGMA journal_mode=WAL')
+    except sqlite3.OperationalError:
+        try:
+            c.execute('PRAGMA journal_mode=TRUNCATE')
+        except sqlite3.OperationalError:
+            pass
+    return c
 
 def init():
     with connect() as c:
