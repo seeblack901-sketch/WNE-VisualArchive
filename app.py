@@ -1242,6 +1242,524 @@ def phrase_timeline(phrase:str='', date_from:int=1800, date_to:int=2026, event_i
         'note': 'Counts reflect the locally ingested corpus only. Every hit carries its source for verification.'}
 
 
+# ---- Case records ------------------------------------------------------------
+# Structured, searchable index of Israel-linked cases. Status separates what is
+# documented from what is alleged, so a single status never overstates the
+# evidence. Every row keeps its source for independent verification.
+CASE_TABLE_SQL = """CREATE TABLE IF NOT EXISTS case_records(
+  id TEXT PRIMARY KEY, event_id TEXT, name TEXT, years TEXT, y0 INTEGER, y1 INTEGER,
+  actors TEXT, what_happened TEXT, israel_connection TEXT, status TEXT,
+  source TEXT, source_url TEXT, note TEXT, created_at TEXT)"""
+
+def init_case_records():
+    with connect() as con:
+        con.executescript(CASE_TABLE_SQL)
+init_case_records()
+
+def _source_url(source):
+    s = (source or '').strip()
+    if not s:
+        return ''
+    if s.startswith('http'):
+        return s
+    if '.' in s and ' ' not in s:
+        return 'https://' + s
+    return ''
+
+@app.get('/api/case-records')
+def case_records(event_id:str='', status:str='', israel:str='', q:str='', limit:int=200):
+    """Structured case index with filters on event, status, Israel connection and free text."""
+    limit = max(1, min(limit, 500))
+    sql = 'SELECT * FROM case_records WHERE 1=1'; args = []
+    if event_id:
+        sql += ' AND event_id=?'; args.append(event_id)
+    if status:
+        sql += ' AND status=?'; args.append(status)
+    if israel:
+        sql += ' AND israel_connection=?'; args.append(israel)
+    if q:
+        sql += ' AND (name LIKE ? OR actors LIKE ? OR what_happened LIKE ? OR note LIKE ?)'
+        args.extend(['%' + q + '%'] * 4)
+    sql += ' ORDER BY y0, name LIMIT ?'; args.append(limit)
+    with connect() as con:
+        rows = [dict(r) for r in con.execute(sql, args)]
+        statuses = [r[0] for r in con.execute('SELECT DISTINCT status FROM case_records ORDER BY status')]
+        israel_kinds = [r[0] for r in con.execute('SELECT DISTINCT israel_connection FROM case_records ORDER BY israel_connection')]
+        totals = {r[0]: r[1] for r in con.execute('SELECT status, COUNT(*) FROM case_records GROUP BY status')}
+    return {'records': rows, 'count': len(rows), 'statuses': statuses,
+            'israel_connections': israel_kinds, 'status_totals': totals,
+            'note': 'Status separates documented findings from allegations. Verify each record at its linked source.',
+            'read_only': True}
+
+@app.get('/api/case-records/{record_id}')
+def case_record(record_id:str):
+    with connect() as con:
+        row = con.execute('SELECT * FROM case_records WHERE id=?', (record_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, 'Unknown case record')
+    d = dict(row)
+    ev = next((e for e in EVENTS if e[0] == d.get('event_id')), None)
+    d['event_name'] = ev[1] if ev else d.get('event_id')
+    d['event_year'] = ev[2] if ev else None
+    return d
+# ---- Cross-service inbound routing -------------------------------------------
+# Social Media Hunter / X Hunter / Montage Hunter post discovery leads here.
+# Metadata only. Nothing is downloaded. Everything lands in the approval queue.
+HUNTER_SOURCES = {
+  'social-media-hunter': {'name':'Social Media Hunter','accepts':['image','video','document'],
+      'note':'Social posts, threads and platform media. Expect low resolution and unknown rights.'},
+  'x-hunter': {'name':'X Hunter','accepts':['image','video','document'],
+      'note':'X/Twitter posts and linked media. Capture the canonical post URL, not the media CDN URL.'},
+  'montage-hunter': {'name':'Montage Hunter','accepts':['video','image'],
+      'note':'Video segments and keyframes. Include transcript excerpts and timecodes when known.'},
+  'scout-director': {'name':'Scout Director','accepts':['image','video','audio','document'],
+      'note':'Curated institutional leads found by the scouting engine.'},
+  'article-intelligence': {'name':'Article Intelligence','accepts':['document'],
+      'note':'Extracted articles and quotes. Use /api/text/ingest for full text instead.'},
+}
+
+class InboundLead(BaseModel):
+    title: str = Field(min_length=1, max_length=400)
+    source_url: str
+    preview_url: str = ''
+    media_type: Literal['image','video','audio','document'] = 'image'
+    creator: str = ''
+    captured_at: str = ''
+    rights: Literal['unknown','public-domain','cc-by','cc-by-sa','permission','restricted'] = 'unknown'
+    license: str = ''
+    notes: str = ''
+    duration_s: float | None = None
+    transcript: str = ''
+
+class InboundBatch(BaseModel):
+    source: str
+    event_id: str
+    items: list[InboundLead] = Field(min_length=1, max_length=50)
+    requester: str = ''
+
+@app.get('/api/leads/routing')
+def leads_routing():
+    """Where each external collector should send what, and what we will not accept."""
+    return {'schema':'wne.lead-routing.v1','endpoint':'POST /api/leads/inbound',
+      'sources':{k:{**v,'event_ids':[e[0] for e in EVENTS]} for k,v in HUNTER_SOURCES.items()},
+      'rules':{
+        'metadata_only':'Originals are never downloaded by this endpoint. Preview URLs only.',
+        'rights_must_be_stated':'Unknown rights stay unknown; they are never upgraded to public domain.',
+        'batch_limit':50,
+        'every_item_needs_source_url':'A canonical source record URL, not a CDN link, so the lead can be verified.',
+        'event_id_required':'Leads without a WNE event id are rejected so nothing lands uncategorised.',
+        'video_timecodes':'For video, supply duration_s and put timecodes in notes as HH:MM:SS.'},
+      'read_only':True}
+
+@app.post('/api/leads/inbound')
+def leads_inbound(batch:InboundBatch):
+    """Accept discovery leads from external collectors into the approval queue."""
+    if batch.source not in HUNTER_SOURCES:
+        raise HTTPException(400,'Unknown source. Use: '+', '.join(HUNTER_SOURCES))
+    spec=HUNTER_SOURCES[batch.source]
+    bad=[i.title for i in batch.items if i.media_type not in spec['accepts']]
+    if bad:
+        raise HTTPException(400,f"{batch.source} does not accept: {', '.join(sorted(set(bad)))}")
+    with connect() as c:
+        if not c.execute('SELECT 1 FROM events WHERE id=?',(batch.event_id,)).fetchone():
+            raise HTTPException(400,'Unknown event_id')
+        saved=existing=0; rejected=0; ids=[]
+        for item in batch.items:
+            if not valid_http_url(item.source_url):
+                rejected+=1; continue
+            row=c.execute('SELECT id FROM candidates WHERE event_id=? AND source_url=?',(batch.event_id,item.source_url)).fetchone()
+            if row:
+                existing+=1; ids.append(row['id']); continue
+            cid=uuid.uuid4().hex
+            note=item.notes or ''
+            if item.transcript:
+                note=(note+' | transcript: '+item.transcript[:4000]).strip(' |')
+            if item.duration_s is not None:
+                note=(note+f" | duration: {item.duration_s:.1f}s").strip(' |')
+            c.execute("INSERT INTO candidates(id,event_id,title,source_name,source_url,preview_url,media_type,creator,captured_at,rights,license,notes,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+              (cid,batch.event_id,item.title,batch.source,item.source_url,item.preview_url,
+               item.media_type,item.creator,item.captured_at,item.rights,item.license,note,'discovered',now()))
+            saved+=1; ids.append(cid)
+    return {'source':batch.source,'event_id':batch.event_id,'saved':saved,'existing':existing,
+      'rejected':rejected,'candidate_ids':ids,'original_downloads':0,
+      'note':'Leads entered the review queue as metadata. Nothing was downloaded. Rights recorded as supplied.'}
+
+@app.get('/api/events/{event_id}/segments')
+def event_segments(event_id:str):
+    """Collection segments for an event, with per-segment record counts."""
+    event,config,groups=collection_config(event_id)
+    out=[]
+    with connect() as c:
+        for gid,name,scope in groups:
+            n=c.execute("SELECT COUNT(*) FROM collection_memberships m JOIN candidates cd ON cd.id=m.record_id WHERE m.record_type='candidates' AND m.collection_id=?",(gid,)).fetchone()[0]
+            a=c.execute("SELECT COUNT(*) FROM collection_memberships m JOIN assets s ON s.id=m.record_id WHERE m.record_type='assets' AND m.collection_id=?",(gid,)).fetchone()[0]
+            out.append({'id':gid,'name':name,'scope':scope,'candidates':n,'assets':a})
+    return {'event_id':event_id,'event_name':event[1],'category':event[3],
+      'segment_source':'override' if event_id in (config.get('overrides') or {}) else 'category',
+      'segments':out,'count':len(out),'read_only':True}
+
+# ---- Gallery: curated, deduplicated, quality-gated event galleries -----------
+# Photos come from local archives (official originals) and from Discovery,
+# cached to static/gallery/img so the browser never downloads a 138MP scan.
+GALLERY_FILE = ROOT / 'static' / 'gallery' / 'gallery.json'
+LOCAL_PICKS_FILE = ROOT / 'static' / 'gallery' / 'local_picks.json'
+
+def _gallery_load():
+    data = {}
+    for path in (LOCAL_PICKS_FILE, GALLERY_FILE):
+        try:
+            part = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for event, items in (part or {}).items():
+            if not isinstance(items, list):
+                continue
+            bucket = data.setdefault(event, [])
+            seen = {i.get('ahash') for i in bucket}
+            for it in items:
+                if not isinstance(it, dict) or not it.get('thumb'):
+                    continue
+                ah = it.get('ahash')
+                if ah and ah in seen:
+                    continue
+                if ah:
+                    seen.add(ah)
+                bucket.append(it)
+    return data
+
+def _gallery_meta(event_id):
+    ev = next((e for e in EVENTS if e[0] == event_id), None)
+    if not ev:
+        return None
+    return {'id': ev[0], 'name': ev[1], 'year': ev[2], 'category': ev[3]}
+
+# ---- Case records ------------------------------------------------------------
+# Structured, searchable index of Israel-linked cases. Status separates what is
+# documented from what is alleged, so a single status never overstates the
+# evidence. Every row keeps its source for independent verification.
+CASE_TABLE_SQL = """CREATE TABLE IF NOT EXISTS case_records(
+  id TEXT PRIMARY KEY, event_id TEXT, name TEXT, years TEXT, y0 INTEGER, y1 INTEGER,
+  actors TEXT, what_happened TEXT, israel_connection TEXT, status TEXT,
+  source TEXT, source_url TEXT, note TEXT, created_at TEXT)"""
+
+def init_case_records():
+    with connect() as con:
+        con.executescript(CASE_TABLE_SQL)
+init_case_records()
+
+def _source_url(source):
+    s = (source or '').strip()
+    if not s:
+        return ''
+    if s.startswith('http'):
+        return s
+    if '.' in s and ' ' not in s:
+        return 'https://' + s
+    return ''
+
+@app.get('/api/case-records')
+def case_records(event_id:str='', status:str='', israel:str='', q:str='', limit:int=200):
+    """Structured case index with filters on event, status, Israel connection and free text."""
+    limit = max(1, min(limit, 500))
+    sql = 'SELECT * FROM case_records WHERE 1=1'; args = []
+    if event_id:
+        sql += ' AND event_id=?'; args.append(event_id)
+    if status:
+        sql += ' AND status=?'; args.append(status)
+    if israel:
+        sql += ' AND israel_connection=?'; args.append(israel)
+    if q:
+        sql += ' AND (name LIKE ? OR actors LIKE ? OR what_happened LIKE ? OR note LIKE ?)'
+        args.extend(['%' + q + '%'] * 4)
+    sql += ' ORDER BY y0, name LIMIT ?'; args.append(limit)
+    with connect() as con:
+        rows = [dict(r) for r in con.execute(sql, args)]
+        statuses = [r[0] for r in con.execute('SELECT DISTINCT status FROM case_records ORDER BY status')]
+        israel_kinds = [r[0] for r in con.execute('SELECT DISTINCT israel_connection FROM case_records ORDER BY israel_connection')]
+        totals = {r[0]: r[1] for r in con.execute('SELECT status, COUNT(*) FROM case_records GROUP BY status')}
+    return {'records': rows, 'count': len(rows), 'statuses': statuses,
+            'israel_connections': israel_kinds, 'status_totals': totals,
+            'note': 'Status separates documented findings from allegations. Verify each record at its linked source.',
+            'read_only': True}
+
+@app.get('/api/case-records/{record_id}')
+def case_record(record_id:str):
+    with connect() as con:
+        row = con.execute('SELECT * FROM case_records WHERE id=?', (record_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, 'Unknown case record')
+    d = dict(row)
+    ev = next((e for e in EVENTS if e[0] == d.get('event_id')), None)
+    d['event_name'] = ev[1] if ev else d.get('event_id')
+    d['event_year'] = ev[2] if ev else None
+    return d
+
+@app.get('/api/gallery/events')
+def gallery_events():
+    """Events with a curated gallery, case records, or both - ordered by year."""
+    data = _gallery_load()
+    case_counts = {}
+    try:
+        with connect() as c:
+            for r in c.execute('SELECT event_id, COUNT(*) FROM case_records GROUP BY event_id'):
+                case_counts[r[0]] = r[1]
+    except sqlite3.Error:
+        pass
+    event_ids = set(data) | set(case_counts)
+    out = []
+    for event_id in event_ids:
+        items = data.get(event_id, [])
+        meta = _gallery_meta(event_id)
+        if not meta:
+            continue
+        out.append({**meta, 'photo_count': len(items),
+                    'case_count': case_counts.get(event_id, 0),
+                    'total_megapixels': round(sum(i.get('megapixels', 0) for i in items), 1),
+                    'origins': sorted({i.get('origin', 'unknown') for i in items}) if items else []})
+    out.sort(key=lambda x: (x.get('year') or 0, x['name']))
+    return {'events': out, 'count': len(out),
+            'note': 'Photographs are distinct, quality-gated and de-duplicated. Case records keep their own status and source.'}
+
+@app.get('/api/gallery/search')
+def gallery_search(q:str='', limit:int=40):
+    """Search galleries by event, caption, person, place or moment."""
+    q = (q or '').strip()
+    if len(q) < 2:
+        return {'query': q, 'results': [], 'hint': 'Type at least 2 characters.'}
+    like = f'%{q}%'
+    data = _gallery_load()
+    results = []
+    for event_id, items in data.items():
+        meta = _gallery_meta(event_id)
+        if not meta:
+            continue
+        if like.strip('%') in (meta['name'] + ' ' + meta['category']):
+            results.append({'type': 'event', 'event_id': event_id, 'title': meta['name'],
+                            'year': meta['year'], 'photo_count': len(items)})
+        for it in items:
+            cap = (it.get('caption') or '') + ' ' + (it.get('why') or '') + ' ' + (it.get('source_rel') or '')
+            if like in cap:
+                results.append({'type': 'photo', 'event_id': event_id, 'event_name': meta['name'],
+                                'year': meta['year'], 'caption': it.get('caption'),
+                                'thumb': it.get('thumb'), 'full': it.get('full'),
+                                'width': it.get('width'), 'height': it.get('height')})
+    try:
+        with connect() as c:
+            for r in c.execute("SELECT id,event_id,statement,status FROM claims WHERE statement LIKE ? LIMIT 20", (like,)):
+                results.append({'type': 'claim', 'event_id': r['event_id'], 'id': r['id'],
+                                'title': r['statement'], 'status': r['status']})
+            for r in c.execute("SELECT id,event_id,title FROM articles WHERE title LIKE ? LIMIT 20", (like,)):
+                results.append({'type': 'article', 'event_id': r['event_id'], 'id': r['id'],
+                                'title': r['title']})
+    except sqlite3.Error:
+        pass
+    return {'query': q, 'results': results[:limit], 'count': min(len(results), limit)}
+
+@app.get('/api/gallery/{event_id}')
+def gallery_event(event_id:str):
+    """One event gallery with photographs, presentation order, articles and claims."""
+    meta = _gallery_meta(event_id)
+    if not meta:
+        raise HTTPException(404, 'Unknown event')
+    data = _gallery_load()
+    photos = data.get(event_id, [])
+    # presentation order: highest resolution first so the strongest frame opens the set
+    present = sorted(photos, key=lambda i: -(i.get('megapixels') or 0))
+    articles = []
+    claims = []
+    cases = []
+    try:
+        with connect() as c:
+            for r in c.execute("SELECT id,title,source_url,publication,published_at FROM articles WHERE event_id=? ORDER BY rowid LIMIT 12", (event_id,)):
+                articles.append(dict(r))
+            for r in c.execute("SELECT id,statement,status,origin_ref,first_use_year,last_use_year FROM claims WHERE event_id=? ORDER BY rowid LIMIT 12", (event_id,)):
+                claims.append(dict(r))
+            for r in c.execute("SELECT id,name,years,actors,what_happened,israel_connection,status,source,source_url,note FROM case_records WHERE event_id=? ORDER BY y0,name", (event_id,)):
+                cases.append(dict(r))
+    except sqlite3.Error:
+        pass
+    return {**meta, 'photos': photos, 'photo_count': len(photos),
+            'present_order': [p.get('thumb') for p in present],
+            'articles': articles, 'claims': claims, 'case_records': cases,
+            'quality': {'min_megapixels': 1.2, 'min_long_edge': 1200,
+                        'dedupe': 'average hash + difference hash, Hamming <= 6 / <= 8'},
+            'read_only': True}
+
+
+# ---- Gallery: curated, deduplicated, quality-gated event galleries -----------
+# Photos come from local archives (official originals) and from Discovery,
+# cached to static/gallery/img so the browser never downloads a 138MP scan.
+GALLERY_FILE = ROOT / 'static' / 'gallery' / 'gallery.json'
+LOCAL_PICKS_FILE = ROOT / 'static' / 'gallery' / 'local_picks.json'
+
+def _gallery_load():
+    data = {}
+    for path in (LOCAL_PICKS_FILE, GALLERY_FILE):
+        try:
+            part = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for event, items in (part or {}).items():
+            if not isinstance(items, list):
+                continue
+            bucket = data.setdefault(event, [])
+            seen = {i.get('ahash') for i in bucket}
+            for it in items:
+                if not isinstance(it, dict) or not it.get('thumb'):
+                    continue
+                ah = it.get('ahash')
+                if ah and ah in seen:
+                    continue
+                if ah:
+                    seen.add(ah)
+                bucket.append(it)
+    return data
+
+def _gallery_meta(event_id):
+    ev = next((e for e in EVENTS if e[0] == event_id), None)
+    if not ev:
+        return None
+    return {'id': ev[0], 'name': ev[1], 'year': ev[2], 'category': ev[3]}
+
+# ---- Case records ------------------------------------------------------------
+# Structured, searchable index of Israel-linked cases. Status separates what is
+# documented from what is alleged, so a single status never overstates the
+# evidence. Every row keeps its source for independent verification.
+CASE_TABLE_SQL = """CREATE TABLE IF NOT EXISTS case_records(
+  id TEXT PRIMARY KEY, event_id TEXT, name TEXT, years TEXT, y0 INTEGER, y1 INTEGER,
+  actors TEXT, what_happened TEXT, israel_connection TEXT, status TEXT,
+  source TEXT, source_url TEXT, note TEXT, created_at TEXT)"""
+
+def init_case_records():
+    with connect() as con:
+        con.executescript(CASE_TABLE_SQL)
+init_case_records()
+
+def _source_url(source):
+    s = (source or '').strip()
+    if not s:
+        return ''
+    if s.startswith('http'):
+        return s
+    if '.' in s and ' ' not in s:
+        return 'https://' + s
+    return ''
+
+@app.get('/api/case-records')
+def case_records(event_id:str='', status:str='', israel:str='', q:str='', limit:int=200):
+    """Structured case index with filters on event, status, Israel connection and free text."""
+    limit = max(1, min(limit, 500))
+    sql = 'SELECT * FROM case_records WHERE 1=1'; args = []
+    if event_id:
+        sql += ' AND event_id=?'; args.append(event_id)
+    if status:
+        sql += ' AND status=?'; args.append(status)
+    if israel:
+        sql += ' AND israel_connection=?'; args.append(israel)
+    if q:
+        sql += ' AND (name LIKE ? OR actors LIKE ? OR what_happened LIKE ? OR note LIKE ?)'
+        args.extend(['%' + q + '%'] * 4)
+    sql += ' ORDER BY y0, name LIMIT ?'; args.append(limit)
+    with connect() as con:
+        rows = [dict(r) for r in con.execute(sql, args)]
+        statuses = [r[0] for r in con.execute('SELECT DISTINCT status FROM case_records ORDER BY status')]
+        israel_kinds = [r[0] for r in con.execute('SELECT DISTINCT israel_connection FROM case_records ORDER BY israel_connection')]
+        totals = {r[0]: r[1] for r in con.execute('SELECT status, COUNT(*) FROM case_records GROUP BY status')}
+    return {'records': rows, 'count': len(rows), 'statuses': statuses,
+            'israel_connections': israel_kinds, 'status_totals': totals,
+            'note': 'Status separates documented findings from allegations. Verify each record at its linked source.',
+            'read_only': True}
+
+@app.get('/api/case-records/{record_id}')
+def case_record(record_id:str):
+    with connect() as con:
+        row = con.execute('SELECT * FROM case_records WHERE id=?', (record_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, 'Unknown case record')
+    d = dict(row)
+    ev = next((e for e in EVENTS if e[0] == d.get('event_id')), None)
+    d['event_name'] = ev[1] if ev else d.get('event_id')
+    d['event_year'] = ev[2] if ev else None
+    return d
+
+@app.get('/api/gallery/events')
+def gallery_events():
+    """Events that have a curated photograph gallery, ordered by year."""
+    data = _gallery_load()
+    out = []
+    for event_id, items in data.items():
+        meta = _gallery_meta(event_id)
+        if not meta:
+            continue
+        out.append({**meta, 'photo_count': len(items),
+                    'total_megapixels': round(sum(i.get('megapixels', 0) for i in items), 1),
+                    'origins': sorted({i.get('origin', 'unknown') for i in items})})
+    out.sort(key=lambda x: (x.get('year') or 0, x['name']))
+    return {'events': out, 'count': len(out),
+            'note': 'Six distinct photographs per event. Duplicates are collapsed by perceptual hash; images below the quality gate are excluded.'}
+
+@app.get('/api/gallery/{event_id}')
+def gallery_event(event_id:str):
+    """One event gallery with photographs, presentation order, articles and claims."""
+    meta = _gallery_meta(event_id)
+    if not meta:
+        raise HTTPException(404, 'Unknown event')
+    data = _gallery_load()
+    photos = data.get(event_id, [])
+    # presentation order: highest resolution first so the strongest frame opens the set
+    present = sorted(photos, key=lambda i: -(i.get('megapixels') or 0))
+    articles = []
+    claims = []
+    try:
+        with connect() as c:
+            for r in c.execute("SELECT id,title,source_url,publication,published_at FROM articles WHERE event_id=? ORDER BY rowid LIMIT 12", (event_id,)):
+                articles.append(dict(r))
+            for r in c.execute("SELECT id,statement,status,origin_ref,first_use_year,last_use_year FROM claims WHERE event_id=? ORDER BY rowid LIMIT 12", (event_id,)):
+                claims.append(dict(r))
+    except sqlite3.Error:
+        pass
+    return {**meta, 'photos': photos, 'photo_count': len(photos),
+            'present_order': [p.get('thumb') for p in present],
+            'articles': articles, 'claims': claims,
+            'quality': {'min_megapixels': 1.2, 'min_long_edge': 1200,
+                        'dedupe': 'average hash + difference hash, Hamming <= 6 / <= 8'},
+            'read_only': True}
+
+@app.get('/api/gallery/search')
+def gallery_search(q:str='', limit:int=40):
+    """Search galleries by event, caption, person, place or moment."""
+    q = (q or '').strip()
+    if len(q) < 2:
+        return {'query': q, 'results': [], 'hint': 'Type at least 2 characters.'}
+    like = f'%{q}%'
+    data = _gallery_load()
+    results = []
+    for event_id, items in data.items():
+        meta = _gallery_meta(event_id)
+        if not meta:
+            continue
+        if like.strip('%') in (meta['name'] + ' ' + meta['category']):
+            results.append({'type': 'event', 'event_id': event_id, 'title': meta['name'],
+                            'year': meta['year'], 'photo_count': len(items)})
+        for it in items:
+            cap = (it.get('caption') or '') + ' ' + (it.get('why') or '') + ' ' + (it.get('source_rel') or '')
+            if like in cap:
+                results.append({'type': 'photo', 'event_id': event_id, 'event_name': meta['name'],
+                                'year': meta['year'], 'caption': it.get('caption'),
+                                'thumb': it.get('thumb'), 'full': it.get('full'),
+                                'width': it.get('width'), 'height': it.get('height')})
+    try:
+        with connect() as c:
+            for r in c.execute("SELECT id,event_id,statement,status FROM claims WHERE statement LIKE ? LIMIT 20", (like,)):
+                results.append({'type': 'claim', 'event_id': r['event_id'], 'id': r['id'],
+                                'title': r['statement'], 'status': r['status']})
+            for r in c.execute("SELECT id,event_id,title FROM articles WHERE title LIKE ? LIMIT 20", (like,)):
+                results.append({'type': 'article', 'event_id': r['event_id'], 'id': r['id'],
+                                'title': r['title']})
+    except sqlite3.Error:
+        pass
+    return {'query': q, 'results': results[:limit], 'count': min(len(results), limit)}
+
 @app.get('/api/qc/variants')
 def qc_variants():
     """List display variants."""
@@ -1611,7 +2129,11 @@ def collection_config(event_id):
     event=next((e for e in EVENTS if e[0]==event_id),None)
     if not event:raise HTTPException(404,'Unknown event')
     config=json.loads((ROOT/'event_collections.json').read_text(encoding='utf-8'))
-    groups=config['overrides'].get(event_id,config['baseline'])
+    groups=(config.get('overrides') or {}).get(event_id)
+    if not groups:
+        groups=(config.get('category_segments') or {}).get(event[3])
+    if not groups:
+        groups=config['baseline']
     return event,config,groups
 
 @app.get('/api/events/{event_id}/collections')

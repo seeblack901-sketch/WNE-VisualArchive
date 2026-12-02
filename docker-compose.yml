@@ -1,0 +1,21 @@
+services:
+  wne-visarchive:
+    container_name: wne-visarchive
+    image: wne-visarchive:2.9.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:18904:18904"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - WNE_ARCHIVE_DATA=/app/data
+      - WNE_CA_BUNDLE=
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18904/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

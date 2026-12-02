@@ -160,6 +160,40 @@ header small{color:var(--muted);font-size:.75rem}
 .global-search{display:flex;gap:8px;align-items:center;min-width:280px;max-width:420px;flex:1;margin:0 20px}
 .global-search input{margin:0}
 .global-results{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);margin-top:8px;max-height:60vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.gal-shell{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+.gal-index{position:sticky;top:80px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px;max-height:calc(100vh - 120px);overflow-y:auto}
+.gal-index-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:8px 12px 10px}
+.gal-index-item{display:flex;width:100%;align-items:baseline;gap:10px;padding:9px 12px;border:none;background:transparent;color:var(--text2);border-radius:var(--radius-sm);text-align:left;font-size:.88rem}
+.gal-index-item:hover{background:var(--surface2);color:var(--text)}
+.gal-index-item.active{background:var(--surface3);color:var(--accent);font-weight:600}
+.gal-index-year{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);min-width:38px}
+.gal-index-item.active .gal-index-year{color:var(--accent)}
+.gal-index-name{flex:1}
+.gal-index-count{font-size:.7rem;color:var(--muted2)}
+.gal-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:22px 24px;background:linear-gradient(120deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:20px}
+.gal-title{font-size:clamp(1.9rem,4vw,2.9rem);margin:2px 0 6px;letter-spacing:-.02em}
+.gal-sub{color:var(--muted);font-size:.88rem}
+.gal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal-card{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:zoom-in;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.gal-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:var(--shadow)}
+.gal-card img{width:100%;height:210px;object-fit:cover;display:block}
+.gal-card figcaption{padding:10px 12px}
+.gal-cap{display:block;font-size:.78rem;line-height:1.35;color:var(--text2);font-weight:500}
+.gal-dims{display:block;font-family:var(--font-mono);font-size:.66rem;color:var(--muted2);margin-top:4px}
+.gal-h3{font-size:1.15rem;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.gal-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.gal-case{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:var(--radius);padding:14px}
+.gal-case-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
+.gal-case-head b{font-size:.88rem;line-height:1.4;font-weight:600}
+.gal-articles{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.gal-articles li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-size:.86rem}
+.gal-tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.gal-tab{padding:9px 16px;border:none;background:transparent;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}
+.gal-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+@media(max-width:900px){.gal-shell{grid-template-columns:1fr}.gal-index{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}.gal-index-title{width:100%}.gal-index-item{width:auto;flex:0 0 auto}.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gal-grid{grid-template-columns:1fr}}
+
 </style></head><body><header><div><h1>◈ Visual Archive <span>/ EVIDENCE</span></h1><small>Who Needs Enemies · Evidence Archive</small></div><div class="global-search"><input id="globalSearch" placeholder="Search events, assets, leads… (e.g. JFK)"><div id="globalResults" class="global-results" style="display:none;position:absolute;top:60px;z-index:100"></div></div><button id="themeToggle" title="Toggle light / dark theme" style="white-space:nowrap">☾ Dark</button><span class="muted" id="serverVersion">LOCAL-FIRST · <a href="/api/system/status" target="_blank" rel="noopener">server</a></span></header><div class="shell"><aside>
 <div class="group-label">Explore</div>
 <button class="active" data-page="discover">&#9670; Discovery</button>
@@ -190,7 +224,7 @@ function nav(page){state.page=page;if(page==='queue'){loadQueue();return}documen
 document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
 function syncThemeLabel(){try{const t=document.documentElement.dataset.theme||'light';const b=document.getElementById('themeToggle');if(b)b.textContent=t==='light'?'\u263e Dark':'\u2600 Light'}catch(e){}}
 try{syncThemeLabel();const tb=document.getElementById('themeToggle');if(tb)tb.onclick=()=>{try{const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=cur;try{localStorage.setItem('wne-theme',cur)}catch(e){}syncThemeLabel()}catch(e){}}}catch(e){}
-function render(){const c=document.getElementById('content');if(state.page==='collections'){renderEventCollections(c);return}if(state.page==='authenticity'){renderAuthenticity(c);return}if(state.page==='spatial'){renderSpatial(c);return}if(state.page==='discover'){renderDiscovery(c);return}if(state.page==='gallery'){c.innerHTML=`<div class="top"><div><h2>Evidence Gallery</h2><div class="muted">Photographs, original footage, audio, and documents · recreations excluded</div></div><button onclick="nav('ingest')">+ Import Media</button></div><div class="stats">${[['Events',stats.events],['Library assets',stats.assets],['Sources',stats.sources]].concat(stats.images?[['Photographs',stats.images]]:[]).concat(stats.video?[['Videos',stats.video]]:[]).map(([k,v])=>`<div class="stat"><small>${k}</small><strong>${v||0}</strong></div>`).join('')}</div><div class="filters"><input id="search" placeholder="Search files, descriptions, photographers..." value="${esc(state.q)}"><select id="eventFilter"><option value="">All events</option>${events.map(e=>`<option value="${e.id}" ${state.event===e.id?'selected':''}>${esc(e.name)}</option>`).join('')}</select><select id="mediaFilter">${[['','All media'],['image','Photos'],['video','Video'],['audio','Audio'],['document','Documents']].map(([v,l])=>`<option value="${v}" ${state.media===v?'selected':''}>${l}</option>`).join('')}</select><select id="rightsFilter">${[['','All rights'],['unknown','Unknown'],['public-domain','Public domain'],['cc-by','CC BY'],['cc-by-sa','CC BY-SA'],['permission','Permission'],['restricted','Restricted']].map(([v,l])=>`<option value="${v}" ${state.rights===v?'selected':''}>${l}</option>`).join('')}</select></div>${assets.length?`<div class="grid">${assets.map(a=>`<div class="card" onclick="showAsset('${a.id}')"><div class="thumb">${a.thumbnail?`<img loading="lazy" decoding="async" src="${a.thumbnail}">`:a.media_type==='video'?'▶':a.media_type==='audio'?'♫':a.media_type==='document'?'▤':'▧'}</div><div class="body"><b>${esc(a.filename)}</b><small>${esc(events.find(e=>e.id===a.event_id)?.name||'')} · ${esc(a.source_name||'Source not set')}</small><br><span class="pill">${esc(a.media_type)}</span><span class="pill">${esc(a.rights)}</span><span class="pill">${esc(a.authenticity_lane==='archive'?'VERIFIED ARCHIVE':a.authenticity_lane==='recreation'?'RECREATION — NOT EVIDENCE':'UNVERIFIED — REVIEW')}</span></div></div>`).join('')}</div>`:'<div class="notice">Library is empty. Run Discovery to pull live leads, then import reviewed originals. Import locally held media to populate the gallery. The event registry is ready; no archive files have been downloaded automatically.</div>'}`;document.getElementById('search').oninput=e=>{state.q=e.target.value;clearTimeout(window.searchDelay);window.searchDelay=setTimeout(loadAssets,300)};['event','media','rights'].forEach(k=>document.getElementById(k+'Filter').onchange=e=>{state[k]=e.target.value;loadAssets()});}
+function render(){const c=document.getElementById('content');if(state.page==='collections'){renderEventCollections(c);return}if(state.page==='authenticity'){renderAuthenticity(c);return}if(state.page==='spatial'){renderSpatial(c);return}if(state.page==='discover'){renderDiscovery(c);return}if(state.page==='gallery'){renderGallery(c);return}
 else if(state.page==='events'){c.innerHTML=`<div class="eyebrow">EVIDENCE / BROWSE</div><h2>All Events</h2><p class="muted">${events.length} investigations. Click an event to open its gallery. Asset counts show reviewed imports only — discovery leads live under Discovery.</p><div class="eventlist">${events.map(e=>`<div class="event" onclick="openEvent('${e.id}')"><b>${esc(e.name)}</b><small>${e.year} · ${esc(e.category)}</small><div style="margin-top:9px"><span class="badge badge-scaffold">${e.asset_count} local assets</span></div></div>`).join('')}</div>`}
 else if(state.page==='map'){renderArchiveMap(c)}else if(state.page==='queue'){renderQueue(c)}
 else if(state.page==='local'){renderLocal(c)}
@@ -477,5 +511,131 @@ function atlasItemCard(x){
  return `<article class="atlas-item"><span class="atlas-status ${isLead?'lead':''}">${isLead?'Research lead · unassessed':'Catalog scaffold · '+(x.assets||0)+' assets'}</span><h4>${esc(x.title||x.name)}</h4><p>${esc(isLead?x.period||'Period not set':`${x.year||'Date not set'} · ${x.category||'Uncategorized'}`)}</p><p>${esc(isLead?x.question||'Research question not yet written':'No claim is implied by this event index. Inspect source records and collection coverage.')}</p>${isLead?`<details><summary>Suggested source record families</summary><ul>${(x.source_targets||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:`<button onclick="openAtlasEvent('${esc(x.id)}')">Open dossier →</button>`}</article>`
 }
 function openAtlasEvent(id){collectionEvent=id;collectionGroup='';state.event=id;state.page='collections';nav('collections')}
+// Archive workspace: curated galleries, side index, present mode, case records.
+let galleryData = null, galleryView = 'grid', galleryPresentIdx = 0, galleryCurrent = null;
+
+async function loadGalleryIndex(){
+  const d = await api('/gallery/events');
+  galleryData = d.events || [];
+  return galleryData;
+}
+
+function gallerySideIndex(){
+  if(!galleryData) return '';
+  return galleryData.map(e=>`<button class="gal-index-item" data-gal-event="${esc(e.id)}">
+      <span class="gal-index-year">${e.year||''}</span>
+      <span class="gal-index-name">${esc(e.name)}</span>
+      <span class="gal-index-count">${e.photo_count}</span>
+    </button>`).join('');
+}
+
+async function renderGallery(c, eventId){
+  const idx = await loadGalleryIndex();
+  if(!eventId) eventId = (idx[0]||{}).id;
+  c.innerHTML = `<div class="gal-shell">
+    <nav class="gal-index" id="galIndex"><div class="gal-index-title">Archive</div>${gallerySideIndex()}</nav>
+    <section class="gal-main" id="galMain"><div class="notice">Loading gallery…</div></section>
+  </div>`;
+  c.querySelectorAll('.gal-index-item').forEach(b=>b.onclick=()=>renderGallery(c,b.dataset.galEvent));
+  if(eventId) await showGallery(eventId);
+}
+
+async function showGallery(eventId){
+  const main = document.getElementById('galMain');
+  if(!main) return;
+  main.innerHTML = '<div class="notice">Loading gallery…</div>';
+  let g;
+  try { g = await api('/gallery/'+encodeURIComponent(eventId)); }
+  catch(e){ main.innerHTML = '<div class="notice">Gallery unavailable: '+esc(e.message)+'</div>'; return; }
+  galleryCurrent = g;
+  document.querySelectorAll('.gal-index-item').forEach(b=>b.classList.toggle('active', b.dataset.galEvent===eventId));
+
+  const photos = g.photos||[];
+  const cards = photos.map((p,i)=>`<figure class="gal-card" data-gal-idx="${i}" onclick="openGalleryPhoto(${i})">
+      <img loading="lazy" decoding="async" src="${esc(p.thumb)}" alt="${esc(p.caption)}">
+      <figcaption><span class="gal-cap">${esc(p.caption)}</span>
+        <span class="gal-dims">${p.width}×${p.height} · ${p.megapixels}MP</span></figcaption>
+    </figure>`).join('');
+
+  const claims = (g.claims||[]).map(c=>`<div class="gal-case">
+      <div class="gal-case-head"><b>${esc(c.statement||'')}</b><span class="badge ${claimBadge(c.status)}">${esc(c.status||'unassessed')}</span></div>
+      ${c.origin_ref?`<p class="muted">${esc(c.origin_ref)}</p>`:''}
+      ${(c.first_use_year||c.last_use_year)?`<p class="muted2">${c.first_use_year||'?'}–${c.last_use_year||'?'}</p>`:''}
+    </div>`).join('');
+
+  const articles = (g.articles||[]).map(a=>`<li><b>${esc(a.title||'')}</b>${a.publication?` <small class="muted">${esc(a.publication)}</small>`:''}${a.source_url?` · <a href="${esc(a.source_url)}" target="_blank" rel="noopener noreferrer">source ↗</a>`:''}</li>`).join('');
+
+  main.innerHTML = `
+    <div class="gal-hero">
+      <div class="gal-hero-text">
+        <div class="eyebrow">${esc(g.category||'')} · ${g.year||''}</div>
+        <h1 class="gal-title">${esc(g.name)}</h1>
+        <p class="gal-sub">${photos.length} distinct photographs · every frame quality-gated and de-duplicated</p>
+      </div>
+      <div class="gal-actions">
+        <button class="primary" onclick="startPresent()">▶ Present this event</button>
+        <button onclick="nav('discover')">Search catalogs ↗</button>
+        <button onclick="nav('collections')">Open event workspace →</button>
+      </div>
+    </div>
+    ${photos.length?`<div class="gal-grid">${cards}</div>`:`<div class="empty"><h3>No gallery for this event yet</h3><p>Discovery can pull candidates; nothing has been curated and quality-gated.</p></div>`}
+    ${claims?`<h3 class="gal-h3">Case records</h3><div class="gal-cases">${claims}</div>`:''}
+    ${articles?`<h3 class="gal-h3">Articles & documents</h3><ul class="gal-articles">${articles}</ul>`:''}`;
+
+  main.querySelectorAll('.gal-card').forEach(f=>{
+    f.onmouseenter=()=>{const p=photos[Number(f.dataset.galIdx)];if(p)f.title=p.why||p.caption||''};
+  });
+}
+
+function claimBadge(status){
+  const s=(status||'').toLowerCase();
+  if(s.includes('document')||s.includes('confirm')) return 'badge-verified';
+  if(s.includes('support')||s.includes('partly')) return 'badge-reported';
+  if(s.includes('disput')||s.includes('alleg')) return 'badge-disputed';
+  return 'badge-scaffold';
+}
+
+function openGalleryPhoto(i){
+  const g = galleryCurrent; if(!g) return;
+  const p = (g.photos||[])[i]; if(!p) return;
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const meta = document.getElementById('lightboxMeta');
+  img.src = p.full || p.thumb;
+  img.alt = p.caption || '';
+  meta.innerHTML = `<b>${esc(p.caption||'')}</b><br><small>${p.width}×${p.height} · ${p.megapixels} MP · ${esc(p.origin||'archive')}${p.why?' · '+esc(p.why):''}</small>`;
+  box.classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+
+function startPresent(){
+  const g = galleryCurrent; if(!g || !(g.photos||[]).length) return;
+  galleryPresentIdx = 0;
+  const p = g.photos[0];
+  const img = document.getElementById('lightboxImg');
+  const meta = document.getElementById('lightboxMeta');
+  img.src = p.full || p.thumb;
+  meta.innerHTML = `<b>${esc(p.caption||'')}</b><br><small>${galleryPresentIdx+1} of ${g.photos.length} · ${p.width}×${p.height} · ${esc(p.why||'')}</small>`;
+  document.getElementById('lightbox').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+  document.getElementById('lightbox').onclick = presentStep;
+}
+
+function presentStep(e){
+  const g = galleryCurrent; if(!g) return;
+  const box = document.getElementById('lightbox');
+  if(e && e.target && e.target.id!=='lightbox' && !e.target.closest('button') && e.target.tagName==='IMG') return;
+  const next = galleryPresentIdx + 1;
+  if(next >= (g.photos||[]).length){
+    closeLightbox();
+    box.onclick = null;
+    return;
+  }
+  galleryPresentIdx = next;
+  const p = g.photos[next];
+  document.getElementById('lightboxImg').src = p.full || p.thumb;
+  document.getElementById('lightboxMeta').innerHTML = `<b>${esc(p.caption||'')}</b><br><small>${next+1} of ${g.photos.length} · ${p.width}×${p.height} · ${esc(p.why||'')}</small>`;
+}
+
 </script>
 </body></html>

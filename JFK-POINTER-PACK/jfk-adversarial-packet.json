@@ -1,0 +1,352 @@
+{
+  "schema": "wne.jfk-pointer-pack.v1",
+  "purpose": "Every JFK evidence destination as a verified pointer. Links only — no originals downloaded, no claims made beyond what the source publishes. Each entry carries health (live / bot_blocked) so the map can degrade gracefully.",
+  "event": {
+    "id": "jfk",
+    "name": "JFK Assassination",
+    "year": 1963,
+    "category": "Assassination",
+    "note": "Six research collections. Source targets are research leads, not verified holdings."
+  },
+  "collections": [
+    {
+      "id": "1963-11-22",
+      "name": "November 22, 1963 — Motorcade & Dealey Plaza",
+      "scope": "Motorcade route, Elm Street, Dealey Plaza, Texas School Book Depository, Triple Underpass, bystanders, Zapruder/Nix/Muchmore films"
+    },
+    {
+      "id": "dealey-then-now",
+      "name": "Dealey Plaza — Then and Now",
+      "scope": "Historic and modern views of Dealey Plaza, Elm Street, the depository, and the Triple Underpass"
+    },
+    {
+      "id": "warren",
+      "name": "Warren Commission",
+      "scope": "Commission exhibits, testimony, FBI/Secret Service reports, ballistics, autopsy, exhibits CE-1 to CE-258"
+    },
+    {
+      "id": "fbi-secret-service",
+      "name": "FBI / Secret Service",
+      "scope": "FBI investigation, Secret Service protection, internal reports, later releases"
+    },
+    {
+      "id": "church-hsca",
+      "name": "Church Committee / HSCA",
+      "scope": "Congressional investigations, acoustic evidence, organized-crime and intelligence angles"
+    },
+    {
+      "id": "journalists-artists",
+      "name": "Press, Photographers, Film",
+      "scope": "Eyewitness films, press photography, oral histories, newsreels"
+    }
+  ],
+  "specialist_sources": [
+    {
+      "id": "nara-jfk",
+      "name": "National Archives JFK Records",
+      "url": "https://www.archives.gov/research/jfk/available-online",
+      "focus": "Warren Commission, FBI, Secret Service and HSCA material",
+      "health": "live",
+      "search_url": "https://www.archives.gov/research/jfk/available-online?q="
+    },
+    {
+      "id": "nara-2025",
+      "name": "National Archives 2025 JFK Releases",
+      "url": "https://www.archives.gov/research/jfk/release-2025",
+      "focus": "Newer FBI documents, photographs, audio and video",
+      "health": "live",
+      "search_url": null
+    },
+    {
+      "id": "sixth-floor",
+      "name": "Sixth Floor Museum",
+      "url": "https://www.jfk.org/?s=",
+      "focus": "Eyewitness films, home movies, oral histories and Dallas imagery",
+      "health": "live",
+      "search_url": "https://www.jfk.org/?s="
+    },
+    {
+      "id": "sixth-floor-emuseum",
+      "name": "Sixth Floor Museum Digital Collections",
+      "url": "https://emuseum.jfk.org/collections",
+      "focus": "Phil Willis slides and Bronson collection",
+      "health": "bot_blocked",
+      "search_url": "https://emuseum.jfk.org/collections?search="
+    },
+    {
+      "id": "portal-texas",
+      "name": "Portal to Texas History",
+      "url": "https://texashistory.unt.edu/explore/collections/jfkdp/",
+      "focus": "Dallas Police JFK collection and regional archives",
+      "health": "live",
+      "search_url": "https://texashistory.unt.edu/search/?q="
+    },
+    {
+      "id": "dallas-city-hall",
+      "name": "Dallas City Hall",
+      "url": "https://dallascityhall.com/",
+      "focus": "Municipal records and city archives",
+      "health": "live",
+      "search_url": "https://dallascityhall.com/Pages/default.aspx?q="
+    },
+    {
+      "id": "tsl",
+      "name": "Texas State Library and Archives Commission",
+      "url": "https://www.tsl.texas.gov/",
+      "focus": "Texas government records and natural-resources datasets",
+      "health": "live",
+      "search_url": "https://www.tsl.texas.gov/search?q="
+    },
+    {
+      "id": "jfklibrary",
+      "name": "JFK Presidential Library",
+      "url": "https://www.jfklibrary.org/",
+      "focus": "Presidency, White House and official Kennedy photography",
+      "health": "bot_blocked",
+      "search_url": "https://www.jfklibrary.org/search?q="
+    },
+    {
+      "id": "smu",
+      "name": "SMU Digital Collections",
+      "url": "https://www.smu.edu/libraries/digitalcollections",
+      "focus": "Historic Dallas architecture, streets and city photography",
+      "health": "live",
+      "search_url": "https://www.smu.edu/libraries/digitalcollections?q="
+    },
+    {
+      "id": "digitalcommonwealth",
+      "name": "Digital Commonwealth",
+      "url": "https://www.digitalcommonwealth.org/",
+      "focus": "Kennedy-era and New England press photography",
+      "health": "live",
+      "search_url": "https://www.digitalcommonwealth.org/search?search_field=all_fields&q="
+    },
+    {
+      "id": "commons-dealey",
+      "name": "Wikimedia Commons - Dealey Plaza",
+      "url": "https://commons.wikimedia.org/wiki/Category:Dealey_Plaza",
+      "focus": "Modern and historical Dealey Plaza imagery",
+      "health": "live",
+      "search_url": "https://commons.wikimedia.org/w/index.php?search="
+    },
+    {
+      "id": "wikisource",
+      "name": "Wikisource",
+      "url": "https://en.wikisource.org/",
+      "focus": "Primary-source texts and documents",
+      "health": "live",
+      "search_url": "https://en.wikisource.org/w/index.php?search="
+    },
+    {
+      "id": "nara-catalog",
+      "name": "National Archives Catalog",
+      "url": "https://catalog.archives.gov/",
+      "focus": "Federal photographs, investigations, audiovisual records",
+      "health": "live",
+      "search_url": "https://catalog.archives.gov/search?q="
+    },
+    {
+      "id": "loc",
+      "name": "Library of Congress",
+      "url": "https://www.loc.gov/",
+      "focus": "Historical photographs, films, newspapers, high-resolution TIFFs",
+      "health": "live",
+      "search_url": "https://www.loc.gov/search/?q="
+    }
+  ],
+  "text_corpus": {
+    "counts": {
+      "articles": 46,
+      "quotes": 53,
+      "claims": 2
+    },
+    "sample_articles": [
+      {
+        "id": "7391bcb4ef1b49c8af3fd26ffb8a3e1d",
+        "title": "Assassination of John F. Kennedy",
+        "publication": "Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "0612dfd662de4430bee4d823dbf8ad75",
+        "title": "Warren Commission",
+        "publication": "Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Warren_Commission",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "a020bdc238734c63b4296129745bb321",
+        "title": "Dealey Plaza",
+        "publication": "Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Dealey_Plaza",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "6fd73e654f474967b279b44b0a6f9f23",
+        "title": "Lee Harvey Oswald",
+        "publication": "Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Lee_Harvey_Oswald",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "7218fbfa13ab45609dc43f3beb56efd1",
+        "title": "John F. Kennedy",
+        "publication": "Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/John_F._Kennedy",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "391c1747ef954c02992860adc90f55ac",
+        "title": "John F. Kennedy",
+        "publication": "Wikiquote",
+        "source_url": "https://en.wikiquote.org/wiki/John_F._Kennedy",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "7000f38ff6bd4ce79c5d39fb7403d295",
+        "title": "Lee Harvey Oswald",
+        "publication": "Wikiquote",
+        "source_url": "https://en.wikiquote.org/wiki/Lee_Harvey_Oswald",
+        "rights_status": "cc-by-sa"
+      },
+      {
+        "id": "975243d59f144878ab9999f280b047b5",
+        "title": "The Kennedy Assassination",
+        "publication": "Edinburgh University Press eBooks",
+        "source_url": "https://doi.org/10.1515/9780748630332",
+        "rights_status": "metadata-cc0"
+      }
+    ],
+    "sample_quotes": [
+      {
+        "id": "5eb61511f5ec45a4b62ab1467dcf466e",
+        "speaker": "John F. Kennedy",
+        "text": "War will exist until that distant day when the conscientious objector enjoys the same reputation and prestige that the warrior does today."
+      },
+      {
+        "id": "60eb28030fba47cba704df610bae8599",
+        "speaker": "John F. Kennedy",
+        "text": "Undated Letter to a Navy friend; also mentioned by William Safire in his \"On Language\" article \"Warrior\" in the New York Times rubric Magazi"
+      },
+      {
+        "id": "7e54425eaf9443edbee1ee95a9921b65",
+        "speaker": "John F. Kennedy",
+        "text": "NAURO NATIVE KNOWS POSIT HE CAN PILOT 11 ALIVE NEED SMALL BOAT KENNEDY"
+      },
+      {
+        "id": "7aabb3b1af304ddda55b18282218065d",
+        "speaker": "John F. Kennedy",
+        "text": "Message carved into a coconut after the wreck of PT-109 (6 August 1943). This has often been misquoted as \"11 ALIVE NATIVE KNOWS POSIT & REE"
+      },
+      {
+        "id": "e7ddd8884aee41a687e119de0bf3d4ad",
+        "speaker": "John F. Kennedy",
+        "text": "Explorer Finds Kennedy's WWII Boat"
+      },
+      {
+        "id": "9796d3c6a2494f0cad8b9b2125615230",
+        "speaker": "John F. Kennedy",
+        "text": "Where in the hell have you guys been? I've been at this bus stop for a whole week now.\""
+      },
+      {
+        "id": "418a85a588574d5abf1c30c3c560ebc3",
+        "speaker": "John F. Kennedy",
+        "text": "Kennedy upon being rescued."
+      },
+      {
+        "id": "d0e0cfd969cd41ab815a440436256f1e",
+        "speaker": "John F. Kennedy",
+        "text": "After visiting these places, you can easily understand how that within a few years Hitler will emerge from the hatred that surrounds him now"
+      }
+    ],
+    "endpoints": {
+      "search": "/api/text/search",
+      "phrase_timeline": "/api/phrase-timeline",
+      "ingest": "/api/text/ingest",
+      "claims": "/api/text/claims"
+    }
+  },
+  "wayback": {
+    "retired_jfk_page": "https://www.jfk.org/collection-landing/",
+    "snapshots_available": 5,
+    "recovery_endpoint": "/api/wayback/recover?url="
+  },
+  "spatial": {
+    "status": "metadata only — no surveyed data ingested",
+    "landmarks": [
+      {
+        "name": "Dealey Plaza",
+        "lat": 32.7787,
+        "lon": -96.8084,
+        "precision": "approximate",
+        "note": "Contextual anchor only; not a forensic coordinate."
+      },
+      {
+        "name": "Texas School Book Depository (Sixth Floor Museum)",
+        "lat": 32.7789,
+        "lon": -96.8086,
+        "precision": "approximate"
+      },
+      {
+        "name": "Triple Underpass",
+        "lat": 32.778,
+        "lon": -96.8092,
+        "precision": "approximate"
+      },
+      {
+        "name": "Grassy Knoll",
+        "lat": 32.779,
+        "lon": -96.808,
+        "precision": "approximate, contested"
+      }
+    ],
+    "providers": [
+      "usgs",
+      "dallasgis",
+      "opentopo",
+      "osm",
+      "loc",
+      "habs",
+      "nara",
+      "nli"
+    ],
+    "endpoints": {
+      "layers": "/api/spatial/layers/{event_id}",
+      "export": "/api/spatial/export/{event_id}",
+      "camera_pairs": "/api/spatial/camera-pairs/{event_id}"
+    }
+  },
+  "rights": {
+    "rule": "Originals never auto-downloaded. Discovery leads require explicit approval. Rights, provenance, authenticity are separate fields.",
+    "rights_ladder": [
+      "unknown",
+      "public-domain",
+      "cc-by",
+      "cc-by-sa",
+      "permission",
+      "restricted"
+    ],
+    "authenticity_lanes": [
+      "unverified",
+      "archive",
+      "recreation"
+    ]
+  },
+  "endpoints": {
+    "health": "/health",
+    "dossier": "/api/dossiers/jfk",
+    "atlas": "/api/atlas",
+    "search": "/api/search",
+    "discover": "/api/discover",
+    "text_search": "/api/text/search",
+    "phrase_timeline": "/api/phrase-timeline",
+    "wayback": "/api/wayback/recover",
+    "qc": "/api/qc/assess",
+    "sources": "/api/events/jfk/sources",
+    "research_plan": "/api/events/jfk/research-plan",
+    "link_registry": "/api/link-registry",
+    "provider_health": "/api/providers/health"
+  },
+  "note": "Pointer pack only. No archival footage, 3D scans, LiDAR, drone imagery, or GIS layers are ingested. Those remain institutional links awaiting explicit approval and ingest."
+}

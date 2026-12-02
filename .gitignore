@@ -6,3 +6,9 @@ data/archive.sqlite3-wal
 data/archive.sqlite3-shm
 data_backup_debug/
 *.zip
+
+static/gallery/img/
+data/derivatives/
+data/thumbs/
+data/originals/
+build/__pycache__/
