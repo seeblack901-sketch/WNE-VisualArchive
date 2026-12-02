@@ -64,9 +64,9 @@ def tokens(text):
 
 def build_vocab(seed):
     """Distinctive terms a title must contain to count as this event."""
-    toks = tokens(seed)
-    # a single generic word is not a test; need at least two distinctive ones
-    return sorted(set(toks))
+    if isinstance(seed, (list, tuple, set)):
+        return sorted({str(x).lower() for x in seed if str(x).strip()})
+    return sorted(set(tokens(seed)))
 
 
 def title_matches(title, vocab, required):
@@ -150,7 +150,8 @@ def main():
                         collection=event_id, provider=provider, title=title[:180],
                         source_url=src,
                         rights=entry.get("rights") or entry.get("license") or "unknown",
-                        license=entry.get("license") or "", media_type="image")
+                        license=entry.get("license") or "", media_type="image",
+                        width=mp.HERO_WIDTH)
                 except Exception as e:
                     log(f"    process error: {type(e).__name__}: {e}")
                     continue
@@ -162,8 +163,13 @@ def main():
                     log(f"    x {title[:46]}: qc={qc}")
                     continue
                 dup = pipeline.find_near_duplicates(res.get("phash"), res.get("dhash"))
+                # exclude this row itself: process() has already written it
+                if isinstance(dup, list):
+                    dup = [d for d in dup if d.get('id') != res.get('id')]
+                elif dup and dup == res.get("id"):
+                    dup = []
                 if dup:
-                    log(f"    x {title[:46]}: near-duplicate")
+                    log(f"    x {title[:46]}: near-duplicate of {str(dup)[:56]}")
                     continue
                 accepted += 1
                 log(f"    + [{qc}] {res.get('width')}x{res.get('height')} s={res.get('sharpness',0):.0f}  {title[:46]}")
