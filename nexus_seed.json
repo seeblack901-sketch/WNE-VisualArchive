@@ -1,0 +1,6865 @@
+{
+ "events": [
+  {
+   "id": 1,
+   "region": "US",
+   "name": "Business Plot",
+   "year": 1933,
+   "angle": "Butler testimony; alleged coup planning",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 2,
+   "region": "US",
+   "name": "Huey Long assassination",
+   "year": 1935,
+   "angle": "Louisiana political power and competing accounts",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 3,
+   "region": "US",
+   "name": "Pearl Harbor",
+   "year": 1941,
+   "angle": "Intelligence warnings and military preparedness",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 4,
+   "region": "US",
+   "name": "George S. Patton death theories",
+   "year": 1945,
+   "angle": "Postwar military politics; disputed claims",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 5,
+   "region": "US",
+   "name": "JFK assassination",
+   "year": 1963,
+   "angle": "CIA, FBI, Cuba, Oswald, intelligence records",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 6,
+   "region": "US",
+   "name": "Malcolm X assassination",
+   "year": 1965,
+   "angle": "FBI/NYPD surveillance; Nation of Islam",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 7,
+   "region": "US",
+   "name": "MLK assassination",
+   "year": 1968,
+   "angle": "FBI surveillance; James Earl Ray; later litigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 8,
+   "region": "US",
+   "name": "RFK assassination",
+   "year": 1968,
+   "angle": "Sirhan; ballistics; security and forensic disputes",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 9,
+   "region": "US",
+   "name": "Fred Hampton assassination",
+   "year": 1969,
+   "angle": "FBI informant; Chicago police; COINTELPRO",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 10,
+   "region": "US",
+   "name": "George Jackson death",
+   "year": 1971,
+   "angle": "Prison politics and surveillance",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 11,
+   "region": "US",
+   "name": "Danny Casolaro death",
+   "year": 1991,
+   "angle": "INSLAW/PROMIS; disputed network allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 12,
+   "region": "US",
+   "name": "Gary Webb death",
+   "year": 2004,
+   "angle": "CIA-Contra cocaine reporting; disputed circumstances",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 13,
+   "region": "US",
+   "name": "Paul Wellstone plane crash",
+   "year": 2002,
+   "angle": "Political timing; aviation investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 14,
+   "region": "US",
+   "name": "Michael Hastings death",
+   "year": 2013,
+   "angle": "Crash investigation; intelligence speculation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 15,
+   "region": "US",
+   "name": "Seth Rich death",
+   "year": 2016,
+   "angle": "DNC leak theories; investigation; disputed allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 16,
+   "region": "US",
+   "name": "Operation Paperclip",
+   "year": 1945,
+   "angle": "Recruitment of German scientists/intelligence personnel",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 17,
+   "region": "US",
+   "name": "Operation Mockingbird",
+   "year": 1940,
+   "angle": "CIA-media relationships; scope disputed",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 18,
+   "region": "US",
+   "name": "MKUltra",
+   "year": 1953,
+   "angle": "CIA behavioral research and unwitting experimentation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 19,
+   "region": "US",
+   "name": "Project ARTICHOKE",
+   "year": 1951,
+   "angle": "CIA interrogation/behavioral research",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 20,
+   "region": "US",
+   "name": "Project BLUEBIRD",
+   "year": 1950,
+   "angle": "Early CIA interrogation research",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 21,
+   "region": "US",
+   "name": "Operation CHAOS",
+   "year": 1967,
+   "angle": "CIA domestic political surveillance",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 22,
+   "region": "US",
+   "name": "COINTELPRO",
+   "year": 1956,
+   "angle": "FBI infiltration and disruption",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 23,
+   "region": "US",
+   "name": "Operation Northwoods",
+   "year": 1962,
+   "angle": "Proposed staged incidents against Cuba; not implemented",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 24,
+   "region": "US",
+   "name": "Operation Mongoose",
+   "year": 1961,
+   "angle": "Covert action against Castro",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 25,
+   "region": "US",
+   "name": "CIA foreign assassination plots",
+   "year": 1950,
+   "angle": "Documented plots against foreign leaders",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 26,
+   "region": "US",
+   "name": "ECHELON / signals intelligence",
+   "year": 1970,
+   "angle": "Five Eyes interception and sharing",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 27,
+   "region": "US",
+   "name": "Pentagon Papers",
+   "year": 1971,
+   "angle": "Vietnam secrecy and misleading assessments",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 28,
+   "region": "US",
+   "name": "CIA Family Jewels",
+   "year": 1973,
+   "angle": "CIA misconduct compilation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 29,
+   "region": "US",
+   "name": "Church Committee",
+   "year": 1975,
+   "angle": "Congressional intelligence-abuse investigations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 30,
+   "region": "US",
+   "name": "Iran-Contra affair",
+   "year": 1985,
+   "angle": "Iran arms; Contra financing; executive secrecy",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 31,
+   "region": "US",
+   "name": "Watergate",
+   "year": 1972,
+   "angle": "Political espionage and executive abuse",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 32,
+   "region": "US",
+   "name": "October Surprise allegations",
+   "year": 1980,
+   "angle": "Reagan/Iran contacts; disputed",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 33,
+   "region": "US",
+   "name": "PROMIS software controversy",
+   "year": 1980,
+   "angle": "INSLAW/DOJ/intelligence exploitation allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 34,
+   "region": "US",
+   "name": "INSLAW litigation",
+   "year": 1980,
+   "angle": "Software ownership dispute",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 35,
+   "region": "US",
+   "name": "Iran-Contra independent counsel",
+   "year": 1986,
+   "angle": "Investigation and document destruction",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 36,
+   "region": "US",
+   "name": "Iraqgate",
+   "year": 1980,
+   "angle": "US-Iraq relationships during Iran-Iraq War",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 37,
+   "region": "US",
+   "name": "Savings and Loan crisis",
+   "year": 1980,
+   "angle": "Bank failures, regulation and political influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 38,
+   "region": "US",
+   "name": "Ruby Ridge",
+   "year": 1992,
+   "angle": "FBI/ATF conduct",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 39,
+   "region": "US",
+   "name": "Waco siege",
+   "year": 1993,
+   "angle": "ATF/FBI/informants/federal assault",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 40,
+   "region": "US",
+   "name": "Oklahoma City bombing",
+   "year": 1995,
+   "angle": "McVeigh, Nichols, informants, investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 41,
+   "region": "US",
+   "name": "1993 World Trade Center bombing",
+   "year": 1993,
+   "angle": "FBI informants and investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 42,
+   "region": "US",
+   "name": "Amerithrax",
+   "year": 2001,
+   "angle": "Anthrax attacks and FBI forensic investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 43,
+   "region": "US",
+   "name": "9/11 intelligence failures",
+   "year": 2001,
+   "angle": "CIA/FBI/NSA warnings and information sharing",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 44,
+   "region": "US",
+   "name": "Iraq WMD intelligence controversy",
+   "year": 2002,
+   "angle": "Intelligence claims and invasion justification",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 45,
+   "region": "US",
+   "name": "Post-9/11 warrantless surveillance",
+   "year": 2001,
+   "angle": "Executive surveillance and legal oversight",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 46,
+   "region": "US",
+   "name": "Wall Street Crash",
+   "year": 1929,
+   "angle": "Banking concentration and regulation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 47,
+   "region": "US",
+   "name": "Operation Underworld",
+   "year": 1942,
+   "angle": "US intelligence/organized-crime cooperation for port security",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 48,
+   "region": "US",
+   "name": "French Connection heroin network",
+   "year": 1940,
+   "angle": "Corsican organized crime and trafficking",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 49,
+   "region": "US",
+   "name": "CIA and Golden Triangle",
+   "year": 1950,
+   "angle": "Southeast Asian covert operations and narcotics allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 50,
+   "region": "US",
+   "name": "Nugan Hand Bank",
+   "year": 1973,
+   "angle": "Offshore banking and intelligence-linked allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 51,
+   "region": "US",
+   "name": "BCCI scandal",
+   "year": 1972,
+   "angle": "Money laundering, intelligence, arms and political networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 52,
+   "region": "US",
+   "name": "BCCI congressional investigations",
+   "year": 1991,
+   "angle": "International financial investigations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 53,
+   "region": "US",
+   "name": "Keating Five",
+   "year": 1980,
+   "angle": "Banking regulation and congressional influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 54,
+   "region": "US",
+   "name": "Whitewater",
+   "year": 1970,
+   "angle": "Real estate, banking and political connections",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 55,
+   "region": "US",
+   "name": "Enron scandal",
+   "year": 2001,
+   "angle": "Energy trading, accounting and political influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 56,
+   "region": "US",
+   "name": "WorldCom collapse",
+   "year": 2002,
+   "angle": "Corporate accounting fraud",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 57,
+   "region": "US",
+   "name": "Jeffrey Epstein investigations",
+   "year": 2005,
+   "angle": "Trafficking allegations, finance and elite access",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 58,
+   "region": "US",
+   "name": "Panama Papers",
+   "year": 2016,
+   "angle": "Offshore ownership and political elites",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 59,
+   "region": "US",
+   "name": "Paradise Papers",
+   "year": 2017,
+   "angle": "Offshore finance and corporate structures",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 60,
+   "region": "US",
+   "name": "USS Maine explosion",
+   "year": 1898,
+   "angle": "Explosion, war pretext and media",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 61,
+   "region": "US",
+   "name": "Ludlow Massacre",
+   "year": 1914,
+   "angle": "Corporate power and labor suppression",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 62,
+   "region": "US",
+   "name": "Wall Street bombing",
+   "year": 1920,
+   "angle": "Terrorism and financial target",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 63,
+   "region": "US",
+   "name": "Tulsa Race Massacre",
+   "year": 1921,
+   "angle": "Political violence and institutional response",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 64,
+   "region": "US",
+   "name": "Bonus Army suppression",
+   "year": 1932,
+   "angle": "Military force against veterans",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 65,
+   "region": "US",
+   "name": "Tuskegee syphilis study",
+   "year": 1932,
+   "angle": "Government medical abuse",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 66,
+   "region": "US",
+   "name": "Willowbrook hepatitis experiments",
+   "year": 1956,
+   "angle": "Institutional medical experimentation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 67,
+   "region": "US",
+   "name": "Holmesburg Prison experiments",
+   "year": 1950,
+   "angle": "Drug testing on prisoners",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 68,
+   "region": "US",
+   "name": "Agent Orange controversy",
+   "year": 1960,
+   "angle": "Military exposure and corporate accountability",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 69,
+   "region": "US",
+   "name": "Kent State shootings",
+   "year": 1970,
+   "angle": "National Guard and antiwar protest",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 70,
+   "region": "US",
+   "name": "Jackson State killings",
+   "year": 1970,
+   "angle": "Police violence against students",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 71,
+   "region": "US",
+   "name": "MOVE bombing",
+   "year": 1985,
+   "angle": "Philadelphia police and residential destruction",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 72,
+   "region": "US",
+   "name": "Iran Air Flight 655",
+   "year": 1988,
+   "angle": "US Navy shootdown",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 73,
+   "region": "US",
+   "name": "TWA Flight 800",
+   "year": 1996,
+   "angle": "Aviation investigation and competing explanations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 74,
+   "region": "US",
+   "name": "Centennial Olympic Park bombing",
+   "year": 1996,
+   "angle": "Domestic terrorism investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 75,
+   "region": "US",
+   "name": "Unabomber investigation",
+   "year": 1978,
+   "angle": "FBI investigation and forensic evidence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 76,
+   "region": "US",
+   "name": "Patriot Act",
+   "year": 2001,
+   "angle": "Post-9/11 surveillance and civil liberties",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 77,
+   "region": "US",
+   "name": "United Fruit and Guatemala",
+   "year": 1954,
+   "angle": "Corporate interests and US foreign policy",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 78,
+   "region": "US",
+   "name": "Church Rock uranium spill",
+   "year": 1979,
+   "angle": "Nuclear/environmental accountability",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 79,
+   "region": "US",
+   "name": "Three Mile Island",
+   "year": 1979,
+   "angle": "Nuclear safety and information management",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 80,
+   "region": "US",
+   "name": "Tobacco industry deception",
+   "year": 1990,
+   "angle": "Corporate knowledge and scientific manipulation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 81,
+   "region": "US",
+   "name": "Tobacco Master Settlement",
+   "year": 1998,
+   "angle": "Corporate accountability and state negotiations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 82,
+   "region": "US",
+   "name": "Bush v. Gore",
+   "year": 2000,
+   "angle": "Election administration and judicial power",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 83,
+   "region": "US",
+   "name": "2000 Florida election controversy",
+   "year": 2000,
+   "angle": "Ballots, recounts and procedures",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 84,
+   "region": "US",
+   "name": "FISA surveillance controversies",
+   "year": 2000,
+   "angle": "Intelligence oversight",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 85,
+   "region": "US",
+   "name": "Fast and Furious",
+   "year": 2009,
+   "angle": "ATF gun-tracking operation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 86,
+   "region": "US",
+   "name": "Operation Choke Point",
+   "year": 2013,
+   "angle": "Financial regulation and banking restrictions",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 87,
+   "region": "US",
+   "name": "Snowden disclosures",
+   "year": 2013,
+   "angle": "NSA mass surveillance",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 88,
+   "region": "US",
+   "name": "Chelsea Manning disclosures",
+   "year": 2010,
+   "angle": "Military and diplomatic records",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 89,
+   "region": "US",
+   "name": "WikiLeaks Cablegate",
+   "year": 2010,
+   "angle": "Diplomatic cables and intelligence exposure",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 90,
+   "region": "US",
+   "name": "DNC email controversy",
+   "year": 2016,
+   "angle": "Political communications and cyber attribution",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 91,
+   "region": "US",
+   "name": "Cambridge Analytica",
+   "year": 2018,
+   "angle": "Data harvesting and political advertising",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 92,
+   "region": "US",
+   "name": "FISA Section 702 controversy",
+   "year": 2010,
+   "angle": "Foreign-intelligence collection and incidental US collection",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 93,
+   "region": "US",
+   "name": "January 6 security/intelligence failures",
+   "year": 2021,
+   "angle": "Warnings, security and accountability",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 94,
+   "region": "US",
+   "name": "COVID-19 origins intelligence debate",
+   "year": 2020,
+   "angle": "Zoonotic vs lab-origin hypotheses",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 95,
+   "region": "US",
+   "name": "Twitter Files",
+   "year": 2022,
+   "angle": "Platform-government communications and moderation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 96,
+   "region": "US",
+   "name": "Boeing 737 MAX crisis",
+   "year": 2018,
+   "angle": "Corporate safety and regulatory oversight",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 97,
+   "region": "US",
+   "name": "NSA PRISM disclosures",
+   "year": 2013,
+   "angle": "Internet surveillance and provider data",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 98,
+   "region": "US",
+   "name": "FBI surveillance of civil-rights groups",
+   "year": 1950,
+   "angle": "Domestic intelligence and political activism",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 99,
+   "region": "US",
+   "name": "Operation Midnight Climax",
+   "year": 1950,
+   "angle": "CIA safehouses, drugs and unwitting subjects",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 100,
+   "region": "US",
+   "name": "Operation Washtub",
+   "year": 1950,
+   "angle": "CIA covert networks and anti-communist planning",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 101,
+   "region": "International",
+   "name": "Dreyfus Affair",
+   "year": 1894,
+   "angle": "Military intelligence, forged evidence and political manipulation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 102,
+   "region": "International",
+   "name": "Achnacarry Agreement",
+   "year": 1928,
+   "angle": "International oil cartel",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 103,
+   "region": "International",
+   "name": "Operation Ajax / Iran coup",
+   "year": 1953,
+   "angle": "CIA/MI6, oil nationalization, Mossadegh",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 104,
+   "region": "International",
+   "name": "Operation Boot / Albania",
+   "year": 1949,
+   "angle": "British-American covert infiltration",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 105,
+   "region": "International",
+   "name": "Lavon Affair",
+   "year": 1954,
+   "angle": "Israeli sabotage operation in Egypt",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 106,
+   "region": "International",
+   "name": "Operation Gladio",
+   "year": 1940,
+   "angle": "NATO stay-behind networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 107,
+   "region": "International",
+   "name": "Gladio B allegations",
+   "year": 1990,
+   "angle": "Disputed post-Cold War covert-network claims",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 108,
+   "region": "International",
+   "name": "Safari Club",
+   "year": 1976,
+   "angle": "Saudi/French/Iranian/Egyptian/Moroccan intelligence cooperation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 109,
+   "region": "International",
+   "name": "Operation Condor",
+   "year": 1970,
+   "angle": "South American intelligence coordination",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 110,
+   "region": "International",
+   "name": "Stasi Western infiltration",
+   "year": 1950,
+   "angle": "East German intelligence and informants",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 111,
+   "region": "International",
+   "name": "Operation INFEKTION",
+   "year": 1980,
+   "angle": "Soviet disinformation about HIV/AIDS",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 112,
+   "region": "International",
+   "name": "Soviet active measures",
+   "year": 1950,
+   "angle": "Disinformation and influence operations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 113,
+   "region": "International",
+   "name": "CIA Afghanistan covert war",
+   "year": 1979,
+   "angle": "Mujahideen, ISI and Saudi financing",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 114,
+   "region": "International",
+   "name": "ISI Afghanistan networks",
+   "year": 1980,
+   "angle": "Pakistani intelligence and militant networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 115,
+   "region": "International",
+   "name": "Mossad operations in Europe",
+   "year": 1960,
+   "angle": "Covert operations and surveillance",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 116,
+   "region": "International",
+   "name": "Pegasus spyware scandal",
+   "year": 2016,
+   "angle": "Surveillance technology and government clients",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 117,
+   "region": "International",
+   "name": "Crypto AG operation",
+   "year": 1970,
+   "angle": "CIA/BND exploitation of encryption equipment",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 118,
+   "region": "International",
+   "name": "Operation Rubicon",
+   "year": 1970,
+   "angle": "Intelligence exploitation of encryption systems",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 119,
+   "region": "International",
+   "name": "ECHELON",
+   "year": 1970,
+   "angle": "Five Eyes international signals intelligence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 120,
+   "region": "International",
+   "name": "Operation Mass Appeal",
+   "year": 1990,
+   "angle": "Iraq WMD communications and media influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 121,
+   "region": "International",
+   "name": "Rasputin assassination",
+   "year": 1916,
+   "angle": "Russian monarchy and political intrigue",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 122,
+   "region": "International",
+   "name": "Archduke Franz Ferdinand assassination",
+   "year": 1914,
+   "angle": "Serbian networks and geopolitical escalation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 123,
+   "region": "International",
+   "name": "King Alexander I assassination",
+   "year": 1934,
+   "angle": "Ustase/IMRO and European networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 124,
+   "region": "International",
+   "name": "Mehdi Ben Barka disappearance",
+   "year": 1965,
+   "angle": "Moroccan intelligence and French involvement",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 125,
+   "region": "International",
+   "name": "Patrice Lumumba assassination",
+   "year": 1961,
+   "angle": "Belgian intervention, CIA plotting and Congo",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 126,
+   "region": "International",
+   "name": "Dag Hammarskjöld death",
+   "year": 1961,
+   "angle": "UN Congo mission and disputed crash",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 127,
+   "region": "International",
+   "name": "Benigno Aquino Jr. assassination",
+   "year": 1983,
+   "angle": "Philippines, Marcos regime and military",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 128,
+   "region": "International",
+   "name": "Olof Palme assassination",
+   "year": 1986,
+   "angle": "Swedish politics and unresolved investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 129,
+   "region": "International",
+   "name": "Uwe Barschel death",
+   "year": 1987,
+   "angle": "German political scandal and hotel death",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 130,
+   "region": "International",
+   "name": "Robert Maxwell death",
+   "year": 1991,
+   "angle": "Media empire, pension funds and intelligence allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 131,
+   "region": "International",
+   "name": "Yitzhak Rabin assassination",
+   "year": 1995,
+   "angle": "Israeli political extremism and security failures",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 132,
+   "region": "International",
+   "name": "Diana death",
+   "year": 1997,
+   "angle": "Security arrangements and disputed theories",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 133,
+   "region": "International",
+   "name": "Zoran Đinđić assassination",
+   "year": 2003,
+   "angle": "Serbian organized crime and politics",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 134,
+   "region": "International",
+   "name": "Rafic Hariri assassination",
+   "year": 2005,
+   "angle": "Lebanese politics and international investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 135,
+   "region": "International",
+   "name": "Anna Politkovskaya assassination",
+   "year": 2006,
+   "angle": "Russian politics and journalism",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 136,
+   "region": "International",
+   "name": "Alexander Litvinenko poisoning",
+   "year": 2006,
+   "angle": "Russian intelligence and UK inquiry",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 137,
+   "region": "International",
+   "name": "Benazir Bhutto assassination",
+   "year": 2007,
+   "angle": "Pakistani security, militants and investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 138,
+   "region": "International",
+   "name": "Boris Nemtsov assassination",
+   "year": 2015,
+   "angle": "Russian opposition and security investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 139,
+   "region": "International",
+   "name": "Jamal Khashoggi assassination",
+   "year": 2018,
+   "angle": "Saudi intelligence and state responsibility",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 140,
+   "region": "International",
+   "name": "Daphne Caruana Galizia assassination",
+   "year": 2017,
+   "angle": "Malta, corruption and organized crime",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 141,
+   "region": "International",
+   "name": "Russian Revolution",
+   "year": 1917,
+   "angle": "Political factions, foreign interests and intelligence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 142,
+   "region": "International",
+   "name": "Indonesia mass killings",
+   "year": 1965,
+   "angle": "Military takeover, foreign intelligence and mass repression",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 143,
+   "region": "International",
+   "name": "Greek military coup",
+   "year": 1967,
+   "angle": "NATO-era networks and military intelligence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 144,
+   "region": "International",
+   "name": "Chile coup",
+   "year": 1973,
+   "angle": "CIA, corporate interests and Pinochet",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 145,
+   "region": "International",
+   "name": "Argentine military coup",
+   "year": 1976,
+   "angle": "Operation Condor and disappearances",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 146,
+   "region": "International",
+   "name": "Turkish military coup",
+   "year": 1980,
+   "angle": "NATO, intelligence and repression",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 147,
+   "region": "International",
+   "name": "Romanian Revolution",
+   "year": 1989,
+   "angle": "Ceausescu's fall and disputed events",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 148,
+   "region": "International",
+   "name": "Fall of Soviet Union",
+   "year": 1991,
+   "angle": "Intelligence, privatization and geopolitical transition",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 149,
+   "region": "International",
+   "name": "Yugoslav breakup",
+   "year": 1991,
+   "angle": "Foreign intervention, nationalism and arms networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 150,
+   "region": "International",
+   "name": "Rose Revolution",
+   "year": 2003,
+   "angle": "Georgian politics and foreign influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 151,
+   "region": "International",
+   "name": "Orange Revolution",
+   "year": 2004,
+   "angle": "Election disputes and foreign involvement",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 152,
+   "region": "International",
+   "name": "Arab Spring",
+   "year": 2010,
+   "angle": "Protests, intelligence and foreign intervention",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 153,
+   "region": "International",
+   "name": "Egypt 2011–13 transition",
+   "year": 2011,
+   "angle": "Military, Muslim Brotherhood and foreign relationships",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 154,
+   "region": "International",
+   "name": "Libya intervention",
+   "year": 2011,
+   "angle": "NATO, intelligence and rebel networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 155,
+   "region": "International",
+   "name": "Maidan revolution",
+   "year": 2013,
+   "angle": "Diplomatic involvement, oligarchs and Russian intervention",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 156,
+   "region": "International",
+   "name": "Turkey coup attempt",
+   "year": 2016,
+   "angle": "Military factions, Gülen movement and intelligence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 157,
+   "region": "International",
+   "name": "Sudan revolution/military takeover",
+   "year": 2018,
+   "angle": "Military, Gulf states and gold",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 158,
+   "region": "International",
+   "name": "Myanmar coup",
+   "year": 2021,
+   "angle": "Military power and foreign interests",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 159,
+   "region": "International",
+   "name": "Kazakhstan unrest",
+   "year": 2022,
+   "angle": "Elite conflict and foreign security intervention",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 160,
+   "region": "International",
+   "name": "Niger coup",
+   "year": 2023,
+   "angle": "Sahel politics, France, Russia and uranium",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 161,
+   "region": "International",
+   "name": "Reichstag Fire",
+   "year": 1933,
+   "angle": "Nazi consolidation and emergency legislation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 162,
+   "region": "International",
+   "name": "Gleiwitz incident",
+   "year": 1939,
+   "angle": "Nazi staged incident used as invasion pretext",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 163,
+   "region": "International",
+   "name": "Katyn massacre",
+   "year": 1940,
+   "angle": "Soviet responsibility and concealment",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 164,
+   "region": "International",
+   "name": "Operation Himmler",
+   "year": 1939,
+   "angle": "Nazi staged border incidents",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 165,
+   "region": "International",
+   "name": "Gulf of Tonkin",
+   "year": 1964,
+   "angle": "Naval incidents and Vietnam escalation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 166,
+   "region": "International",
+   "name": "USS Liberty attack",
+   "year": 1967,
+   "angle": "Israeli attack on US intelligence-gathering ship",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 167,
+   "region": "International",
+   "name": "Munich massacre",
+   "year": 1972,
+   "angle": "Militant attack and German security failures",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 168,
+   "region": "International",
+   "name": "Entebbe rescue",
+   "year": 1976,
+   "angle": "Israeli intelligence and geopolitical consequences",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 169,
+   "region": "International",
+   "name": "Bologna bombing",
+   "year": 1980,
+   "angle": "Neo-fascist terrorism, intelligence and Gladio investigations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 170,
+   "region": "International",
+   "name": "KAL 007 shootdown",
+   "year": 1983,
+   "angle": "Soviet military and international crisis",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 171,
+   "region": "International",
+   "name": "Air India 182 bombing",
+   "year": 1985,
+   "angle": "Sikh separatism and Canadian intelligence failures",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 172,
+   "region": "International",
+   "name": "Rainbow Warrior bombing",
+   "year": 1985,
+   "angle": "French intelligence sabotage",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 173,
+   "region": "International",
+   "name": "Iran Air 655",
+   "year": 1988,
+   "angle": "US Navy shootdown and accountability",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 174,
+   "region": "International",
+   "name": "Lockerbie bombing",
+   "year": 1988,
+   "angle": "Pan Am 103, Libya and disputed evidence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 175,
+   "region": "International",
+   "name": "Rwandan genocide",
+   "year": 1994,
+   "angle": "UN failures, foreign intelligence and French involvement",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 176,
+   "region": "International",
+   "name": "Srebrenica massacre",
+   "year": 1995,
+   "angle": "UN safe-area failure and military decisions",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 177,
+   "region": "International",
+   "name": "Port Arthur massacre",
+   "year": 1996,
+   "angle": "Australian mass shooting and investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 178,
+   "region": "International",
+   "name": "Kosovo War/NATO bombing",
+   "year": 1998,
+   "angle": "Intelligence, propaganda and intervention",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 179,
+   "region": "International",
+   "name": "Kursk submarine disaster",
+   "year": 2000,
+   "angle": "Russian military secrecy and rescue response",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 180,
+   "region": "International",
+   "name": "9/11 international networks",
+   "year": 2001,
+   "angle": "Transnational financing, intelligence and rendition",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 181,
+   "region": "International",
+   "name": "De Beers diamond cartel",
+   "year": 1880,
+   "angle": "Mineral monopoly and colonial power",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 182,
+   "region": "International",
+   "name": "Anglo-Persian Oil Company",
+   "year": 1908,
+   "angle": "Petroleum concessions and British influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 183,
+   "region": "International",
+   "name": "Congo Free State",
+   "year": 1885,
+   "angle": "Rubber extraction and private colonial violence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 184,
+   "region": "International",
+   "name": "United Fruit Company in Central America",
+   "year": 1900,
+   "angle": "Land, labor and political influence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 185,
+   "region": "International",
+   "name": "BCCI international banking",
+   "year": 1972,
+   "angle": "Intelligence, organized crime and arms financing",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 186,
+   "region": "International",
+   "name": "Nugan Hand Bank",
+   "year": 1973,
+   "angle": "Offshore banking and intelligence-linked allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 187,
+   "region": "International",
+   "name": "Iran-Contra international arms networks",
+   "year": 1980,
+   "angle": "Israeli arms intermediaries, Iran and Central America",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 188,
+   "region": "International",
+   "name": "Arms-to-Iraq scandal",
+   "year": 1980,
+   "angle": "British arms exports and government knowledge",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 189,
+   "region": "International",
+   "name": "Al-Yamamah arms deal",
+   "year": 1985,
+   "angle": "UK-Saudi arms sales and commissions",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 190,
+   "region": "International",
+   "name": "Lockheed bribery scandal",
+   "year": 1976,
+   "angle": "Corporate bribery and Japanese politics",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 191,
+   "region": "International",
+   "name": "Yukos affair",
+   "year": 2003,
+   "angle": "Russian oil, oligarchs and state power",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 192,
+   "region": "International",
+   "name": "Nazi-era Swiss bank assets",
+   "year": 1930,
+   "angle": "Holocaust-era assets and banking secrecy",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 193,
+   "region": "International",
+   "name": "African conflict minerals/gold networks",
+   "year": 1990,
+   "angle": "Armed groups, commodities and trading networks",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 194,
+   "region": "International",
+   "name": "Swiss Leaks",
+   "year": 2015,
+   "angle": "HSBC private banking and offshore wealth",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 195,
+   "region": "International",
+   "name": "Panama Papers",
+   "year": 2016,
+   "angle": "Shell companies and offshore finance",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 196,
+   "region": "International",
+   "name": "Paradise Papers",
+   "year": 2017,
+   "angle": "Offshore corporate structures",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 197,
+   "region": "International",
+   "name": "Danske Bank money laundering",
+   "year": 2007,
+   "angle": "Suspicious transactions through Estonia",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 198,
+   "region": "International",
+   "name": "1MDB scandal",
+   "year": 2009,
+   "angle": "Malaysian sovereign wealth fund and international finance",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 199,
+   "region": "International",
+   "name": "Wirecard collapse",
+   "year": 2020,
+   "angle": "Accounting fraud and regulatory/intelligence allegations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 200,
+   "region": "International",
+   "name": "Nord Stream sabotage",
+   "year": 2022,
+   "angle": "Pipeline explosions and competing attribution",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 201,
+   "region": "US",
+   "name": "JFK–Dimona / U.S.–Israel nuclear inspections conflict",
+   "year": 1958,
+   "angle": "Kennedy-era pressure for inspections and Israeli nuclear ambiguity",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 202,
+   "region": "US",
+   "name": "NUMEC / Apollo uranium investigation",
+   "year": 1960,
+   "angle": "Missing weapons-grade uranium; FBI/AEC/CIA/GAO investigations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 203,
+   "region": "US",
+   "name": "MILCO–Heli krytron shipments",
+   "year": 1979,
+   "angle": "Export-control case involving nuclear-capable timing devices",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 204,
+   "region": "US",
+   "name": "Jonathan Pollard espionage case",
+   "year": 1984,
+   "angle": "U.S. Navy analyst supplied classified material to Israel",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 205,
+   "region": "US",
+   "name": "AIPAC classified-information cases",
+   "year": 1984,
+   "angle": "FBI/DOJ investigations involving classified U.S. information",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 206,
+   "region": "US",
+   "name": "American Zionist Council FARA investigation",
+   "year": 1962,
+   "angle": "DOJ/Senate investigation of foreign funding and lobbying",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 207,
+   "region": "US",
+   "name": "AIPAC formation and AZC transition",
+   "year": 1962,
+   "angle": "Kenen/AZC/AIPAC institutional transition",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 208,
+   "region": "US",
+   "name": "ZOA FARA investigations",
+   "year": 1940,
+   "angle": "Historical DOJ foreign-agent registration disputes",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 209,
+   "region": "US",
+   "name": "Israeli military-technology transfer investigations",
+   "year": 1970,
+   "angle": "U.S. controls, Israeli transfers and State Department oversight",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 210,
+   "region": "US",
+   "name": "Abraham Feinberg nuclear fundraising network",
+   "year": 1958,
+   "angle": "U.S. fundraising and Israeli nuclear-program financing",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 211,
+   "region": "US",
+   "name": "Angleton–Israeli intelligence liaison",
+   "year": 1951,
+   "angle": "CIA counterintelligence liaison with Israeli intelligence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 212,
+   "region": "US",
+   "name": "CIA mail-intercept program / Mail Cover",
+   "year": 1950,
+   "angle": "Domestic mail surveillance directed through CIA counterintelligence",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 213,
+   "region": "US",
+   "name": "RFK–Feinberg FBI name check",
+   "year": 1961,
+   "angle": "Attorney General Robert Kennedy ordered a background/name check",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 214,
+   "region": "US",
+   "name": "RFK campaign / Israel policy",
+   "year": 1968,
+   "angle": "RFK campaign discussions of Israel and political outreach",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 215,
+   "region": "US",
+   "name": "Warren Commission",
+   "year": 1963,
+   "angle": "JFK assassination investigation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 216,
+   "region": "US",
+   "name": "Zapruder film / JFK evidence",
+   "year": 1963,
+   "angle": "Key photographic record used in assassination investigations",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 217,
+   "region": "US",
+   "name": "C.D. Jackson / U.S. Zionist media networks",
+   "year": 1950,
+   "angle": "Time-Life/Cold War media connections; exact Israel/JFK link requires review",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 218,
+   "region": "US",
+   "name": "Rostow family / Israel policy networks",
+   "year": 1961,
+   "angle": "Walt and Eugene Rostow in U.S. foreign-policy history",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 219,
+   "region": "US",
+   "name": "Silverstein / World Trade Center lease",
+   "year": 2001,
+   "angle": "9/11 property/insurance chronology; distinguish facts from speculation",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 220,
+   "region": "US",
+   "name": "Pompeo / Israel policy",
+   "year": 2017,
+   "angle": "Trump-era U.S.–Israel policy",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 221,
+   "region": "International",
+   "name": "Israeli nuclear ambiguity",
+   "year": 1969,
+   "angle": "Non-acknowledgment policy around Israel's nuclear capability",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 222,
+   "region": "International",
+   "name": "Samson Option",
+   "year": 1991,
+   "angle": "Concept associated with last-resort nuclear deterrence; not officially acknowledged doctrine",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 223,
+   "region": "International",
+   "name": "LAKAM economic-espionage network",
+   "year": 1957,
+   "angle": "Israeli scientific/technical intelligence history",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 224,
+   "region": "International",
+   "name": "Israel Aerospace Industries (IAI) founding",
+   "year": 1953,
+   "angle": "Israeli aerospace/defense-industrial development",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 225,
+   "region": "International",
+   "name": "Rafi Eitan / LAKAM and Pollard",
+   "year": 1960,
+   "angle": "Israeli intelligence official associated with LAKAM and Pollard",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 226,
+   "region": "International",
+   "name": "Arnon Milchan / Heli Trading network",
+   "year": 1979,
+   "angle": "Arms/technology brokerage and nuclear-trigger export case",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 227,
+   "region": "International",
+   "name": "Milchan–Netanyahu political relationship",
+   "year": 1980,
+   "angle": "Israeli political/business relationship",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 228,
+   "region": "International",
+   "name": "Khashoggi international arms/finance network",
+   "year": 1970,
+   "angle": "Arms brokerage, finance and political relationships",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 229,
+   "region": "International",
+   "name": "Meyer Lansky / Israel-related networks",
+   "year": 1948,
+   "angle": "Organized-crime figure and Israel-related claims",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  },
+  {
+   "id": 230,
+   "region": "International",
+   "name": "Aaron Weisberg / AIPAC predecessor funding",
+   "year": 1950,
+   "angle": "Archive claim of Lansky-associated funding; requires primary-document verification",
+   "status": "Lead / requires evidence review",
+   "evidence_tier": "Not yet assessed"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "N0001",
+   "node_type": "Person",
+   "name": "Smedley Butler",
+   "region": "US",
+   "primary_event": "Business Plot",
+   "role": "Key witness/testifier"
+  },
+  {
+   "id": "N0002",
+   "node_type": "Person",
+   "name": "Franklin D. Roosevelt",
+   "region": "US",
+   "primary_event": "Business Plot",
+   "role": "President allegedly targeted by proposed plot"
+  },
+  {
+   "id": "N0003",
+   "node_type": "Person",
+   "name": "John F. Kennedy",
+   "region": "US",
+   "primary_event": "JFK assassination",
+   "role": "President assassinated in 1963"
+  },
+  {
+   "id": "N0004",
+   "node_type": "Person",
+   "name": "Lee Harvey Oswald",
+   "region": "US",
+   "primary_event": "JFK assassination",
+   "role": "Officially identified assassin"
+  },
+  {
+   "id": "N0005",
+   "node_type": "Person",
+   "name": "Lyndon B. Johnson",
+   "region": "US",
+   "primary_event": "JFK assassination",
+   "role": "Vice president who succeeded Kennedy"
+  },
+  {
+   "id": "N0006",
+   "node_type": "Person",
+   "name": "Martin Luther King Jr.",
+   "region": "US",
+   "primary_event": "MLK assassination",
+   "role": "Civil-rights leader assassinated in 1968"
+  },
+  {
+   "id": "N0007",
+   "node_type": "Person",
+   "name": "James Earl Ray",
+   "region": "US",
+   "primary_event": "MLK assassination",
+   "role": "Convicted assassin"
+  },
+  {
+   "id": "N0008",
+   "node_type": "Person",
+   "name": "Malcolm X",
+   "region": "US",
+   "primary_event": "Malcolm X assassination",
+   "role": "Civil-rights/religious leader"
+  },
+  {
+   "id": "N0009",
+   "node_type": "Person",
+   "name": "Robert F. Kennedy",
+   "region": "US",
+   "primary_event": "RFK assassination",
+   "role": "Senator/presidential candidate assassinated in 1968"
+  },
+  {
+   "id": "N0010",
+   "node_type": "Person",
+   "name": "Sirhan Sirhan",
+   "region": "US",
+   "primary_event": "RFK assassination",
+   "role": "Convicted assassin"
+  },
+  {
+   "id": "N0011",
+   "node_type": "Person",
+   "name": "Fred Hampton",
+   "region": "US",
+   "primary_event": "Fred Hampton assassination",
+   "role": "Black Panther leader killed in police raid"
+  },
+  {
+   "id": "N0012",
+   "node_type": "Person",
+   "name": "Allen Dulles",
+   "region": "US",
+   "primary_event": "CIA foreign assassination plots",
+   "role": "CIA director"
+  },
+  {
+   "id": "N0013",
+   "node_type": "Person",
+   "name": "Richard Nixon",
+   "region": "US",
+   "primary_event": "Watergate",
+   "role": "President during Watergate"
+  },
+  {
+   "id": "N0014",
+   "node_type": "Person",
+   "name": "Henry Kissinger",
+   "region": "US/International",
+   "primary_event": "Chile coup",
+   "role": "National-security official/diplomat"
+  },
+  {
+   "id": "N0015",
+   "node_type": "Person",
+   "name": "Ronald Reagan",
+   "region": "US",
+   "primary_event": "Iran-Contra",
+   "role": "President during Iran-Contra"
+  },
+  {
+   "id": "N0016",
+   "node_type": "Person",
+   "name": "George H. W. Bush",
+   "region": "US",
+   "primary_event": "CIA / Iran-Contra",
+   "role": "CIA director, vice president and president"
+  },
+  {
+   "id": "N0017",
+   "node_type": "Person",
+   "name": "Oliver North",
+   "region": "US",
+   "primary_event": "Iran-Contra",
+   "role": "NSC officer"
+  },
+  {
+   "id": "N0018",
+   "node_type": "Person",
+   "name": "William Casey",
+   "region": "US",
+   "primary_event": "Iran-Contra",
+   "role": "CIA director"
+  },
+  {
+   "id": "N0019",
+   "node_type": "Person",
+   "name": "Adnan Khashoggi",
+   "region": "Saudi Arabia",
+   "primary_event": "BCCI / Iran-Contra networks",
+   "role": "Arms dealer/financier"
+  },
+  {
+   "id": "N0020",
+   "node_type": "Person",
+   "name": "Manuel Noriega",
+   "region": "Panama",
+   "primary_event": "BCCI / Contra networks",
+   "role": "Panamanian ruler and intelligence-linked figure"
+  },
+  {
+   "id": "N0021",
+   "node_type": "Person",
+   "name": "Jeffrey Epstein",
+   "region": "US/International",
+   "primary_event": "Epstein investigations",
+   "role": "Financier and convicted sex offender"
+  },
+  {
+   "id": "N0022",
+   "node_type": "Person",
+   "name": "Ghislaine Maxwell",
+   "region": "UK/US",
+   "primary_event": "Epstein investigations",
+   "role": "Associate convicted of trafficking offenses"
+  },
+  {
+   "id": "N0023",
+   "node_type": "Person",
+   "name": "Robert Maxwell",
+   "region": "UK",
+   "primary_event": "Robert Maxwell death",
+   "role": "Media owner; intelligence allegations"
+  },
+  {
+   "id": "N0024",
+   "node_type": "Person",
+   "name": "Mohammad Mosaddegh",
+   "region": "Iran",
+   "primary_event": "Operation Ajax",
+   "role": "Iranian prime minister overthrown in 1953"
+  },
+  {
+   "id": "N0025",
+   "node_type": "Person",
+   "name": "Mohammad Reza Pahlavi",
+   "region": "Iran",
+   "primary_event": "Operation Ajax / Safari Club",
+   "role": "Shah of Iran"
+  },
+  {
+   "id": "N0026",
+   "node_type": "Person",
+   "name": "Salvador Allende",
+   "region": "Chile",
+   "primary_event": "Chile coup",
+   "role": "President overthrown in 1973"
+  },
+  {
+   "id": "N0027",
+   "node_type": "Person",
+   "name": "Augusto Pinochet",
+   "region": "Chile",
+   "primary_event": "Chile coup / Operation Condor",
+   "role": "Military ruler"
+  },
+  {
+   "id": "N0028",
+   "node_type": "Person",
+   "name": "Patrice Lumumba",
+   "region": "Congo",
+   "primary_event": "Lumumba assassination",
+   "role": "Congolese independence leader"
+  },
+  {
+   "id": "N0029",
+   "node_type": "Person",
+   "name": "Dag Hammarskjöld",
+   "region": "Sweden/UN",
+   "primary_event": "Hammarskjöld death",
+   "role": "UN secretary-general"
+  },
+  {
+   "id": "N0030",
+   "node_type": "Person",
+   "name": "Yitzhak Rabin",
+   "region": "Israel",
+   "primary_event": "Rabin assassination",
+   "role": "Israeli prime minister"
+  },
+  {
+   "id": "N0031",
+   "node_type": "Person",
+   "name": "Jamal Khashoggi",
+   "region": "Saudi Arabia",
+   "primary_event": "Khashoggi assassination",
+   "role": "Saudi journalist murdered in 2018"
+  },
+  {
+   "id": "N0032",
+   "node_type": "Person",
+   "name": "Olof Palme",
+   "region": "Sweden",
+   "primary_event": "Palme assassination",
+   "role": "Swedish prime minister"
+  },
+  {
+   "id": "N0033",
+   "node_type": "Person",
+   "name": "Rafic Hariri",
+   "region": "Lebanon",
+   "primary_event": "Hariri assassination",
+   "role": "Lebanese prime minister"
+  },
+  {
+   "id": "N0034",
+   "node_type": "Person",
+   "name": "Alexander Litvinenko",
+   "region": "UK/Russia",
+   "primary_event": "Litvinenko poisoning",
+   "role": "Former Russian security officer"
+  },
+  {
+   "id": "N0035",
+   "node_type": "Person",
+   "name": "Benazir Bhutto",
+   "region": "Pakistan",
+   "primary_event": "Bhutto assassination",
+   "role": "Pakistani prime minister"
+  },
+  {
+   "id": "N0036",
+   "node_type": "Person",
+   "name": "Boris Nemtsov",
+   "region": "Russia",
+   "primary_event": "Nemtsov assassination",
+   "role": "Russian opposition politician"
+  },
+  {
+   "id": "N0037",
+   "node_type": "Person",
+   "name": "Daphne Caruana Galizia",
+   "region": "Malta",
+   "primary_event": "Daphne assassination",
+   "role": "Investigative journalist"
+  },
+  {
+   "id": "N0038",
+   "node_type": "Person",
+   "name": "Muammar Gaddafi",
+   "region": "Libya",
+   "primary_event": "Libya intervention",
+   "role": "Libyan leader"
+  },
+  {
+   "id": "N0039",
+   "node_type": "Person",
+   "name": "Slobodan Milošević",
+   "region": "Serbia/Yugoslavia",
+   "primary_event": "Yugoslav breakup / Kosovo",
+   "role": "Serbian/Yugoslav leader"
+  },
+  {
+   "id": "N0040",
+   "node_type": "Person",
+   "name": "Saddam Hussein",
+   "region": "Iraq",
+   "primary_event": "Iraq WMD / Iraqgate",
+   "role": "Iraqi president"
+  },
+  {
+   "id": "N0041",
+   "node_type": "Person",
+   "name": "Osama bin Laden",
+   "region": "International",
+   "primary_event": "9/11 networks",
+   "role": "Al-Qaeda leader"
+  },
+  {
+   "id": "N0042",
+   "node_type": "Organization",
+   "name": "CIA",
+   "region": "US",
+   "primary_event": "Multiple",
+   "role": "Central US foreign-intelligence institution"
+  },
+  {
+   "id": "N0043",
+   "node_type": "Organization",
+   "name": "FBI",
+   "region": "US",
+   "primary_event": "Multiple",
+   "role": "Domestic intelligence/law-enforcement institution"
+  },
+  {
+   "id": "N0044",
+   "node_type": "Organization",
+   "name": "NSA",
+   "region": "US",
+   "primary_event": "Multiple",
+   "role": "Signals-intelligence institution"
+  },
+  {
+   "id": "N0045",
+   "node_type": "Organization",
+   "name": "BCCI",
+   "region": "International",
+   "primary_event": "BCCI scandal",
+   "role": "International bank"
+  },
+  {
+   "id": "N0046",
+   "node_type": "Organization",
+   "name": "United Fruit Company",
+   "region": "US/Guatemala",
+   "primary_event": "Guatemala intervention",
+   "role": "Corporate actor"
+  },
+  {
+   "id": "N0047",
+   "node_type": "Organization",
+   "name": "COINTELPRO",
+   "region": "US",
+   "primary_event": "COINTELPRO",
+   "role": "FBI counterintelligence program"
+  },
+  {
+   "id": "N0048",
+   "node_type": "Organization",
+   "name": "Mossad",
+   "region": "Israel",
+   "primary_event": "Lavon Affair / Europe operations",
+   "role": "Israeli foreign intelligence service"
+  },
+  {
+   "id": "N0049",
+   "node_type": "Organization",
+   "name": "MI6",
+   "region": "UK",
+   "primary_event": "Operation Ajax / Safari Club",
+   "role": "British foreign intelligence service"
+  },
+  {
+   "id": "N0050",
+   "node_type": "Organization",
+   "name": "NATO",
+   "region": "International",
+   "primary_event": "Gladio / Kosovo / Libya",
+   "role": "Military alliance"
+  },
+  {
+   "id": "N0051",
+   "node_type": "Organization",
+   "name": "Operation Condor",
+   "region": "South America",
+   "primary_event": "Operation Condor",
+   "role": "Coordinated repression network"
+  },
+  {
+   "id": "N0052",
+   "node_type": "Organization",
+   "name": "DINA",
+   "region": "Chile",
+   "primary_event": "Operation Condor",
+   "role": "Chilean intelligence service"
+  },
+  {
+   "id": "N0053",
+   "node_type": "Organization",
+   "name": "Stasi",
+   "region": "East Germany",
+   "primary_event": "Cold War infiltration",
+   "role": "East German state security service"
+  },
+  {
+   "id": "N0054",
+   "node_type": "Organization",
+   "name": "KGB",
+   "region": "USSR",
+   "primary_event": "Cold War active measures",
+   "role": "Soviet intelligence service"
+  },
+  {
+   "id": "N0055",
+   "node_type": "Organization",
+   "name": "BND",
+   "region": "Germany",
+   "primary_event": "Crypto AG / Rubicon",
+   "role": "German foreign intelligence service"
+  },
+  {
+   "id": "N0056",
+   "node_type": "Organization",
+   "name": "Five Eyes",
+   "region": "International",
+   "primary_event": "ECHELON / Snowden",
+   "role": "Signals-intelligence partnership"
+  },
+  {
+   "id": "N0057",
+   "node_type": "Organization",
+   "name": "ISI",
+   "region": "Pakistan",
+   "primary_event": "Afghanistan covert war",
+   "role": "Pakistani intelligence service"
+  },
+  {
+   "id": "N0058",
+   "node_type": "Organization",
+   "name": "Al-Qaeda",
+   "region": "International",
+   "primary_event": "9/11 networks",
+   "role": "Militant organization"
+  },
+  {
+   "id": "N0059",
+   "node_type": "Organization",
+   "name": "OPCW",
+   "region": "International",
+   "primary_event": "Syria chemical-weapons investigations",
+   "role": "Chemical-weapons watchdog"
+  },
+  {
+   "id": "N0060",
+   "node_type": "Organization",
+   "name": "United Nations",
+   "region": "International",
+   "primary_event": "Rwanda / Srebrenica / Hammarskjöld",
+   "role": "International institution"
+  },
+  {
+   "id": "N0061",
+   "node_type": "Organization",
+   "name": "BAE Systems",
+   "region": "UK/Saudi",
+   "primary_event": "Al-Yamamah",
+   "role": "Defense contractor"
+  },
+  {
+   "id": "N0062",
+   "node_type": "Organization",
+   "name": "HSBC",
+   "region": "International",
+   "primary_event": "Swiss Leaks",
+   "role": "Bank central to disclosure"
+  },
+  {
+   "id": "N0063",
+   "node_type": "Organization",
+   "name": "Goldman Sachs",
+   "region": "US/International",
+   "primary_event": "1MDB",
+   "role": "Bank involved in 1MDB bond transactions"
+  },
+  {
+   "id": "N0064",
+   "node_type": "Organization",
+   "name": "De Beers",
+   "region": "UK/South Africa",
+   "primary_event": "Diamond cartel",
+   "role": "Diamond company"
+  },
+  {
+   "id": "N0065",
+   "node_type": "Organization",
+   "name": "Saudi intelligence",
+   "region": "Saudi Arabia",
+   "primary_event": "Khashoggi assassination",
+   "role": "State intelligence apparatus implicated by investigations"
+  },
+  {
+   "id": "N0066",
+   "node_type": "Person",
+   "name": "Meyer Lansky",
+   "region": "US/International",
+   "primary_event": "Meyer Lansky / Israel-related networks",
+   "role": "Organized-crime figure; Israel-related claims require source-by-source verification"
+  },
+  {
+   "id": "N0067",
+   "node_type": "Person",
+   "name": "Aaron Weisberg",
+   "region": "US",
+   "primary_event": "Aaron Weisberg / AIPAC predecessor funding",
+   "role": "Archive describes him as a Lansky associate; verify primary documents"
+  },
+  {
+   "id": "N0068",
+   "node_type": "Person",
+   "name": "C. D. Jackson (Charles Douglas Jackson)",
+   "region": "US",
+   "primary_event": "C.D. Jackson / U.S. Zionist media networks",
+   "role": "Time-Life/Cold War media executive; exact Israel/JFK connection requires review"
+  },
+  {
+   "id": "N0069",
+   "node_type": "Person",
+   "name": "James Jesus Angleton",
+   "region": "US",
+   "primary_event": "Angleton–Israeli intelligence liaison",
+   "role": "CIA counterintelligence chief; documented Israeli-intelligence liaison"
+  },
+  {
+   "id": "N0070",
+   "node_type": "Person",
+   "name": "Abraham Feinberg",
+   "region": "US",
+   "primary_event": "Abraham Feinberg nuclear fundraising network",
+   "role": "Democratic fundraiser and Israel advocate; FBI files document contacts"
+  },
+  {
+   "id": "N0071",
+   "node_type": "Person",
+   "name": "Zalman Shapiro",
+   "region": "US/Israel",
+   "primary_event": "NUMEC / Apollo uranium investigation",
+   "role": "NUMEC founder; subject of uranium-diversion investigation"
+  },
+  {
+   "id": "N0072",
+   "node_type": "Person",
+   "name": "Rafi Eitan",
+   "region": "Israel",
+   "primary_event": "Rafi Eitan / LAKAM and Pollard",
+   "role": "Israeli intelligence official; associated with LAKAM/Pollard"
+  },
+  {
+   "id": "N0073",
+   "node_type": "Person",
+   "name": "Al Schwimmer",
+   "region": "Israel/US",
+   "primary_event": "Israel Aerospace Industries (IAI) founding",
+   "role": "Founder of Israel Aircraft Industries"
+  },
+  {
+   "id": "N0074",
+   "node_type": "Person",
+   "name": "Arnon Milchan",
+   "region": "Israel/US",
+   "primary_event": "Arnon Milchan / Heli Trading network",
+   "role": "Businessman/film producer; Heli Trading/export case"
+  },
+  {
+   "id": "N0075",
+   "node_type": "Person",
+   "name": "Benjamin Netanyahu",
+   "region": "Israel",
+   "primary_event": "Milchan–Netanyahu political relationship",
+   "role": "Israeli prime minister; political/business relationship with Milchan"
+  },
+  {
+   "id": "N0076",
+   "node_type": "Person",
+   "name": "Jonathan Pollard",
+   "region": "US/Israel",
+   "primary_event": "Jonathan Pollard espionage case",
+   "role": "U.S. intelligence analyst convicted of spying for Israel"
+  },
+  {
+   "id": "N0077",
+   "node_type": "Person",
+   "name": "Abraham Zapruder",
+   "region": "US",
+   "primary_event": "Zapruder film / JFK evidence",
+   "role": "Filmed JFK assassination"
+  },
+  {
+   "id": "N0078",
+   "node_type": "Person",
+   "name": "Earl Warren",
+   "region": "US",
+   "primary_event": "Warren Commission",
+   "role": "Chief Justice and commission chairman"
+  },
+  {
+   "id": "N0079",
+   "node_type": "Person",
+   "name": "Karl Bendetsen",
+   "region": "US",
+   "primary_event": "JFK / U.S.–Israel policy research",
+   "role": "Government/defense official; requested connection needs verification"
+  },
+  {
+   "id": "N0080",
+   "node_type": "Person",
+   "name": "Eugene Rostow",
+   "region": "US",
+   "primary_event": "Rostow family / Israel policy networks",
+   "role": "State Department official and scholar"
+  },
+  {
+   "id": "N0081",
+   "node_type": "Person",
+   "name": "Walt Rostow",
+   "region": "US",
+   "primary_event": "Rostow family / Israel policy networks",
+   "role": "Kennedy/Johnson national-security official"
+  },
+  {
+   "id": "N0082",
+   "node_type": "Person",
+   "name": "Reuben Efron",
+   "region": "US",
+   "primary_event": "CIA mail-intercept program / Mail Cover",
+   "role": "CIA officer associated with mail-surveillance program"
+  },
+  {
+   "id": "N0083",
+   "node_type": "Person",
+   "name": "Larry Silverstein",
+   "region": "US",
+   "primary_event": "Silverstein / World Trade Center lease",
+   "role": "WTC leaseholder; property/insurance chronology"
+  },
+  {
+   "id": "N0084",
+   "node_type": "Person",
+   "name": "Mike Pompeo",
+   "region": "US",
+   "primary_event": "Pompeo / Israel policy",
+   "role": "U.S. Secretary of State/CIA director"
+  },
+  {
+   "id": "N0085",
+   "node_type": "Person",
+   "name": "Frank Mankiewicz",
+   "region": "US",
+   "primary_event": "RFK campaign / Israel policy",
+   "role": "RFK campaign aide; oral-history source"
+  },
+  {
+   "id": "N0086",
+   "node_type": "Organization",
+   "name": "American Zionist Council (AZC)",
+   "region": "US",
+   "primary_event": "American Zionist Council FARA investigation",
+   "role": "Umbrella Zionist organization central to 1960s FARA dispute"
+  },
+  {
+   "id": "N0087",
+   "node_type": "Organization",
+   "name": "American Israel Public Affairs Committee (AIPAC)",
+   "region": "US",
+   "primary_event": "AIPAC formation and classified-information cases",
+   "role": "Lobbying organization"
+  },
+  {
+   "id": "N0088",
+   "node_type": "Organization",
+   "name": "Zionist Organization of America (ZOA)",
+   "region": "US",
+   "primary_event": "ZOA FARA investigations",
+   "role": "Zionist organization"
+  },
+  {
+   "id": "N0089",
+   "node_type": "Organization",
+   "name": "Israel Aerospace Industries (IAI)",
+   "region": "Israel",
+   "primary_event": "IAI founding / technology-transfer investigations",
+   "role": "Israeli aerospace/defense company"
+  },
+  {
+   "id": "N0090",
+   "node_type": "Organization",
+   "name": "LAKAM",
+   "region": "Israel",
+   "primary_event": "LAKAM economic-espionage network",
+   "role": "Israeli scientific/technical intelligence organization"
+  },
+  {
+   "id": "N0091",
+   "node_type": "Organization",
+   "name": "Heli Trading",
+   "region": "Israel",
+   "primary_event": "Milchan–Heli Trading network",
+   "role": "Israeli company in MILCO/krytron export case"
+  },
+  {
+   "id": "N0092",
+   "node_type": "Organization",
+   "name": "MILCO International",
+   "region": "US",
+   "primary_event": "MILCO–Heli krytron shipments",
+   "role": "California company involved in export case"
+  },
+  {
+   "id": "N0093",
+   "node_type": "Organization",
+   "name": "Nuclear Materials and Equipment Corporation (NUMEC)",
+   "region": "US",
+   "primary_event": "NUMEC / Apollo uranium investigation",
+   "role": "Pennsylvania nuclear-materials company"
+  }
+ ],
+ "edges": [
+  {
+   "id": "R0001",
+   "from_node": "N0001",
+   "to_node": "N0002",
+   "from_name": "Smedley Butler",
+   "to_name": "Franklin D. Roosevelt",
+   "theme": "Business Plot",
+   "rel_type": "Person ↔ Person",
+   "description": "Butler testified about an alleged plot targeting Roosevelt"
+  },
+  {
+   "id": "R0002",
+   "from_node": "N0042",
+   "to_node": "N0046",
+   "from_name": "CIA",
+   "to_name": "United Fruit Company",
+   "theme": "United Fruit and Guatemala",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Both are central to documented research on the 1954 Guatemala intervention"
+  },
+  {
+   "id": "R0003",
+   "from_node": "N0042",
+   "to_node": "N0003",
+   "from_name": "CIA",
+   "to_name": "John F. Kennedy",
+   "theme": "JFK assassination",
+   "rel_type": "Organization ↔ Person",
+   "description": "CIA records and activities are a major research domain in the assassination literature"
+  },
+  {
+   "id": "R0004",
+   "from_node": "N0043",
+   "to_node": "N0004",
+   "from_name": "FBI",
+   "to_name": "Lee Harvey Oswald",
+   "theme": "JFK assassination",
+   "rel_type": "Organization ↔ Person",
+   "description": "FBI investigated Oswald"
+  },
+  {
+   "id": "R0005",
+   "from_node": "N0013",
+   "to_node": "N0042",
+   "from_name": "Richard Nixon",
+   "to_name": "CIA",
+   "theme": "Watergate",
+   "rel_type": "Person ↔ Organization",
+   "description": "Watergate involved political/intelligence institutions and executive abuse"
+  },
+  {
+   "id": "R0006",
+   "from_node": "N0015",
+   "to_node": "N0017",
+   "from_name": "Ronald Reagan",
+   "to_name": "Oliver North",
+   "theme": "Iran-Contra",
+   "rel_type": "Person ↔ Person",
+   "description": "Both central to Iran-Contra chronology"
+  },
+  {
+   "id": "R0007",
+   "from_node": "N0017",
+   "to_node": "N0018",
+   "from_name": "Oliver North",
+   "to_name": "William Casey",
+   "theme": "Iran-Contra",
+   "rel_type": "Person ↔ Person",
+   "description": "Both central figures in covert operations"
+  },
+  {
+   "id": "R0008",
+   "from_node": "N0019",
+   "to_node": "N0045",
+   "from_name": "Adnan Khashoggi",
+   "to_name": "BCCI",
+   "theme": "BCCI / Iran-Contra networks",
+   "rel_type": "Person ↔ Organization",
+   "description": "Overlapping international finance/arms investigations"
+  },
+  {
+   "id": "R0009",
+   "from_node": "N0021",
+   "to_node": "N0022",
+   "from_name": "Jeffrey Epstein",
+   "to_name": "Ghislaine Maxwell",
+   "theme": "Epstein investigations",
+   "rel_type": "Person ↔ Person",
+   "description": "Documented association; Maxwell convicted in federal trafficking case"
+  },
+  {
+   "id": "R0010",
+   "from_node": "N0023",
+   "to_node": "N0021",
+   "from_name": "Robert Maxwell",
+   "to_name": "Jeffrey Epstein",
+   "theme": "Elite/financial network research",
+   "rel_type": "Person ↔ Person",
+   "description": "Both appear in broader elite-network research; exact connection requires documentary verification"
+  },
+  {
+   "id": "R0011",
+   "from_node": "N0024",
+   "to_node": "N0025",
+   "from_name": "Mohammad Mosaddegh",
+   "to_name": "Mohammad Reza Pahlavi",
+   "theme": "Operation Ajax",
+   "rel_type": "Person ↔ Person",
+   "description": "Opposing political centers in the 1953 Iranian coup"
+  },
+  {
+   "id": "R0012",
+   "from_node": "N0042",
+   "to_node": "N0049",
+   "from_name": "CIA",
+   "to_name": "MI6",
+   "theme": "Operation Ajax",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Joint US/UK covert action in 1953 Iran"
+  },
+  {
+   "id": "R0013",
+   "from_node": "N0026",
+   "to_node": "N0027",
+   "from_name": "Salvador Allende",
+   "to_name": "Augusto Pinochet",
+   "theme": "Chile coup",
+   "rel_type": "Person ↔ Person",
+   "description": "Allende was overthrown; Pinochet became ruler"
+  },
+  {
+   "id": "R0014",
+   "from_node": "N0052",
+   "to_node": "N0051",
+   "from_name": "DINA",
+   "to_name": "Operation Condor",
+   "theme": "Operation Condor",
+   "rel_type": "Organization ↔ Organization",
+   "description": "DINA participated in Condor repression"
+  },
+  {
+   "id": "R0015",
+   "from_node": "N0028",
+   "to_node": "N0029",
+   "from_name": "Patrice Lumumba",
+   "to_name": "Dag Hammarskjöld",
+   "theme": "Congo crisis",
+   "rel_type": "Person ↔ Person",
+   "description": "Both central to the UN/Congo crisis; deaths require separate evidence review"
+  },
+  {
+   "id": "R0016",
+   "from_node": "N0048",
+   "to_node": "",
+   "from_name": "Mossad",
+   "to_name": "Lavon Affair",
+   "theme": "Lavon Affair",
+   "rel_type": "Organization ↔ Event",
+   "description": "Israeli intelligence-linked sabotage operation; responsibility historically documented"
+  },
+  {
+   "id": "R0017",
+   "from_node": "N0050",
+   "to_node": "N0051",
+   "from_name": "NATO",
+   "to_name": "Operation Condor",
+   "theme": "Cold War network research",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Do not infer operational control; relationship requires event-specific evidence"
+  },
+  {
+   "id": "R0018",
+   "from_node": "N0053",
+   "to_node": "N0054",
+   "from_name": "Stasi",
+   "to_name": "KGB",
+   "theme": "Cold War intelligence",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Both operated within the Soviet-bloc intelligence system"
+  },
+  {
+   "id": "R0019",
+   "from_node": "N0042",
+   "to_node": "N0055",
+   "from_name": "CIA",
+   "to_name": "BND",
+   "theme": "Crypto AG / Rubicon",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Joint exploitation of Crypto AG is documented"
+  },
+  {
+   "id": "R0020",
+   "from_node": "N0056",
+   "to_node": "N0044",
+   "from_name": "Five Eyes",
+   "to_name": "NSA",
+   "theme": "ECHELON / Snowden",
+   "rel_type": "Organization ↔ Organization",
+   "description": "NSA is a member of Five Eyes intelligence partnership"
+  },
+  {
+   "id": "R0021",
+   "from_node": "N0057",
+   "to_node": "N0042",
+   "from_name": "ISI",
+   "to_name": "CIA",
+   "theme": "Afghanistan covert war",
+   "rel_type": "Organization ↔ Organization",
+   "description": "US/Pakistani intelligence cooperation around Afghan war"
+  },
+  {
+   "id": "R0022",
+   "from_node": "N0058",
+   "to_node": "N0041",
+   "from_name": "Al-Qaeda",
+   "to_name": "Osama bin Laden",
+   "theme": "9/11 networks",
+   "rel_type": "Organization ↔ Person",
+   "description": "Bin Laden led al-Qaeda"
+  },
+  {
+   "id": "R0023",
+   "from_node": "N0059",
+   "to_node": "",
+   "from_name": "OPCW",
+   "to_name": "Syria chemical-weapons investigations",
+   "theme": "Syria investigations",
+   "rel_type": "Organization ↔ Event",
+   "description": "OPCW conducted/participated in investigations"
+  },
+  {
+   "id": "R0024",
+   "from_node": "N0061",
+   "to_node": "",
+   "from_name": "BAE Systems",
+   "to_name": "Saudi Arabia",
+   "theme": "Al-Yamamah",
+   "rel_type": "Organization ↔ State",
+   "description": "Defense contractor central to UK-Saudi arms relationship"
+  },
+  {
+   "id": "R0025",
+   "from_node": "N0062",
+   "to_node": "",
+   "from_name": "HSBC",
+   "to_name": "Swiss Leaks",
+   "theme": "Swiss Leaks",
+   "rel_type": "Organization ↔ Event",
+   "description": "HSBC private-banking data was central to disclosure"
+  },
+  {
+   "id": "R0026",
+   "from_node": "N0063",
+   "to_node": "",
+   "from_name": "Goldman Sachs",
+   "to_name": "1MDB scandal",
+   "theme": "1MDB",
+   "rel_type": "Organization ↔ Event",
+   "description": "Goldman arranged bond transactions for 1MDB"
+  },
+  {
+   "id": "R0027",
+   "from_node": "N0064",
+   "to_node": "",
+   "from_name": "De Beers",
+   "to_name": "Achnacarry Agreement",
+   "theme": "Global commodity power",
+   "rel_type": "Organization ↔ Event",
+   "description": "Both concern concentrated international commodity power; distinct cases"
+  },
+  {
+   "id": "R0028",
+   "from_node": "N0069",
+   "to_node": "N0048",
+   "from_name": "James Jesus Angleton",
+   "to_name": "Mossad",
+   "theme": "Angleton–Israeli intelligence liaison",
+   "rel_type": "Person ↔ Organization",
+   "description": "Documented CIA–Israeli intelligence liaison"
+  },
+  {
+   "id": "R0029",
+   "from_node": "N0069",
+   "to_node": "N0082",
+   "from_name": "James Jesus Angleton",
+   "to_name": "Reuben Efron",
+   "theme": "CIA mail-intercept program / Mail Cover",
+   "rel_type": "Person ↔ Person",
+   "description": "Research connection; Efron is identified as mail-cover officer in source material"
+  },
+  {
+   "id": "R0030",
+   "from_node": "N0069",
+   "to_node": "N0076",
+   "from_name": "James Jesus Angleton",
+   "to_name": "Jonathan Pollard",
+   "theme": "Pollard / U.S.–Israel intelligence",
+   "rel_type": "Person ↔ Person",
+   "description": "Shared U.S.–Israel intelligence history; direct operational link requires evidence"
+  },
+  {
+   "id": "R0031",
+   "from_node": "N0072",
+   "to_node": "N0076",
+   "from_name": "Rafi Eitan",
+   "to_name": "Jonathan Pollard",
+   "theme": "Rafi Eitan / LAKAM and Pollard",
+   "rel_type": "Person ↔ Person",
+   "description": "Historical sources associate Eitan with Pollard"
+  },
+  {
+   "id": "R0032",
+   "from_node": "N0074",
+   "to_node": "N0092",
+   "from_name": "Arnon Milchan",
+   "to_name": "MILCO International",
+   "theme": "MILCO–Heli krytron shipments",
+   "rel_type": "Person ↔ Organization",
+   "description": "Milchan associated with export brokerage; ownership requires precise wording"
+  },
+  {
+   "id": "R0033",
+   "from_node": "N0074",
+   "to_node": "N0091",
+   "from_name": "Arnon Milchan",
+   "to_name": "Heli Trading",
+   "theme": "Milchan–Heli Trading network",
+   "rel_type": "Person ↔ Organization",
+   "description": "Contemporary reporting identifies Heli Trading with Milchan"
+  },
+  {
+   "id": "R0034",
+   "from_node": "N0092",
+   "to_node": "N0091",
+   "from_name": "MILCO International",
+   "to_name": "Heli Trading",
+   "theme": "MILCO–Heli krytron shipments",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Krytron shipments passed through Israeli intermediary"
+  },
+  {
+   "id": "R0035",
+   "from_node": "N0074",
+   "to_node": "N0075",
+   "from_name": "Arnon Milchan",
+   "to_name": "Benjamin Netanyahu",
+   "theme": "Milchan–Netanyahu political relationship",
+   "rel_type": "Person ↔ Person",
+   "description": "Longstanding relationship; exact transactions require sourcing"
+  },
+  {
+   "id": "R0036",
+   "from_node": "N0071",
+   "to_node": "N0093",
+   "from_name": "Zalman Shapiro",
+   "to_name": "Nuclear Materials and Equipment Corporation (NUMEC)",
+   "theme": "NUMEC / Apollo uranium investigation",
+   "rel_type": "Person ↔ Organization",
+   "description": "Shapiro founded/led NUMEC"
+  },
+  {
+   "id": "R0037",
+   "from_node": "N0072",
+   "to_node": "N0093",
+   "from_name": "Rafi Eitan",
+   "to_name": "Nuclear Materials and Equipment Corporation (NUMEC)",
+   "theme": "NUMEC / Apollo uranium investigation",
+   "rel_type": "Person ↔ Organization",
+   "description": "Archive reports Eitan among Israeli visitors; broader conclusions disputed"
+  },
+  {
+   "id": "R0038",
+   "from_node": "N0070",
+   "to_node": "N0087",
+   "from_name": "Abraham Feinberg",
+   "to_name": "American Israel Public Affairs Committee (AIPAC)",
+   "theme": "Abraham Feinberg nuclear fundraising network",
+   "rel_type": "Person ↔ Organization",
+   "description": "Archive reports Feinberg funding AIPAC"
+  },
+  {
+   "id": "R0039",
+   "from_node": "N0009",
+   "to_node": "N0070",
+   "from_name": "Robert F. Kennedy",
+   "to_name": "Abraham Feinberg",
+   "theme": "RFK–Feinberg FBI name check",
+   "rel_type": "Person ↔ Person",
+   "description": "FBI file records RFK ordering a name check"
+  },
+  {
+   "id": "R0040",
+   "from_node": "N0078",
+   "to_node": "N0077",
+   "from_name": "Earl Warren",
+   "to_name": "Abraham Zapruder",
+   "theme": "Warren Commission / Zapruder film",
+   "rel_type": "Person ↔ Person",
+   "description": "Commission used Zapruder film as evidence"
+  },
+  {
+   "id": "R0041",
+   "from_node": "N0081",
+   "to_node": "N0003",
+   "from_name": "Walt Rostow",
+   "to_name": "John F. Kennedy",
+   "theme": "Rostow family / Israel policy networks",
+   "rel_type": "Person ↔ Person",
+   "description": "Rostow served Kennedy administration"
+  },
+  {
+   "id": "R0042",
+   "from_node": "N0081",
+   "to_node": "N0005",
+   "from_name": "Walt Rostow",
+   "to_name": "Lyndon B. Johnson",
+   "theme": "Rostow family / Israel policy networks",
+   "rel_type": "Person ↔ Person",
+   "description": "Rostow served Johnson"
+  },
+  {
+   "id": "R0043",
+   "from_node": "N0085",
+   "to_node": "N0009",
+   "from_name": "Frank Mankiewicz",
+   "to_name": "Robert F. Kennedy",
+   "theme": "RFK campaign / Israel policy",
+   "rel_type": "Person ↔ Person",
+   "description": "Campaign aide and oral-history source"
+  },
+  {
+   "id": "R0044",
+   "from_node": "N0084",
+   "to_node": "N0075",
+   "from_name": "Mike Pompeo",
+   "to_name": "Benjamin Netanyahu",
+   "theme": "Pompeo / Israel policy",
+   "rel_type": "Person ↔ Person",
+   "description": "U.S.–Israel diplomatic/political relationship"
+  },
+  {
+   "id": "R0045",
+   "from_node": "N0086",
+   "to_node": "N0087",
+   "from_name": "American Zionist Council (AZC)",
+   "to_name": "American Israel Public Affairs Committee (AIPAC)",
+   "theme": "AIPAC formation and AZC transition",
+   "rel_type": "Organization ↔ Organization",
+   "description": "Institutional transition documented in archive"
+  },
+  {
+   "id": "R0046",
+   "from_node": "N0088",
+   "to_node": "N0086",
+   "from_name": "Zionist Organization of America (ZOA)",
+   "to_name": "American Zionist Council (AZC)",
+   "theme": "American Zionist Council FARA investigation",
+   "rel_type": "Organization ↔ Organization",
+   "description": "ZOA was an AZC member/umbrella organization"
+  },
+  {
+   "id": "R0047",
+   "from_node": "N0066",
+   "to_node": "N0067",
+   "from_name": "Meyer Lansky",
+   "to_name": "Aaron Weisberg",
+   "theme": "AIPAC predecessor funding",
+   "rel_type": "Person ↔ Person",
+   "description": "Archive describes Weisberg as a Lansky associate; verify primary documents"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C001",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "AZC/AIPAC",
+   "proposition": "Archive says DOJ ordered AZC to register as a foreign agent in 1962 and lobbying functions shifted to AIPAC.",
+   "evidence_label": "Attributed archive claim; verify primary DOJ/NARA files",
+   "source_url": "https://www.israellobby.org/azcdoj/",
+   "event_id": "aipac-campaign"
+  },
+  {
+   "id": "C002",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "Jewish Agency/AZC/Kenen",
+   "proposition": "Archive reports $5,100,001.02 in Jewish Agency payments to AZC, 1955–1962, including quarterly payments to Isaiah Kenen.",
+   "evidence_label": "Attributed archive claim based on released records",
+   "source_url": "https://www.israellobby.org/JA-AZC/",
+   "event_id": "aipac-campaign"
+  },
+  {
+   "id": "C003",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "AIPAC/Kenen",
+   "proposition": "Archive chronology says Kenen incorporated AIPAC in 1963 after the AZC FARA dispute.",
+   "evidence_label": "Archive chronology; verify incorporation records",
+   "source_url": "https://www.israellobby.org/aipac/",
+   "event_id": "aipac-campaign"
+  },
+  {
+   "id": "C004",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "ZOA",
+   "proposition": "Archive reports DOJ files showing seven FARA registration orders involving ZOA.",
+   "evidence_label": "Attributed archive claim; verify DOJ/NARA files",
+   "source_url": "https://www.israellobby.org/About/news.htm",
+   "event_id": "aipac-campaign"
+  },
+  {
+   "id": "C005",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "Pollard",
+   "proposition": "Archive states Pollard was convicted after providing highly classified U.S. information to Israel.",
+   "evidence_label": "Established case fact; archive is secondary",
+   "source_url": "https://www.israellobby.org/About/news.htm",
+   "event_id": "pollard"
+  },
+  {
+   "id": "C006",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "MILCO/Heli/Milchan",
+   "proposition": "Archive reports 15 orders totaling about 800–810 krytrons shipped through Heli Trading to the Israeli Ministry of Defense.",
+   "evidence_label": "Archive/FOIA presentation; compare indictment/court records",
+   "source_url": "https://www.israellobby.org/krytons/",
+   "event_id": "government-influence"
+  },
+  {
+   "id": "C007",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "Milchan/Netanyahu",
+   "proposition": "Archive reports FBI/DHS files concerning Milchan and Netanyahu in connection with the nuclear-trigger smuggling investigation.",
+   "evidence_label": "Attributed archive claim; exact documentary chain must be reviewed",
+   "source_url": "https://www.israellobby.org/About/news.htm",
+   "event_id": "government-influence"
+  },
+  {
+   "id": "C008",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "NUMEC/Shapiro/Eitan",
+   "proposition": "Archive reports AEC/FBI/GAO investigations into missing highly enriched uranium at NUMEC and Israeli visits including Rafi Eitan.",
+   "evidence_label": "Investigation history; disputed conclusions require primary sources",
+   "source_url": "https://www.israellobby.org/",
+   "event_id": "numec"
+  },
+  {
+   "id": "C009",
+   "source_name": "Israel Lobby Archive",
+   "subjects": "Feinberg",
+   "proposition": "Archive publishes FBI material concerning Feinberg's political fundraising and contacts with Israeli officials.",
+   "evidence_label": "FBI-file-based claim; verify document pages",
+   "source_url": "https://www.israellobby.org/feinberg/",
+   "event_id": "numec"
+  }
+ ],
+ "tracker": [
+  {
+   "event_key": "Business Plot",
+   "event_id": "1",
+   "region": "US",
+   "name": "Business Plot",
+   "year": 1933,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Huey Long assassination",
+   "event_id": "2",
+   "region": "US",
+   "name": "Huey Long assassination",
+   "year": 1935,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Pearl Harbor",
+   "event_id": "3",
+   "region": "US",
+   "name": "Pearl Harbor",
+   "year": 1941,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "George S. Patton death theories",
+   "event_id": "4",
+   "region": "US",
+   "name": "George S. Patton death theories",
+   "year": 1945,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "JFK assassination",
+   "event_id": "5",
+   "region": "US",
+   "name": "JFK assassination",
+   "year": 1963,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Malcolm X assassination",
+   "event_id": "6",
+   "region": "US",
+   "name": "Malcolm X assassination",
+   "year": 1965,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "MLK assassination",
+   "event_id": "7",
+   "region": "US",
+   "name": "MLK assassination",
+   "year": 1968,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "RFK assassination",
+   "event_id": "8",
+   "region": "US",
+   "name": "RFK assassination",
+   "year": 1968,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Fred Hampton assassination",
+   "event_id": "9",
+   "region": "US",
+   "name": "Fred Hampton assassination",
+   "year": 1969,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "George Jackson death",
+   "event_id": "10",
+   "region": "US",
+   "name": "George Jackson death",
+   "year": 1971,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Danny Casolaro death",
+   "event_id": "11",
+   "region": "US",
+   "name": "Danny Casolaro death",
+   "year": 1991,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Gary Webb death",
+   "event_id": "12",
+   "region": "US",
+   "name": "Gary Webb death",
+   "year": 2004,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Paul Wellstone plane crash",
+   "event_id": "13",
+   "region": "US",
+   "name": "Paul Wellstone plane crash",
+   "year": 2002,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Michael Hastings death",
+   "event_id": "14",
+   "region": "US",
+   "name": "Michael Hastings death",
+   "year": 2013,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Seth Rich death",
+   "event_id": "15",
+   "region": "US",
+   "name": "Seth Rich death",
+   "year": 2016,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Paperclip",
+   "event_id": "16",
+   "region": "US",
+   "name": "Operation Paperclip",
+   "year": 1945,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Mockingbird",
+   "event_id": "17",
+   "region": "US",
+   "name": "Operation Mockingbird",
+   "year": 1940,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "MKUltra",
+   "event_id": "18",
+   "region": "US",
+   "name": "MKUltra",
+   "year": 1953,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Project ARTICHOKE",
+   "event_id": "19",
+   "region": "US",
+   "name": "Project ARTICHOKE",
+   "year": 1951,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Project BLUEBIRD",
+   "event_id": "20",
+   "region": "US",
+   "name": "Project BLUEBIRD",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation CHAOS",
+   "event_id": "21",
+   "region": "US",
+   "name": "Operation CHAOS",
+   "year": 1967,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "COINTELPRO",
+   "event_id": "22",
+   "region": "US",
+   "name": "COINTELPRO",
+   "year": 1956,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Northwoods",
+   "event_id": "23",
+   "region": "US",
+   "name": "Operation Northwoods",
+   "year": 1962,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Mongoose",
+   "event_id": "24",
+   "region": "US",
+   "name": "Operation Mongoose",
+   "year": 1961,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "CIA foreign assassination plots",
+   "event_id": "25",
+   "region": "US",
+   "name": "CIA foreign assassination plots",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "ECHELON / signals intelligence",
+   "event_id": "26",
+   "region": "US",
+   "name": "ECHELON / signals intelligence",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Pentagon Papers",
+   "event_id": "27",
+   "region": "US",
+   "name": "Pentagon Papers",
+   "year": 1971,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "CIA Family Jewels",
+   "event_id": "28",
+   "region": "US",
+   "name": "CIA Family Jewels",
+   "year": 1973,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Church Committee",
+   "event_id": "29",
+   "region": "US",
+   "name": "Church Committee",
+   "year": 1975,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iran-Contra affair",
+   "event_id": "30",
+   "region": "US",
+   "name": "Iran-Contra affair",
+   "year": 1985,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Watergate",
+   "event_id": "31",
+   "region": "US",
+   "name": "Watergate",
+   "year": 1972,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "October Surprise allegations",
+   "event_id": "32",
+   "region": "US",
+   "name": "October Surprise allegations",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "PROMIS software controversy",
+   "event_id": "33",
+   "region": "US",
+   "name": "PROMIS software controversy",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "INSLAW litigation",
+   "event_id": "34",
+   "region": "US",
+   "name": "INSLAW litigation",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iran-Contra independent counsel",
+   "event_id": "35",
+   "region": "US",
+   "name": "Iran-Contra independent counsel",
+   "year": 1986,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iraqgate",
+   "event_id": "36",
+   "region": "US",
+   "name": "Iraqgate",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Savings and Loan crisis",
+   "event_id": "37",
+   "region": "US",
+   "name": "Savings and Loan crisis",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Ruby Ridge",
+   "event_id": "38",
+   "region": "US",
+   "name": "Ruby Ridge",
+   "year": 1992,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Waco siege",
+   "event_id": "39",
+   "region": "US",
+   "name": "Waco siege",
+   "year": 1993,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Oklahoma City bombing",
+   "event_id": "40",
+   "region": "US",
+   "name": "Oklahoma City bombing",
+   "year": 1995,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "1993 World Trade Center bombing",
+   "event_id": "41",
+   "region": "US",
+   "name": "1993 World Trade Center bombing",
+   "year": 1993,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Amerithrax",
+   "event_id": "42",
+   "region": "US",
+   "name": "Amerithrax",
+   "year": 2001,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "9/11 intelligence failures",
+   "event_id": "43",
+   "region": "US",
+   "name": "9/11 intelligence failures",
+   "year": 2001,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iraq WMD intelligence controversy",
+   "event_id": "44",
+   "region": "US",
+   "name": "Iraq WMD intelligence controversy",
+   "year": 2002,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Post-9/11 warrantless surveillance",
+   "event_id": "45",
+   "region": "US",
+   "name": "Post-9/11 warrantless surveillance",
+   "year": 2001,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Wall Street Crash",
+   "event_id": "46",
+   "region": "US",
+   "name": "Wall Street Crash",
+   "year": 1929,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Underworld",
+   "event_id": "47",
+   "region": "US",
+   "name": "Operation Underworld",
+   "year": 1942,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "French Connection heroin network",
+   "event_id": "48",
+   "region": "US",
+   "name": "French Connection heroin network",
+   "year": 1940,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "CIA and Golden Triangle",
+   "event_id": "49",
+   "region": "US",
+   "name": "CIA and Golden Triangle",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Nugan Hand Bank",
+   "event_id": "50",
+   "region": "US",
+   "name": "Nugan Hand Bank",
+   "year": 1973,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "BCCI scandal",
+   "event_id": "51",
+   "region": "US",
+   "name": "BCCI scandal",
+   "year": 1972,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "BCCI congressional investigations",
+   "event_id": "52",
+   "region": "US",
+   "name": "BCCI congressional investigations",
+   "year": 1991,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Keating Five",
+   "event_id": "53",
+   "region": "US",
+   "name": "Keating Five",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Whitewater",
+   "event_id": "54",
+   "region": "US",
+   "name": "Whitewater",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Enron scandal",
+   "event_id": "55",
+   "region": "US",
+   "name": "Enron scandal",
+   "year": 2001,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "WorldCom collapse",
+   "event_id": "56",
+   "region": "US",
+   "name": "WorldCom collapse",
+   "year": 2002,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Jeffrey Epstein investigations",
+   "event_id": "57",
+   "region": "US",
+   "name": "Jeffrey Epstein investigations",
+   "year": 2005,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Panama Papers",
+   "event_id": "58",
+   "region": "US",
+   "name": "Panama Papers",
+   "year": 2016,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Paradise Papers",
+   "event_id": "59",
+   "region": "US",
+   "name": "Paradise Papers",
+   "year": 2017,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "USS Maine explosion",
+   "event_id": "60",
+   "region": "US",
+   "name": "USS Maine explosion",
+   "year": 1898,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Ludlow Massacre",
+   "event_id": "61",
+   "region": "US",
+   "name": "Ludlow Massacre",
+   "year": 1914,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Wall Street bombing",
+   "event_id": "62",
+   "region": "US",
+   "name": "Wall Street bombing",
+   "year": 1920,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Tulsa Race Massacre",
+   "event_id": "63",
+   "region": "US",
+   "name": "Tulsa Race Massacre",
+   "year": 1921,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Bonus Army suppression",
+   "event_id": "64",
+   "region": "US",
+   "name": "Bonus Army suppression",
+   "year": 1932,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Tuskegee syphilis study",
+   "event_id": "65",
+   "region": "US",
+   "name": "Tuskegee syphilis study",
+   "year": 1932,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Willowbrook hepatitis experiments",
+   "event_id": "66",
+   "region": "US",
+   "name": "Willowbrook hepatitis experiments",
+   "year": 1956,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Holmesburg Prison experiments",
+   "event_id": "67",
+   "region": "US",
+   "name": "Holmesburg Prison experiments",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Agent Orange controversy",
+   "event_id": "68",
+   "region": "US",
+   "name": "Agent Orange controversy",
+   "year": 1960,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Kent State shootings",
+   "event_id": "69",
+   "region": "US",
+   "name": "Kent State shootings",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Jackson State killings",
+   "event_id": "70",
+   "region": "US",
+   "name": "Jackson State killings",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "MOVE bombing",
+   "event_id": "71",
+   "region": "US",
+   "name": "MOVE bombing",
+   "year": 1985,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iran Air Flight 655",
+   "event_id": "72",
+   "region": "US",
+   "name": "Iran Air Flight 655",
+   "year": 1988,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "TWA Flight 800",
+   "event_id": "73",
+   "region": "US",
+   "name": "TWA Flight 800",
+   "year": 1996,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Centennial Olympic Park bombing",
+   "event_id": "74",
+   "region": "US",
+   "name": "Centennial Olympic Park bombing",
+   "year": 1996,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Unabomber investigation",
+   "event_id": "75",
+   "region": "US",
+   "name": "Unabomber investigation",
+   "year": 1978,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Patriot Act",
+   "event_id": "76",
+   "region": "US",
+   "name": "Patriot Act",
+   "year": 2001,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "United Fruit and Guatemala",
+   "event_id": "77",
+   "region": "US",
+   "name": "United Fruit and Guatemala",
+   "year": 1954,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Church Rock uranium spill",
+   "event_id": "78",
+   "region": "US",
+   "name": "Church Rock uranium spill",
+   "year": 1979,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Three Mile Island",
+   "event_id": "79",
+   "region": "US",
+   "name": "Three Mile Island",
+   "year": 1979,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Tobacco industry deception",
+   "event_id": "80",
+   "region": "US",
+   "name": "Tobacco industry deception",
+   "year": 1990,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Tobacco Master Settlement",
+   "event_id": "81",
+   "region": "US",
+   "name": "Tobacco Master Settlement",
+   "year": 1998,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Bush v. Gore",
+   "event_id": "82",
+   "region": "US",
+   "name": "Bush v. Gore",
+   "year": 2000,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "2000 Florida election controversy",
+   "event_id": "83",
+   "region": "US",
+   "name": "2000 Florida election controversy",
+   "year": 2000,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "FISA surveillance controversies",
+   "event_id": "84",
+   "region": "US",
+   "name": "FISA surveillance controversies",
+   "year": 2000,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Fast and Furious",
+   "event_id": "85",
+   "region": "US",
+   "name": "Fast and Furious",
+   "year": 2009,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Choke Point",
+   "event_id": "86",
+   "region": "US",
+   "name": "Operation Choke Point",
+   "year": 2013,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Snowden disclosures",
+   "event_id": "87",
+   "region": "US",
+   "name": "Snowden disclosures",
+   "year": 2013,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Chelsea Manning disclosures",
+   "event_id": "88",
+   "region": "US",
+   "name": "Chelsea Manning disclosures",
+   "year": 2010,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "WikiLeaks Cablegate",
+   "event_id": "89",
+   "region": "US",
+   "name": "WikiLeaks Cablegate",
+   "year": 2010,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "DNC email controversy",
+   "event_id": "90",
+   "region": "US",
+   "name": "DNC email controversy",
+   "year": 2016,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Cambridge Analytica",
+   "event_id": "91",
+   "region": "US",
+   "name": "Cambridge Analytica",
+   "year": 2018,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "FISA Section 702 controversy",
+   "event_id": "92",
+   "region": "US",
+   "name": "FISA Section 702 controversy",
+   "year": 2010,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "January 6 security/intelligence failures",
+   "event_id": "93",
+   "region": "US",
+   "name": "January 6 security/intelligence failures",
+   "year": 2021,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "COVID-19 origins intelligence debate",
+   "event_id": "94",
+   "region": "US",
+   "name": "COVID-19 origins intelligence debate",
+   "year": 2020,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Twitter Files",
+   "event_id": "95",
+   "region": "US",
+   "name": "Twitter Files",
+   "year": 2022,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Boeing 737 MAX crisis",
+   "event_id": "96",
+   "region": "US",
+   "name": "Boeing 737 MAX crisis",
+   "year": 2018,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "NSA PRISM disclosures",
+   "event_id": "97",
+   "region": "US",
+   "name": "NSA PRISM disclosures",
+   "year": 2013,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "FBI surveillance of civil-rights groups",
+   "event_id": "98",
+   "region": "US",
+   "name": "FBI surveillance of civil-rights groups",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Midnight Climax",
+   "event_id": "99",
+   "region": "US",
+   "name": "Operation Midnight Climax",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Washtub",
+   "event_id": "100",
+   "region": "US",
+   "name": "Operation Washtub",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Dreyfus Affair",
+   "event_id": "101",
+   "region": "International",
+   "name": "Dreyfus Affair",
+   "year": 1894,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Achnacarry Agreement",
+   "event_id": "102",
+   "region": "International",
+   "name": "Achnacarry Agreement",
+   "year": 1928,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Ajax / Iran coup",
+   "event_id": "103",
+   "region": "International",
+   "name": "Operation Ajax / Iran coup",
+   "year": 1953,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Boot / Albania",
+   "event_id": "104",
+   "region": "International",
+   "name": "Operation Boot / Albania",
+   "year": 1949,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Lavon Affair",
+   "event_id": "105",
+   "region": "International",
+   "name": "Lavon Affair",
+   "year": 1954,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Gladio",
+   "event_id": "106",
+   "region": "International",
+   "name": "Operation Gladio",
+   "year": 1940,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Gladio B allegations",
+   "event_id": "107",
+   "region": "International",
+   "name": "Gladio B allegations",
+   "year": 1990,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Safari Club",
+   "event_id": "108",
+   "region": "International",
+   "name": "Safari Club",
+   "year": 1976,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Condor",
+   "event_id": "109",
+   "region": "International",
+   "name": "Operation Condor",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Stasi Western infiltration",
+   "event_id": "110",
+   "region": "International",
+   "name": "Stasi Western infiltration",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation INFEKTION",
+   "event_id": "111",
+   "region": "International",
+   "name": "Operation INFEKTION",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Soviet active measures",
+   "event_id": "112",
+   "region": "International",
+   "name": "Soviet active measures",
+   "year": 1950,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "CIA Afghanistan covert war",
+   "event_id": "113",
+   "region": "International",
+   "name": "CIA Afghanistan covert war",
+   "year": 1979,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "ISI Afghanistan networks",
+   "event_id": "114",
+   "region": "International",
+   "name": "ISI Afghanistan networks",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Mossad operations in Europe",
+   "event_id": "115",
+   "region": "International",
+   "name": "Mossad operations in Europe",
+   "year": 1960,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Pegasus spyware scandal",
+   "event_id": "116",
+   "region": "International",
+   "name": "Pegasus spyware scandal",
+   "year": 2016,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Crypto AG operation",
+   "event_id": "117",
+   "region": "International",
+   "name": "Crypto AG operation",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Rubicon",
+   "event_id": "118",
+   "region": "International",
+   "name": "Operation Rubicon",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "ECHELON",
+   "event_id": "119",
+   "region": "International",
+   "name": "ECHELON",
+   "year": 1970,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Mass Appeal",
+   "event_id": "120",
+   "region": "International",
+   "name": "Operation Mass Appeal",
+   "year": 1990,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Rasputin assassination",
+   "event_id": "121",
+   "region": "International",
+   "name": "Rasputin assassination",
+   "year": 1916,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Archduke Franz Ferdinand assassination",
+   "event_id": "122",
+   "region": "International",
+   "name": "Archduke Franz Ferdinand assassination",
+   "year": 1914,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "King Alexander I assassination",
+   "event_id": "123",
+   "region": "International",
+   "name": "King Alexander I assassination",
+   "year": 1934,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Mehdi Ben Barka disappearance",
+   "event_id": "124",
+   "region": "International",
+   "name": "Mehdi Ben Barka disappearance",
+   "year": 1965,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Patrice Lumumba assassination",
+   "event_id": "125",
+   "region": "International",
+   "name": "Patrice Lumumba assassination",
+   "year": 1961,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Dag Hammarskjöld death",
+   "event_id": "126",
+   "region": "International",
+   "name": "Dag Hammarskjöld death",
+   "year": 1961,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Benigno Aquino Jr. assassination",
+   "event_id": "127",
+   "region": "International",
+   "name": "Benigno Aquino Jr. assassination",
+   "year": 1983,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Olof Palme assassination",
+   "event_id": "128",
+   "region": "International",
+   "name": "Olof Palme assassination",
+   "year": 1986,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Uwe Barschel death",
+   "event_id": "129",
+   "region": "International",
+   "name": "Uwe Barschel death",
+   "year": 1987,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Robert Maxwell death",
+   "event_id": "130",
+   "region": "International",
+   "name": "Robert Maxwell death",
+   "year": 1991,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Yitzhak Rabin assassination",
+   "event_id": "131",
+   "region": "International",
+   "name": "Yitzhak Rabin assassination",
+   "year": 1995,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Diana death",
+   "event_id": "132",
+   "region": "International",
+   "name": "Diana death",
+   "year": 1997,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Zoran Đinđić assassination",
+   "event_id": "133",
+   "region": "International",
+   "name": "Zoran Đinđić assassination",
+   "year": 2003,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Rafic Hariri assassination",
+   "event_id": "134",
+   "region": "International",
+   "name": "Rafic Hariri assassination",
+   "year": 2005,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Anna Politkovskaya assassination",
+   "event_id": "135",
+   "region": "International",
+   "name": "Anna Politkovskaya assassination",
+   "year": 2006,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Alexander Litvinenko poisoning",
+   "event_id": "136",
+   "region": "International",
+   "name": "Alexander Litvinenko poisoning",
+   "year": 2006,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Benazir Bhutto assassination",
+   "event_id": "137",
+   "region": "International",
+   "name": "Benazir Bhutto assassination",
+   "year": 2007,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Boris Nemtsov assassination",
+   "event_id": "138",
+   "region": "International",
+   "name": "Boris Nemtsov assassination",
+   "year": 2015,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Jamal Khashoggi assassination",
+   "event_id": "139",
+   "region": "International",
+   "name": "Jamal Khashoggi assassination",
+   "year": 2018,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Daphne Caruana Galizia assassination",
+   "event_id": "140",
+   "region": "International",
+   "name": "Daphne Caruana Galizia assassination",
+   "year": 2017,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Russian Revolution",
+   "event_id": "141",
+   "region": "International",
+   "name": "Russian Revolution",
+   "year": 1917,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Indonesia mass killings",
+   "event_id": "142",
+   "region": "International",
+   "name": "Indonesia mass killings",
+   "year": 1965,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Greek military coup",
+   "event_id": "143",
+   "region": "International",
+   "name": "Greek military coup",
+   "year": 1967,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Chile coup",
+   "event_id": "144",
+   "region": "International",
+   "name": "Chile coup",
+   "year": 1973,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Argentine military coup",
+   "event_id": "145",
+   "region": "International",
+   "name": "Argentine military coup",
+   "year": 1976,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Turkish military coup",
+   "event_id": "146",
+   "region": "International",
+   "name": "Turkish military coup",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Romanian Revolution",
+   "event_id": "147",
+   "region": "International",
+   "name": "Romanian Revolution",
+   "year": 1989,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Fall of Soviet Union",
+   "event_id": "148",
+   "region": "International",
+   "name": "Fall of Soviet Union",
+   "year": 1991,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Yugoslav breakup",
+   "event_id": "149",
+   "region": "International",
+   "name": "Yugoslav breakup",
+   "year": 1991,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Rose Revolution",
+   "event_id": "150",
+   "region": "International",
+   "name": "Rose Revolution",
+   "year": 2003,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Orange Revolution",
+   "event_id": "151",
+   "region": "International",
+   "name": "Orange Revolution",
+   "year": 2004,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Arab Spring",
+   "event_id": "152",
+   "region": "International",
+   "name": "Arab Spring",
+   "year": 2010,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Egypt 2011–13 transition",
+   "event_id": "153",
+   "region": "International",
+   "name": "Egypt 2011–13 transition",
+   "year": 2011,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Libya intervention",
+   "event_id": "154",
+   "region": "International",
+   "name": "Libya intervention",
+   "year": 2011,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Maidan revolution",
+   "event_id": "155",
+   "region": "International",
+   "name": "Maidan revolution",
+   "year": 2013,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Turkey coup attempt",
+   "event_id": "156",
+   "region": "International",
+   "name": "Turkey coup attempt",
+   "year": 2016,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Sudan revolution/military takeover",
+   "event_id": "157",
+   "region": "International",
+   "name": "Sudan revolution/military takeover",
+   "year": 2018,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Myanmar coup",
+   "event_id": "158",
+   "region": "International",
+   "name": "Myanmar coup",
+   "year": 2021,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Kazakhstan unrest",
+   "event_id": "159",
+   "region": "International",
+   "name": "Kazakhstan unrest",
+   "year": 2022,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Niger coup",
+   "event_id": "160",
+   "region": "International",
+   "name": "Niger coup",
+   "year": 2023,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Reichstag Fire",
+   "event_id": "161",
+   "region": "International",
+   "name": "Reichstag Fire",
+   "year": 1933,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Gleiwitz incident",
+   "event_id": "162",
+   "region": "International",
+   "name": "Gleiwitz incident",
+   "year": 1939,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Katyn massacre",
+   "event_id": "163",
+   "region": "International",
+   "name": "Katyn massacre",
+   "year": 1940,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Operation Himmler",
+   "event_id": "164",
+   "region": "International",
+   "name": "Operation Himmler",
+   "year": 1939,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Gulf of Tonkin",
+   "event_id": "165",
+   "region": "International",
+   "name": "Gulf of Tonkin",
+   "year": 1964,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "USS Liberty attack",
+   "event_id": "166",
+   "region": "International",
+   "name": "USS Liberty attack",
+   "year": 1967,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Munich massacre",
+   "event_id": "167",
+   "region": "International",
+   "name": "Munich massacre",
+   "year": 1972,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Entebbe rescue",
+   "event_id": "168",
+   "region": "International",
+   "name": "Entebbe rescue",
+   "year": 1976,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Bologna bombing",
+   "event_id": "169",
+   "region": "International",
+   "name": "Bologna bombing",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "KAL 007 shootdown",
+   "event_id": "170",
+   "region": "International",
+   "name": "KAL 007 shootdown",
+   "year": 1983,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Air India 182 bombing",
+   "event_id": "171",
+   "region": "International",
+   "name": "Air India 182 bombing",
+   "year": 1985,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Rainbow Warrior bombing",
+   "event_id": "172",
+   "region": "International",
+   "name": "Rainbow Warrior bombing",
+   "year": 1985,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iran Air 655",
+   "event_id": "173",
+   "region": "International",
+   "name": "Iran Air 655",
+   "year": 1988,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Lockerbie bombing",
+   "event_id": "174",
+   "region": "International",
+   "name": "Lockerbie bombing",
+   "year": 1988,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Rwandan genocide",
+   "event_id": "175",
+   "region": "International",
+   "name": "Rwandan genocide",
+   "year": 1994,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Srebrenica massacre",
+   "event_id": "176",
+   "region": "International",
+   "name": "Srebrenica massacre",
+   "year": 1995,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Port Arthur massacre",
+   "event_id": "177",
+   "region": "International",
+   "name": "Port Arthur massacre",
+   "year": 1996,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Kosovo War/NATO bombing",
+   "event_id": "178",
+   "region": "International",
+   "name": "Kosovo War/NATO bombing",
+   "year": 1998,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Kursk submarine disaster",
+   "event_id": "179",
+   "region": "International",
+   "name": "Kursk submarine disaster",
+   "year": 2000,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "9/11 international networks",
+   "event_id": "180",
+   "region": "International",
+   "name": "9/11 international networks",
+   "year": 2001,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "De Beers diamond cartel",
+   "event_id": "181",
+   "region": "International",
+   "name": "De Beers diamond cartel",
+   "year": 1880,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Anglo-Persian Oil Company",
+   "event_id": "182",
+   "region": "International",
+   "name": "Anglo-Persian Oil Company",
+   "year": 1908,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Congo Free State",
+   "event_id": "183",
+   "region": "International",
+   "name": "Congo Free State",
+   "year": 1885,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "United Fruit Company in Central America",
+   "event_id": "184",
+   "region": "International",
+   "name": "United Fruit Company in Central America",
+   "year": 1900,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "BCCI international banking",
+   "event_id": "185",
+   "region": "International",
+   "name": "BCCI international banking",
+   "year": 1972,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Nugan Hand Bank",
+   "event_id": "186",
+   "region": "International",
+   "name": "Nugan Hand Bank",
+   "year": 1973,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Iran-Contra international arms networks",
+   "event_id": "187",
+   "region": "International",
+   "name": "Iran-Contra international arms networks",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Arms-to-Iraq scandal",
+   "event_id": "188",
+   "region": "International",
+   "name": "Arms-to-Iraq scandal",
+   "year": 1980,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Al-Yamamah arms deal",
+   "event_id": "189",
+   "region": "International",
+   "name": "Al-Yamamah arms deal",
+   "year": 1985,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Lockheed bribery scandal",
+   "event_id": "190",
+   "region": "International",
+   "name": "Lockheed bribery scandal",
+   "year": 1976,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Yukos affair",
+   "event_id": "191",
+   "region": "International",
+   "name": "Yukos affair",
+   "year": 2003,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Nazi-era Swiss bank assets",
+   "event_id": "192",
+   "region": "International",
+   "name": "Nazi-era Swiss bank assets",
+   "year": 1930,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "African conflict minerals/gold networks",
+   "event_id": "193",
+   "region": "International",
+   "name": "African conflict minerals/gold networks",
+   "year": 1990,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Swiss Leaks",
+   "event_id": "194",
+   "region": "International",
+   "name": "Swiss Leaks",
+   "year": 2015,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Panama Papers",
+   "event_id": "195",
+   "region": "International",
+   "name": "Panama Papers",
+   "year": 2016,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Paradise Papers",
+   "event_id": "196",
+   "region": "International",
+   "name": "Paradise Papers",
+   "year": 2017,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Danske Bank money laundering",
+   "event_id": "197",
+   "region": "International",
+   "name": "Danske Bank money laundering",
+   "year": 2007,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "1MDB scandal",
+   "event_id": "198",
+   "region": "International",
+   "name": "1MDB scandal",
+   "year": 2009,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Wirecard collapse",
+   "event_id": "199",
+   "region": "International",
+   "name": "Wirecard collapse",
+   "year": 2020,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  },
+  {
+   "event_key": "Nord Stream sabotage",
+   "event_id": "200",
+   "region": "International",
+   "name": "Nord Stream sabotage",
+   "year": 2022,
+   "flags": {
+    "E": "0",
+    "F": "0",
+    "G": "0",
+    "H": "0",
+    "I": "0",
+    "J": "0",
+    "K": "0"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "event_id": "uss-liberty",
+   "name": "USS Liberty attack",
+   "years": "1967",
+   "y0": 1967,
+   "y1": 1967,
+   "actors": "Israeli air force and navy; NSA",
+   "what": "Israeli forces attacked a US spy ship, killing 34 Americans. Israel says it misidentified the ship; some senior US officials believed the attack was deliberate.",
+   "israel": "Israeli state",
+   "status": "Partly confirmed",
+   "source": "en.wikipedia.org",
+   "note": "The attack and the deaths are documented. Intent remains disputed."
+  },
+  {
+   "event_id": "numec",
+   "name": "NUMEC uranium diversion",
+   "years": "1965-80s",
+   "y0": 1965,
+   "y1": 1985,
+   "actors": "NUMEC (Apollo, PA)",
+   "what": "About 100 kg of highly enriched uranium went missing; investigated as possible diversion to Israel's weapons program, never proven.",
+   "israel": "Israeli state",
+   "status": "Alleged / disputed",
+   "source": "en.wikipedia.org",
+   "note": "The inventory discrepancy and the investigation are documented. Diversion to Israel remains unproven."
+  },
+  {
+   "event_id": "pollard",
+   "name": "Pollard espionage",
+   "years": "1984-85",
+   "y0": 1984,
+   "y1": 1985,
+   "actors": "Jonathan Pollard; Israel's Lakam",
+   "what": "A Navy analyst passed a huge volume of classified documents to Israel. He got a life sentence, was released in 2015 and moved to Israel.",
+   "israel": "Israeli state",
+   "status": "Confirmed",
+   "source": "nsarchive2.gwu.edu",
+   "note": ""
+  },
+  {
+   "event_id": "iran-contra",
+   "name": "Iran-Contra",
+   "years": "1985-87",
+   "y0": 1985,
+   "y1": 1987,
+   "actors": "NSC (North, Poindexter), CIA (Casey), Israeli intermediaries",
+   "what": "Secret arms sales to Iran, with profits sent to the Contras despite a ban by Congress. 14 people were charged; Bush pardoned six in 1992.",
+   "israel": "Israel linked",
+   "status": "Confirmed",
+   "source": "irp.fas.org",
+   "note": ""
+  },
+  {
+   "event_id": "government-influence",
+   "name": "ADL spying case (San Francisco)",
+   "years": "1993",
+   "y0": 1993,
+   "y1": 1993,
+   "actors": "Anti-Defamation League; informant Roy Bullock; SFPD officer Tom Gerard",
+   "what": "Police seized ADL files on about 10,000 people and 950 groups, including anti-apartheid, Arab-American and left and right groups, some taken from confidential police records. There were no indictments; the ADL paid $75,000 in a settlement with the DA and later settled civil suits.",
+   "israel": "Pro-Israel US group",
+   "status": "Confirmed",
+   "source": "en.wikipedia.org",
+   "note": ""
+  },
+  {
+   "event_id": "gwot",
+   "name": "Office of Special Plans and Iraq WMD",
+   "years": "2002-03",
+   "y0": 2002,
+   "y1": 2003,
+   "actors": "Pentagon (Feith), Vice President's office",
+   "what": "A Pentagon unit pushed 'alternative' prewar intelligence; a 2007 DoD Inspector General report called some of it inappropriate. No WMD stockpiles were found.",
+   "israel": "Israel linked",
+   "status": "Confirmed",
+   "source": "en.wikipedia.org",
+   "note": "The unit and the Inspector General finding are documented. Israeli direction is inferred, not stated."
+  },
+  {
+   "event_id": "aipac-franklin",
+   "name": "AIPAC-Franklin classified-info case",
+   "years": "2004-09",
+   "y0": 2004,
+   "y1": 2009,
+   "actors": "Pentagon analyst Lawrence Franklin; AIPAC staff Rosen and Weissman",
+   "what": "Franklin pleaded guilty to passing classified information. Charges against the two AIPAC staffers were dropped in 2009.",
+   "israel": "Pro-Israel US group",
+   "status": "Partly confirmed",
+   "source": "en.wikipedia.org",
+   "note": ""
+  },
+  {
+   "event_id": "government-influence",
+   "name": "Epstein network and the 2008 plea deal",
+   "years": "1990s-2025",
+   "y0": 1990,
+   "y1": 2025,
+   "actors": "Epstein, Maxwell, DOJ",
+   "what": "The 2008 non-prosecution deal was confirmed; a 2020 DOJ review found 'poor judgment'. Maxwell was convicted in 2021. Claims that Epstein worked for an intelligence agency are unproven; a 2025 DOJ/FBI memo said no 'client list' was found.",
+   "israel": "Israel linked",
+   "status": "Partly confirmed",
+   "source": "justice.gov",
+   "note": "The plea deal and Maxwell's conviction are documented. The intelligence-agency claim is not established."
+  },
+  {
+   "event_id": "government-influence",
+   "name": "Fulbright hearings on Jewish Agency funding of the AZC",
+   "years": "1962-63",
+   "y0": 1962,
+   "y1": 1963,
+   "actors": "Senate Foreign Relations Committee; Jewish Agency-American Section; American Zionist Council",
+   "what": "Hearings documented $5.1 million in Jewish Agency payments to the American Zionist Council (1955-62) used for US public relations and lobbying. The Justice Department began requiring itemized reporting under FARA after the committee raised it.",
+   "israel": "Israel linked",
+   "status": "Confirmed",
+   "source": "israellobby.org",
+   "note": ""
+  },
+  {
+   "event_id": "aipac-campaign",
+   "name": "AIPAC and the FARA dispute",
+   "years": "1953-",
+   "y0": 1953,
+   "y1": 2026,
+   "actors": "AIPAC (founded as AZCPA)",
+   "what": "Founder Isaiah Kenen set up a separate lobby in 1953-54 partly over foreign-agent concerns. Sen. Fulbright and others argued AIPAC should register under FARA; AIPAC says it is a US lobby funded by private donors with no foreign principal.",
+   "israel": "Pro-Israel US group",
+   "status": "Partly confirmed",
+   "source": "en.wikipedia.org",
+   "note": "The dispute and the FARA question are documented. AIPAC denies a foreign principal."
+  },
+  {
+   "event_id": "kadish-espionage",
+   "name": "Ben-Ami Kadish espionage",
+   "years": "1979-2008",
+   "y0": 1979,
+   "y1": 2008,
+   "actors": "Ex-Army engineer Ben-Ami Kadish; Israeli handler Yosef Yagur",
+   "what": "Kadish admitted giving Israel classified documents on nuclear weapons, missile defense and the F-15 in the 1980s. He pleaded guilty in 2008 as an unregistered agent; Yagur was also Pollard's handler.",
+   "israel": "Israeli state",
+   "status": "Confirmed",
+   "source": "en.wikipedia.org",
+   "note": ""
+  },
+  {
+   "event_id": "government-influence",
+   "name": "Israeli 'art students'",
+   "years": "2000-01",
+   "y0": 2000,
+   "y1": 2001,
+   "actors": "Young Israeli nationals; DEA",
+   "what": "A leaked DEA memo described Israelis posing as art students visiting federal offices and agents' homes. Some were deported for visa violations; no espionage charges were brought.",
+   "israel": "Israel linked",
+   "status": "Alleged / disputed",
+   "source": "en.wikipedia.org",
+   "note": "The DEA memo and the deportations are documented. Espionage charges were never brought."
+  },
+  {
+   "event_id": "gwot",
+   "name": "Five 'dancing Israelis' (9/11)",
+   "years": "2001",
+   "y0": 2001,
+   "y1": 2001,
+   "actors": "Five Israeli movers; FBI",
+   "what": "Five Israelis seen reacting to the burning towers were detained. After a two-month investigation the FBI concluded they had no prior knowledge; they were deported. Claims of Mossad foreknowledge are unproven.",
+   "israel": "Israel linked",
+   "status": "Alleged / disputed",
+   "source": "en.wikipedia.org",
+   "note": "The detention and the FBI conclusion are documented. Mossad foreknowledge is not established."
+  },
+  {
+   "event_id": "media-influence",
+   "name": "Fox News series on Israeli telecom firms",
+   "years": "2001",
+   "y0": 2001,
+   "y1": 2001,
+   "actors": "Fox News (Carl Cameron); Amdocs, Comverse",
+   "what": "A Fox series reported officials' concerns that Israeli-linked firms handling phone billing and wiretap equipment could compromise US communications. No charges followed.",
+   "israel": "Israeli private firm",
+   "status": "Alleged / disputed",
+   "source": "en.wikipedia.org",
+   "note": ""
+  },
+  {
+   "event_id": "aipac-franklin",
+   "name": "Jane Harman wiretap",
+   "years": "2005-09",
+   "y0": 2005,
+   "y1": 2009,
+   "actors": "Rep. Jane Harman; a suspected Israeli agent",
+   "what": "A reported NSA intercept caught Harman allegedly agreeing to seek leniency for the AIPAC defendants in return for help with a committee post. She denied wrongdoing; no charges followed.",
+   "israel": "Israel linked",
+   "status": "Alleged / disputed",
+   "source": "en.wikipedia.org",
+   "note": "The reported intercept is not public. No charges were brought and Harman denied wrongdoing."
+  },
+  {
+   "event_id": "government-influence",
+   "name": "NSA raw-intelligence sharing with Israel",
+   "years": "2009-13",
+   "y0": 2009,
+   "y1": 2013,
+   "actors": "NSA, Israeli SIGINT (Unit 8200)",
+   "what": "A Snowden document showed the NSA shared raw intercepts with Israel that could include Americans' communications, under a memorandum of understanding.",
+   "israel": "Israeli state",
+   "status": "Confirmed",
+   "source": "theguardian.com",
+   "note": ""
+  },
+  {
+   "event_id": "government-influence",
+   "name": "Israeli spying on the US (GAO, Iran talks, StingRays)",
+   "years": "1996-2019",
+   "y0": 1996,
+   "y1": 2019,
+   "actors": "Israeli intelligence services",
+   "what": "A 1996 GAO report called Israel the most aggressive ally spying on the US. The WSJ (2015) reported Israel spied on the Iran nuclear talks; Politico (2019) reported US officials concluded Israel likely planted cellphone-surveillance devices near the White House. Israel denies spying on the US.",
+   "israel": "Israeli state",
+   "status": "Partly confirmed",
+   "source": "politico.com",
+   "note": "The GAO finding and the reported Iran-talk spying are documented. The StingRay placement is an official conclusion reported by Politico; Israel denies the programme."
+  },
+  {
+   "event_id": "government-influence",
+   "name": "Epstein-Ehud Barak ties and intelligence claims",
+   "years": "2003-19",
+   "y0": 2003,
+   "y1": 2019,
+   "actors": "Jeffrey Epstein; ex-PM Ehud Barak",
+   "what": "Barak met Epstein dozens of times; they were linked through Carbyne (formerly Reporty), an Israeli startup Barak chaired that Epstein helped fund. Claims that Epstein worked for Israeli intelligence are unproven.",
+   "israel": "Israel linked",
+   "status": "Alleged / disputed",
+   "source": "en.wikipedia.org",
+   "note": "The meetings and the Carbyne link are documented. The intelligence claim is not established."
+  },
+  {
+   "event_id": "government-influence",
+   "name": "STOIC campaign targeting US lawmakers",
+   "years": "2023-24",
+   "y0": 2023,
+   "y1": 2024,
+   "actors": "Israel's Ministry of Diaspora Affairs; STOIC (Tel Aviv)",
+   "what": "The ministry paid about $2 million for a covert campaign using hundreds of fake accounts posing as Americans to pressure more than 100 US lawmakers on the Gaza war. Meta and OpenAI took down parts of it (NYT, June 2024).",
+   "israel": "Israeli state",
+   "status": "Confirmed",
+   "source": "nytimes.com",
+   "note": ""
+  },
+  {
+   "event_id": "government-influence",
+   "name": "Anti-BDS state laws",
+   "years": "2015-",
+   "y0": 2015,
+   "y1": 2026,
+   "actors": "State legislatures; pro-Israel advocacy groups",
+   "what": "As of 2024, 38 states had passed bills or executive orders to discourage boycotts of Israel, mostly by barring state contracts. Several were challenged on First Amendment grounds, with mixed rulings.",
+   "israel": "Pro-Israel US group",
+   "status": "Confirmed",
+   "source": "en.wikipedia.org",
+   "note": ""
+  },
+  {
+   "event_id": "media-influence",
+   "name": "'The Lobby-USA' undercover footage",
+   "years": "2016-18",
+   "y0": 2016,
+   "y1": 2018,
+   "actors": "Israel on Campus Coalition, FDD and other groups (filmed)",
+   "what": "An Al Jazeera reporter filmed pro-Israel advocates describing monitoring of student activists; an ICC executive said it coordinates with Israel's Ministry of Strategic Affairs. The film was shelved after Qatari leaders reassured US Jewish groups, and it leaked in 2018.",
+   "israel": "Pro-Israel US group",
+   "status": "Partly confirmed",
+   "source": "en.wikipedia.org",
+   "note": "The footage and the ICC coordination claim are documented. Shelving is documented as reported, not adjudicated."
+  },
+  {
+   "event_id": "media-influence",
+   "name": "Canary Mission blacklist",
+   "years": "2014-",
+   "y0": 2014,
+   "y1": 2026,
+   "actors": "Canary Mission (anonymous)",
+   "what": "An anonymous site profiling students and professors it calls anti-Israel. Its funding was traced in 2018 to a San Francisco federation-supported foundation and an Israeli charity; Israel has been accused of using its profiles at the border.",
+   "israel": "Pro-Israel US group",
+   "status": "Confirmed",
+   "source": "en.wikipedia.org",
+   "note": "The site and its funding chain are documented. Border use is an accusation, not an established finding."
+  }
+ ]
+}

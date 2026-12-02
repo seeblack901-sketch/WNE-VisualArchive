@@ -1415,6 +1415,7 @@ GALLERY_FILE = ROOT / 'static' / 'gallery' / 'gallery.json'
 LOCAL_PICKS_FILE = ROOT / 'static' / 'gallery' / 'local_picks.json'
 
 def _gallery_load():
+    """Curated local picks plus crawled derivatives, merged and de-duplicated."""
     data = {}
     for path in (LOCAL_PICKS_FILE, GALLERY_FILE):
         try:
@@ -1435,6 +1436,46 @@ def _gallery_load():
                 if ah:
                     seen.add(ah)
                 bucket.append(it)
+    # Crawled derivatives: QC-passed thumbnails only, never quarantined rows.
+    try:
+        with connect() as con:
+            con.row_factory = sqlite3.Row
+            rows = con.execute("""SELECT id, collection, title, provider, source_url, rights, license,
+                                  width, height, sharpness, phash, dhash, qc_state
+                                  FROM media_derivatives
+                                  WHERE status='ready' AND media_type='image'
+                                    AND qc_state IN ('pass','warn') AND collection IS NOT NULL
+                                  ORDER BY collection, sharpness DESC""").fetchall()
+            for r in rows:
+                event = (r['collection'] or '').split('/')[0]
+                if not event:
+                    continue
+                files = MEDIA.files_for(r['id'])
+                if not files:
+                    continue
+                thumb = next((f for f in files if f['width'] == 640), files[0])
+                full = next((f for f in files if f['width'] == 1280), files[-1])
+                bucket = data.setdefault(event, [])
+                if any(i.get('source_url') == r['source_url'] for i in bucket):
+                    continue
+                bucket.append({
+                    'caption': (r['title'] or 'Untitled')[:140],
+                    'why': f"Catalog lead from {r['provider']}. Verify provenance and rights at source.",
+                    'source_rel': '',
+                    'thumb': f"/deriv/{r['id']}/{thumb['width']}.{thumb['format']}",
+                    'full': f"/deriv/{r['id']}/{full['width']}.{full['format']}",
+                    'width': r['width'], 'height': r['height'],
+                    'megapixels': round((r['width'] or 0) * (r['height'] or 0) / 1e6, 2),
+                    'origin': 'discovery', 'rights': r['rights'] or 'unknown',
+                    'license': r['license'] or '',
+                    'source_name': r['provider'] or '',
+                    'source_url': r['source_url'] or '',
+                    'sharpness': r['sharpness'],
+                    'qc_state': r['qc_state'],
+                    'ahash': r['phash'] or '', 'dhash': r['dhash'] or '',
+                })
+    except sqlite3.Error:
+        pass
     return data
 
 def _gallery_meta(event_id):
@@ -1770,6 +1811,256 @@ def gallery_search(q:str='', limit:int=40):
         pass
     return {'query': q, 'results': results[:limit], 'count': min(len(results), limit)}
 
+# ---- Nexus: the master research map (230 events, 93 nodes, 47 relationships) ----
+# Imported from the WNE nexus workbook. Every event carries a status and an
+# evidence tier so nothing reads as established when it is not.
+# ---- Nexus research map ------------------------------------------------------
+# The archive ships with its research map: 230 event leads, the people and
+# entities around them, the documented connections, and the source claims.
+# Events are leads, not findings. Every one carries a status and an evidence tier.
+NEXUS_SEED_FILE = ROOT / 'nexus_seed.json'
+
+NEXUS_SCHEMA = """CREATE TABLE IF NOT EXISTS nexus_events(
+  id INTEGER PRIMARY KEY, region TEXT, name TEXT, year INTEGER, angle TEXT,
+  status TEXT, evidence_tier TEXT, wne_event_id TEXT, slug TEXT, source TEXT);
+CREATE TABLE IF NOT EXISTS nexus_nodes(
+  id TEXT PRIMARY KEY, node_type TEXT, name TEXT, region TEXT,
+  primary_event TEXT, role TEXT, source TEXT);
+CREATE TABLE IF NOT EXISTS nexus_edges(
+  id TEXT PRIMARY KEY, from_node TEXT, to_node TEXT, from_name TEXT, to_name TEXT,
+  theme TEXT, rel_type TEXT, description TEXT, source TEXT);
+CREATE TABLE IF NOT EXISTS nexus_claims(
+  id TEXT PRIMARY KEY, source_name TEXT, subjects TEXT, proposition TEXT,
+  evidence_label TEXT, source_url TEXT, origin TEXT);
+CREATE TABLE IF NOT EXISTS nexus_tracker(
+  event_key TEXT PRIMARY KEY, event_id TEXT, region TEXT, name TEXT, year INTEGER,
+  flags TEXT, source TEXT);"""
+
+# Workbook event name -> archive event id, where they are the same investigation.
+NEXUS_NAME_TO_EVENT = {
+    "JFK assassination": "jfk", "Warren Commission": "jfk", "Zapruder film / JFK evidence": "jfk",
+    "MLK assassination": "mlk", "RFK assassination": "rfk", "RFK campaign / Israel policy": "rfk",
+    "RFK–Feinberg FBI name check": "rfk",
+    "Iran-Contra affair": "iran-contra", "Iran-Contra independent counsel": "iran-contra",
+    "Iran-Contra international arms networks": "iran-contra",
+    "NUMEC / Apollo uranium investigation": "numec",
+    "JFK–Dimona / U.S.–Israel nuclear inspections conflict": "numec",
+    "Jonathan Pollard espionage case": "pollard", "Rafi Eitan / LAKAM and Pollard": "pollard",
+    "AIPAC classified-information cases": "aipac-franklin",
+    "AIPAC formation and AZC transition": "aipac-campaign",
+    "American Zionist Council FARA investigation": "aipac-campaign",
+    "Aaron Weisberg / AIPAC predecessor funding": "aipac-campaign",
+    "USS Liberty attack": "uss-liberty", "Meyer Lansky / Israel-related networks": "meyer-lansky",
+    "Watergate": "watergate", "9/11 intelligence failures": "gwot",
+    "9/11 international networks": "gwot", "Patriot Act": "gwot",
+    "Post-9/11 warrantless surveillance": "gwot",
+    "Church Committee": "mlk", "FBI surveillance of civil-rights groups": "mlk",
+    "Operation Mongoose": "mlk", "Operation Northwoods": "gwot", "Operation Gladio": "numec",
+    "Israeli military-technology transfer investigations": "israel-china",
+    "Israeli nuclear ambiguity": "numec", "Samson Option": "numec",
+    "Abraham Feinberg nuclear fundraising network": "numec",
+    "Angleton–Israeli intelligence liaison": "numec",
+    "CIA mail-intercept program / Mail Cover": "numec",
+    "LAKAM economic-espionage network": "pollard",
+    "Iran Air Flight 655": "americans-killed", "Iran Air 655": "americans-killed",
+    "C.D. Jackson / U.S. Zionist media networks": "media-influence",
+    "Tobacco industry deception": "media-influence",
+    "Snowden disclosures": "government-influence", "Cambridge Analytica": "media-influence",
+    "Epstein investigations": "government-influence",
+    "Panama Papers": "government-influence", "Paradise Papers": "government-influence",
+    "Israeli Aerospace Industries (IAI) founding": "israel-china",
+    "Rostow family / Israel policy networks": "government-influence",
+}
+
+
+def _classify_evidence(label):
+    """Map a source's evidence label onto the archive's status vocabulary.
+
+    The label itself is never discarded - it is kept verbatim in the note.
+    This only decides which bucket the record sits in.
+    """
+    t = (label or '').lower()
+    if 'established case fact' in t or 'documented' in t or 'confirmed' in t:
+        return 'Confirmed'
+    if 'disputed' in t or 'alleged' in t or 'unproven' in t or 'attributed' in t and 'verify' in t:
+        return 'Alleged / disputed'
+    if 'dispute' in t or 'investigation history' in t or 'chronology' in t or 'presentation' in t:
+        return 'Partly confirmed'
+    return 'Partly confirmed'
+
+
+def _nexus_slug(text):
+    import re as _re
+    return _re.sub(r'[^a-z0-9]+', '-', (text or '').lower()).strip('-')[:70]
+
+
+def init_nexus():
+    """Create the nexus tables and seed them once from the workbook export."""
+    with connect() as con:
+        con.executescript(NEXUS_SCHEMA)
+        have = con.execute('SELECT COUNT(*) FROM nexus_events').fetchone()[0]
+        if have:
+            return
+        try:
+            seed = json.loads(NEXUS_SEED_FILE.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            return
+        for e in seed.get('events', []):
+            wne = NEXUS_NAME_TO_EVENT.get(e.get('name'))
+            if not wne:
+                low = (e.get('name') or '').lower()
+                for k, v in NEXUS_NAME_TO_EVENT.items():
+                    if k.lower() in low or low in k.lower():
+                        wne = v
+                        break
+            con.execute("""INSERT OR REPLACE INTO nexus_events
+                (id,region,name,year,angle,status,evidence_tier,wne_event_id,slug,source)
+                VALUES(?,?,?,?,?,?,?,?,?,'nexus-workbook')""",
+                (e.get('id'), e.get('region'), e.get('name'), e.get('year'), e.get('angle'),
+                 e.get('status'), e.get('evidence_tier'), wne, _nexus_slug(e.get('name'))))
+        for n in seed.get('nodes', []):
+            con.execute("""INSERT OR REPLACE INTO nexus_nodes
+                (id,node_type,name,region,primary_event,role,source)
+                VALUES(?,?,?,?,?,?,'nexus-workbook')""",
+                (n.get('id'), n.get('node_type'), n.get('name'), n.get('region'),
+                 n.get('primary_event'), n.get('role')))
+        for ed in seed.get('edges', []):
+            con.execute("""INSERT OR REPLACE INTO nexus_edges
+                (id,from_node,to_node,from_name,to_name,theme,rel_type,description,source)
+                VALUES(?,?,?,?,?,?,?,?,'nexus-workbook')""",
+                (ed.get('id'), ed.get('from_node'), ed.get('to_node'), ed.get('from_name'),
+                 ed.get('to_name'), ed.get('theme'), ed.get('rel_type'), ed.get('description')))
+        for cl in seed.get('claims', []):
+            con.execute("""INSERT OR REPLACE INTO nexus_claims
+                (id,source_name,subjects,proposition,evidence_label,source_url,origin)
+                VALUES(?,?,?,?,?,?,'nexus-workbook')""",
+                (cl.get('id'), cl.get('source_name'), cl.get('subjects'), cl.get('proposition'),
+                 cl.get('evidence_label'), cl.get('source_url')))
+            row = con.execute('SELECT id FROM case_records WHERE name=? AND event_id=?',
+                              ((cl.get('subjects') or '')[:180], (cl.get('event_id') or 'government-influence'))).fetchone()
+            cid = row['id'] if row else uuid.uuid4().hex
+            con.execute("""INSERT OR REPLACE INTO case_records
+                (id,event_id,name,years,y0,y1,actors,what_happened,israel_connection,
+                 status,source,source_url,note,created_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (cid, (cl.get('event_id') or 'government-influence'), (cl.get('subjects') or '')[:180], '', None, None,
+                 cl.get('source_name'), (cl.get('proposition') or '').strip(), 'Israel linked',
+                 _classify_evidence(cl.get('evidence_label')),
+                 cl.get('source_name'), (cl.get('source_url') or '').strip(),
+                 (cl.get('evidence_label') or '').strip()[:900], now()))
+        for cs in seed.get('cases', []):
+            row = con.execute('SELECT id FROM case_records WHERE name=? AND event_id=?',
+                              (cs.get('name'), cs.get('event_id'))).fetchone()
+            cid = row['id'] if row else uuid.uuid4().hex
+            con.execute(
+                'INSERT OR REPLACE INTO case_records'
+                ' (id,event_id,name,years,y0,y1,actors,what_happened,israel_connection,'
+                ' status,source,source_url,note,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (cid, cs.get('event_id'), cs.get('name'), cs.get('years'), cs.get('y0'),
+                 cs.get('y1'), cs.get('actors'), cs.get('what'), cs.get('israel'),
+                 cs.get('status'), cs.get('source'), '', cs.get('note') or '', now()))
+        for t in seed.get('tracker', []):
+            con.execute("""INSERT OR REPLACE INTO nexus_tracker
+                (event_key,event_id,region,name,year,flags,source)
+                VALUES(?,?,?,?,?,?,'nexus-workbook')""",
+                (t.get('event_key'), t.get('event_id'), t.get('region'), t.get('name'),
+                 t.get('year'), json.dumps(t.get('flags') or {}, ensure_ascii=False)))
+
+init_nexus()
+
+@app.get('/api/nexus/summary')
+def nexus_summary():
+    with connect() as c:
+        events = c.execute('SELECT COUNT(*) FROM nexus_events').fetchone()[0]
+        mapped = c.execute('SELECT COUNT(*) FROM nexus_events WHERE wne_event_id IS NOT NULL').fetchone()[0]
+        nodes = c.execute('SELECT COUNT(*) FROM nexus_nodes').fetchone()[0]
+        edges = c.execute('SELECT COUNT(*) FROM nexus_edges').fetchone()[0]
+        claims = c.execute('SELECT COUNT(*) FROM nexus_claims').fetchone()[0]
+        tracker = c.execute('SELECT COUNT(*) FROM nexus_tracker').fetchone()[0]
+        regions = {r[0]: r[1] for r in c.execute('SELECT region, COUNT(*) FROM nexus_events GROUP BY region')}
+        years = c.execute('SELECT MIN(year), MAX(year) FROM nexus_events').fetchone()
+        tiers = {r[0]: r[1] for r in c.execute('SELECT evidence_tier, COUNT(*) FROM nexus_events GROUP BY evidence_tier')}
+        # how much of the research tracker has any record found at all
+        found = 0
+        for r in c.execute('SELECT flags FROM nexus_tracker'):
+            try:
+                f = json.loads(r[0] or '{}')
+            except Exception:
+                f = {}
+            if any(str(v).strip() not in ('', '0') for v in f.values()):
+                found += 1
+    return {'events': events, 'events_mapped_to_archive': mapped, 'nodes': nodes,
+            'relationships': edges, 'source_claims': claims, 'tracker_rows': tracker,
+            'regions': regions, 'year_span': [years[0], years[1]], 'evidence_tiers': tiers,
+            'tracker_rows_with_a_record': found,
+            'note': 'Events are research leads requiring evidence review. Nothing here is a finding.',
+            'read_only': True}
+
+@app.get('/api/nexus/events')
+def nexus_events(region:str='', q:str='', mapped:str='', limit:int=400):
+    limit = max(1, min(limit, 600))
+    sql = 'SELECT * FROM nexus_events WHERE 1=1'; args = []
+    if region:
+        sql += ' AND region=?'; args.append(region)
+    if mapped == 'yes':
+        sql += ' AND wne_event_id IS NOT NULL'
+    if mapped == 'no':
+        sql += ' AND wne_event_id IS NULL'
+    if q:
+        sql += ' AND (name LIKE ? OR angle LIKE ? OR region LIKE ?)'; args += ['%' + q + '%'] * 3
+    sql += ' ORDER BY year, name LIMIT ?'; args.append(limit)
+    with connect() as c:
+        c.row_factory = sqlite3.Row
+        rows = [dict(r) for r in c.execute(sql, args)]
+    return {'events': rows, 'count': len(rows), 'read_only': True}
+
+@app.get('/api/nexus/graph')
+def nexus_graph(event:str='', limit:int=120):
+    """Nodes and relationship edges, optionally centred on one event or theme."""
+    limit = max(1, min(limit, 400))
+    with connect() as c:
+        c.row_factory = sqlite3.Row
+        if event:
+            nodes = [dict(r) for r in c.execute(
+                'SELECT * FROM nexus_nodes WHERE primary_event LIKE ? OR name LIKE ?',
+                ('%' + event + '%', '%' + event + '%'))]
+            names = {n['name'] for n in nodes}
+            edges = [dict(r) for r in c.execute(
+                'SELECT * FROM nexus_edges WHERE from_name IN (%s) OR to_name IN (%s) OR theme LIKE ?'
+                % ','.join('?' * len(names)), (*names, *names, '%' + event + '%'))] if names else []
+        else:
+            nodes = [dict(r) for r in c.execute('SELECT * FROM nexus_nodes LIMIT ?', (limit,))]
+            edges = [dict(r) for r in c.execute('SELECT * FROM nexus_edges LIMIT ?', (limit,))]
+    return {'nodes': nodes, 'edges': edges, 'node_count': len(nodes), 'edge_count': len(edges),
+            'note': 'An edge means a research connection, not a proven link. Each edge carries its own description.',
+            'read_only': True}
+
+@app.get('/api/nexus/claims')
+def nexus_claims():
+    with connect() as c:
+        c.row_factory = sqlite3.Row
+        rows = [dict(r) for r in c.execute('SELECT * FROM nexus_claims ORDER BY id')]
+    return {'claims': rows, 'count': len(rows),
+            'note': 'Each claim names its source and an evidence label. Verify the primary record before relying on it.',
+            'read_only': True}
+
+@app.get('/api/nexus/tracker')
+def nexus_tracker(limit:int=300):
+    limit = max(1, min(limit, 400))
+    with connect() as c:
+        c.row_factory = sqlite3.Row
+        rows = []
+        for r in c.execute('SELECT * FROM nexus_tracker LIMIT ?', (limit,)):
+            d = dict(r)
+            try:
+                d['flags'] = json.loads(d.get('flags') or '{}')
+            except Exception:
+                d['flags'] = {}
+            rows.append(d)
+    return {'rows': rows, 'count': len(rows),
+            'note': 'Which classes of record exist for each event. Zero means nothing has been located yet.',
+            'read_only': True}
+
 @app.get('/api/qc/variants')
 def qc_variants():
     """List display variants."""
@@ -1983,8 +2274,8 @@ def discover(q:str='',provider:str='smart',limit:int=24,page:int=1,event_id:str=
         targets=['loc','commons','internetarchive']
         if any(term in q.lower() for term in ART_TERMS):targets+=['aic','cleveland']
         if event_id not in {e[0] for e in EVENTS}:event_id='jfk'
-        config=json.loads((ROOT/'event_collections.json').read_text(encoding='utf-8'))
-        valid=[x[0] for x in config['overrides'].get(event_id,config['baseline'])]
+        _,_,ev_groups=collection_config(event_id)
+        valid=[x[0] for x in ev_groups]
         if collection_id not in valid:collection_id=valid[0]
     else:targets=enabled if provider=='all' else ([provider] if provider in enabled else [])
     results=[];errors=[];more=False;provider_status=[]
@@ -2566,7 +2857,7 @@ def _terms(value):
     return re.findall(r"[a-z0-9]+",str(value or '').lower())
 def _intent(event_id,collection_id,query):
     event,_,groups=collection_config(event_id)
-    group=next(g for g in groups if g[0]==collection_id)
+    group=next((g for g in groups if g[0]==collection_id), groups[0] if groups else (collection_id,'',''))
     profile=INTENT_PROFILES.get(event_id,{}).get(collection_id)
     if profile:return profile
     return (f'{event[1]} {group[1]} {query}',tuple(_terms(event[1]+' '+group[1])),('painting','sculpture'))

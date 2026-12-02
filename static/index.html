@@ -182,6 +182,15 @@ header small{color:var(--muted);font-size:.75rem}
 .gal-cap{display:block;font-size:.78rem;line-height:1.35;color:var(--text2);font-weight:500}
 .gal-dims{display:block;font-family:var(--font-mono);font-size:.66rem;color:var(--muted2);margin-top:4px}
 .gal-h3{font-size:1.15rem;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+.nexus-list{display:flex;flex-direction:column;gap:6px}
+.nexus-row{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
+.nexus-row:hover{border-color:var(--border2)}
+.nexus-year{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);min-width:44px;flex-shrink:0;padding-top:2px}
+.nexus-main{flex:1;min-width:0}
+.nexus-name{font-weight:600;font-size:.92rem;margin-bottom:3px}
+.nexus-angle{color:var(--text2);font-size:.84rem;line-height:1.5}
+.nexus-meta{color:var(--muted);font-size:.76rem;margin-top:5px;text-transform:capitalize}
 .gal-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .gal-case{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:var(--radius);padding:14px}
 .gal-case-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
@@ -198,6 +207,7 @@ header small{color:var(--muted);font-size:.75rem}
 <div class="group-label">Explore</div>
 <button class="active" data-page="discover">&#9670; Discovery</button>
 <button data-page="atlas">&#9671; Atlas</button>
+<button data-page="nexus">&#9670; Nexus</button>
 <button data-page="gallery">&#9672; Gallery</button>
 <button data-page="map">&#9673; Archive Map</button>
 <div class="group-label">Evidence</div>
@@ -224,7 +234,8 @@ function nav(page){state.page=page;if(page==='queue'){loadQueue();return}documen
 document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
 function syncThemeLabel(){try{const t=document.documentElement.dataset.theme||'light';const b=document.getElementById('themeToggle');if(b)b.textContent=t==='light'?'\u263e Dark':'\u2600 Light'}catch(e){}}
 try{syncThemeLabel();const tb=document.getElementById('themeToggle');if(tb)tb.onclick=()=>{try{const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=cur;try{localStorage.setItem('wne-theme',cur)}catch(e){}syncThemeLabel()}catch(e){}}}catch(e){}
-function render(){const c=document.getElementById('content');if(state.page==='collections'){renderEventCollections(c);return}if(state.page==='authenticity'){renderAuthenticity(c);return}if(state.page==='spatial'){renderSpatial(c);return}if(state.page==='discover'){renderDiscovery(c);return}if(state.page==='gallery'){renderGallery(c);return}
+function render(){const c=document.getElementById('content');if(state.page==='collections'){renderEventCollections(c);return}if(state.page==='authenticity'){renderAuthenticity(c);return}if(state.page==='spatial'){renderSpatial(c);return}if(state.page==='discover'){renderDiscovery(c);return}
+ if(state.page==='nexus'){renderNexus(c);return}if(state.page==='gallery'){renderGallery(c);return}
 else if(state.page==='events'){c.innerHTML=`<div class="eyebrow">EVIDENCE / BROWSE</div><h2>All Events</h2><p class="muted">${events.length} investigations. Click an event to open its gallery. Asset counts show reviewed imports only — discovery leads live under Discovery.</p><div class="eventlist">${events.map(e=>`<div class="event" onclick="openEvent('${e.id}')"><b>${esc(e.name)}</b><small>${e.year} · ${esc(e.category)}</small><div style="margin-top:9px"><span class="badge badge-scaffold">${e.asset_count} local assets</span></div></div>`).join('')}</div>`}
 else if(state.page==='map'){renderArchiveMap(c)}else if(state.page==='queue'){renderQueue(c)}
 else if(state.page==='local'){renderLocal(c)}
@@ -635,6 +646,139 @@ function presentStep(e){
   const p = g.photos[next];
   document.getElementById('lightboxImg').src = p.full || p.thumb;
   document.getElementById('lightboxMeta').innerHTML = `<b>${esc(p.caption||'')}</b><br><small>${next+1} of ${g.photos.length} · ${p.width}×${p.height} · ${esc(p.why||'')}</small>`;
+}
+
+// Nexus workspace: the master research map behind the archive.
+let nexusView = 'events', nexusFilter = '', nexusSummary = null, nexusGraph = null;
+
+async function loadNexusSummary(){
+  if(!nexusSummary) nexusSummary = await api('/nexus/summary');
+  return nexusSummary;
+}
+
+function nexusStatCards(){
+  const s = nexusSummary;
+  if(!s) return '';
+  const cards = [
+    ['Research events', s.events],
+    ['People & entities', s.nodes],
+    ['Relationships', s.relationships],
+    ['Sourced claims', s.source_claims],
+    ['Years covered', (s.year_span||[]).join('–')],
+    ['Records located', `${s.tracker_rows_with_a_record||0}/${s.tracker_rows}`],
+  ];
+  return '<div class="stats">'+cards.map(([k,v])=>`<div class="stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')+'</div>';
+}
+
+async function renderNexus(c, tab){
+  nexusView = tab || nexusView;
+  const s = await loadNexusSummary();
+  c.innerHTML = `<div class="gal-hero">
+      <div class="gal-hero-text">
+        <div class="eyebrow">WNE / MASTER RESEARCH MAP</div>
+        <h1 class="gal-title">Nexus</h1>
+        <p class="gal-sub">${s.events} research events · ${s.nodes} people and entities · ${s.relationships} documented connections. Every item is a lead, not a finding.</p>
+      </div>
+      <div class="gal-actions">
+        <button onclick="nav('atlas')">Archive →</button>
+      </div>
+    </div>
+    ${nexusStatCards()}
+    <div class="gal-tabs">
+      <button class="gal-tab ${nexusView==='events'?'active':''}" onclick="renderNexus(document.getElementById('content'),'events')">Events</button>
+      <button class="gal-tab ${nexusView==='graph'?'active':''}" onclick="renderNexus(document.getElementById('content'),'graph')">Connections</button>
+      <button class="gal-tab ${nexusView==='claims'?'active':''}" onclick="renderNexus(document.getElementById('content'),'claims')">Sourced claims</button>
+      <button class="gal-tab ${nexusView==='tracker'?'active':''}" onclick="renderNexus(document.getElementById('content'),'tracker')">Research tracker</button>
+    </div>
+    <div id="nexusBody"><div class="notice">Loading…</div></div>`;
+  if(nexusView==='events') await nexusEventsTab();
+  else if(nexusView==='graph') await nexusGraphTab();
+  else if(nexusView==='claims') await nexusClaimsTab();
+  else await nexusTrackerTab();
+}
+
+async function nexusEventsTab(){
+  const body = document.getElementById('nexusBody');
+  body.innerHTML = `<div class="filters">
+      <input id="nexusSearch" placeholder="Filter events, angles, regions…" value="${esc(nexusFilter)}">
+      <select id="nexusRegion"><option value="">All regions</option><option value="US">US</option><option value="International">International</option></select>
+      <select id="nexusMapped"><option value="">All</option><option value="yes">Mapped to an archive dossier</option><option value="no">Not yet mapped</option></select>
+    </div><div id="nexusEvents"><div class="notice">Loading events…</div></div>`;
+  const load = async () => {
+    const q = document.getElementById('nexusSearch').value;
+    const region = document.getElementById('nexusRegion').value;
+    const mapped = document.getElementById('nexusMapped').value;
+    const d = await api('/nexus/events?limit=400&mapped='+encodeURIComponent(mapped)+(region?'&region='+encodeURIComponent(region):'')+(q?'&q='+encodeURIComponent(q):''));
+    document.getElementById('nexusEvents').innerHTML = d.count? `<div class="nexus-list">${d.events.map(e=>`
+        <div class="nexus-row">
+          <div class="nexus-year">${e.year||''}</div>
+          <div class="nexus-main">
+            <div class="nexus-name">${esc(e.name)}${e.wne_event_id?' <span class="badge badge-verified">dossier</span>':''}</div>
+            <div class="nexus-angle">${esc(e.angle||'')}</div>
+            <div class="nexus-meta">${esc(e.region||'')} · ${esc(e.status||'')} · ${esc(e.evidence_tier||'')}</div>
+          </div>
+        </div>`).join('')}</div>` : '<div class="empty"><h3>No events match</h3></div>';
+  };
+  document.getElementById('nexusSearch').oninput = load;
+  document.getElementById('nexusRegion').onchange = load;
+  document.getElementById('nexusMapped').onchange = load;
+  await load();
+}
+
+async function nexusGraphTab(){
+  const body = document.getElementById('nexusBody');
+  body.innerHTML = `<div class="filters"><input id="nexusGraphQ" placeholder="Centre on an event, person or theme (e.g. Iran-Contra, Pollard, AIPAC)"><button id="nexusGraphGo">Show</button></div><div id="nexusGraph"><div class="notice">Loading connections…</div></div>`;
+  const load = async () => {
+    const q = document.getElementById('nexusGraphQ').value.trim();
+    const d = await api('/nexus/graph?limit=160'+(q?'&event='+encodeURIComponent(q):''));
+    document.getElementById('nexusGraph').innerHTML = d.edge_count? `
+      <div class="nexus-list">${d.edges.map(e=>`
+        <div class="nexus-row">
+          <div class="nexus-main">
+            <div class="nexus-name">${esc(e.from_name||'')} <span class="muted">→</span> ${esc(e.to_name||'')}</div>
+            <div class="nexus-angle">${esc(e.description||'')}</div>
+            <div class="nexus-meta">${esc(e.theme||'')} · ${esc(e.rel_type||'')}</div>
+          </div>
+        </div>`).join('')}</div>
+      <p class="muted" style="margin-top:12px">${d.node_count} nodes · ${d.edge_count} edges shown. An edge is a research connection, not a proven link.</p>`
+      : '<div class="empty"><h3>No connections for that term</h3><p>Try an event name, a person, or a theme.</p></div>';
+  };
+  document.getElementById('nexusGraphGo').onclick = load;
+  document.getElementById('nexusGraphQ').onkeydown = e => { if(e.key==='Enter') load(); };
+  await load();
+}
+
+async function nexusClaimsTab(){
+  const body = document.getElementById('nexusBody');
+  const d = await api('/nexus/claims');
+  body.innerHTML = d.count? `<div class="nexus-list">${d.claims.map(c=>`
+      <div class="nexus-row">
+        <div class="nexus-main">
+          <div class="nexus-name">${esc(c.subjects||'')}</div>
+          <div class="nexus-angle">${esc(c.proposition||'')}</div>
+          <div class="nexus-meta">${esc(c.source_name||'')} · <span class="badge badge-reported">${esc(c.evidence_label||'attributed')}</span></div>
+          ${c.source_url?`<a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer">source ↗</a>`:''}
+        </div>
+      </div>`).join('')}</div>`
+    : '<div class="empty"><h3>No sourced claims</h3></div>';
+}
+
+async function nexusTrackerTab(){
+  const body = document.getElementById('nexusBody');
+  const d = await api('/nexus/tracker?limit=300');
+  const rows = d.rows.map(r=>{
+    const f = r.flags||{};
+    const total = Object.values(f).reduce((a,v)=>a+(parseInt(v,10)||0),0);
+    return `<div class="nexus-row">
+      <div class="nexus-year">${r.year||''}</div>
+      <div class="nexus-main">
+        <div class="nexus-name">${esc(r.name||'')}</div>
+        <div class="nexus-meta">${esc(r.region||'')} · records located: <b>${total}</b></div>
+      </div>
+      <span class="badge ${total?'badge-verified':'badge-unverified'}">${total?'has records':'nothing located'}</span>
+    </div>`;
+  }).join('');
+  body.innerHTML = `<p class="muted">${d.count} events tracked. A zero means no primary, official or declassified record has been located yet — that is the work queue.</p><div class="nexus-list">${rows}</div>`;
 }
 
 </script>

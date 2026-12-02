@@ -14,3 +14,6 @@ data/originals/
 build/__pycache__/
 ops/watchdog.log
 ops/watchdog.pid
+nexus_seed.json.bak
+ops/crawl*.log
+ops/crawl*.err
