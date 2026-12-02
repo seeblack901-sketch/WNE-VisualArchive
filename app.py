@@ -1429,6 +1429,7 @@ def _gallery_load():
                     continue
                 if ah:
                     seen.add(ah)
+                it.setdefault('dims_note', 'original scan dimensions')
                 bucket.append(it)
 
     crawled = 0

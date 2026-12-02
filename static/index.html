@@ -565,7 +565,7 @@ async function showGallery(eventId){
   const cards = photos.map((p,i)=>`<figure class="gal-card" data-gal-idx="${i}" onclick="openGalleryPhoto(${i})">
       <img loading="lazy" decoding="async" src="${esc(p.thumb)}" alt="${esc(p.caption)}">
       <figcaption><span class="gal-cap">${esc(p.caption)}</span>
-        <span class="gal-dims">${p.width}×${p.height} · ${p.megapixels}MP</span></figcaption>
+        <span class="gal-dims">${p.width}×${p.height}${p.dims_note==='served resolution of the cached derivative'?' served':''}</span></figcaption>
     </figure>`).join('');
 
   const claims = (g.claims||[]).map(c=>`<div class="gal-case">
