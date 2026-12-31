@@ -53,7 +53,8 @@
 - `POST /api/ocr`, `GET /api/ocr`
 - `GET /api/video/catalog|sources|search`, `POST /api/video/ingest`, `/api/video/{id}/keyframes|transcript`
 - `GET /api/jobs`, `/api/jobs/kinds`, `POST /api/jobs`, `GET /api/jobs/{id}`
-- `GET /api/discover`, `GET /api/wayback/recover`, `GET /api/link-registry`, `GET /api/providers/health`
+- `GET /api/discover` (9 live providers: loc, locpictures, commons, openverse, flickr, internetarchive, smithsonian, aic, cleveland), `GET /api/discover/providers`, `GET /api/wayback/recover`, `GET /api/link-registry`, `GET /api/providers/health`
+- `GET /api/commons/categories`, `GET /api/commons/category`, `POST /api/commons/harvest` (Wikimedia Commons category harvest into gated gallery derivatives)
 - `GET /api/integration/peers` — live status of Timeline (reachable 2.3), Article Finder (reachable 2.0), Mission Control (unreachable 2026-12-31)
 
 ## What Visual Archive needs

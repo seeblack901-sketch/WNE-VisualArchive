@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 import media_pipeline as mediapipe
+import connectors as connmod
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get('WNE_ARCHIVE_DATA', str(ROOT / 'data'))).resolve()
@@ -1959,7 +1960,10 @@ CATALOGS = [
  ('aic','Art Institute of Chicago','api',registry_url('aic','https://www.artic.edu/')),
  ('cleveland','Cleveland Museum of Art','api',registry_url('cleveland','https://www.clevelandart.org/')),
  ('loc','Library of Congress','api',registry_url('loc','https://www.loc.gov/')),
+ ('locpictures','LOC Prints & Photographs','api',registry_url('loc-pictures','https://www.loc.gov/pictures/')),
  ('commons','Wikimedia Commons','api',registry_url('commons','https://commons.wikimedia.org/')),
+ ('openverse','Openverse (Creative Commons)','api','https://openverse.org/'),
+ ('flickr','Flickr public feed','api','https://www.flickr.com/'),
  ('europeana','Europeana','key-required',registry_url('europeana','https://www.europeana.eu/en/search')),
  ('smithsonian','Smithsonian Open Access','key-required',registry_url('smithsonian','https://www.si.edu/openaccess')),
  ('nypl','NYPL Digital Collections','catalog-link',registry_url('nypl','https://digitalcollections.nypl.org/')),
@@ -1982,6 +1986,8 @@ CATALOGS = [
  ('getty','Getty Images','catalog-link',registry_url('getty','https://www.gettyimages.com/')),
 ]
 CATALOG_BY_ID={x[0]:x for x in CATALOGS}
+LIVE_PROVIDERS=('loc','locpictures','commons','openverse','flickr','internetarchive','aic','cleveland')
+SMART_PROVIDERS=('loc','locpictures','commons','internetarchive','openverse')
 SEARCH_LINKS={
  'nypl':registry_search_url('nypl','https://digitalcollections.nypl.org/search/index?keywords='),
  'nara':registry_search_url('nara-catalog','https://catalog.archives.gov/search?q='),
@@ -2006,9 +2012,18 @@ SEARCH_LINKS={
 SEARCH_LINKS['king']=registry_search_url('king-center','https://thekingcenter.org/?s=')
 @app.get('/api/discover/providers')
 def discovery_providers():
-    return [{'id':i,'name':n,'mode':mode,'url':url,'active':i in ('loc','commons','internetarchive','aic','cleveland') or (mode=='key-required' and bool(os.environ.get('EUROPEANA_API_KEY' if i=='europeana' else 'SMITHSONIAN_API_KEY'))),
-             'configured': bool(os.environ.get('EUROPEANA_API_KEY' if i=='europeana' else 'SMITHSONIAN_API_KEY')) if mode=='key-required' else mode=='api'}
-            for i,n,mode,url in CATALOGS]
+    out=[]
+    for i,n,mode,url in CATALOGS:
+        if i in LIVE_PROVIDERS:
+            active,configured=True,True
+        elif mode=='key-required':
+            env='EUROPEANA_API_KEY' if i=='europeana' else 'SMITHSONIAN_API_KEY'
+            configured=bool(os.environ.get(env))
+            active=configured or i=='smithsonian'   # Smithsonian falls back to the rate-limited DEMO_KEY
+        else:
+            active,configured=False,False
+        out.append({'id':i,'name':n,'mode':mode,'url':url,'active':active,'configured':configured})
+    return out
 
 def _entry(provider,ident,title,source,preview='',date='',creator='',license='',media='image'):
     source=safe_catalog_link(source); preview=safe_catalog_link(preview)
@@ -2018,9 +2033,15 @@ def _entry(provider,ident,title,source,preview='',date='',creator='',license='',
       'captured_at':str(date or '')[:80], 'rights':'unknown','license':str(license or '')[:400],
       'notes':'Catalog lead only. Verify identity, date, context, rights and source before use.'}
 
-def search_provider(pid,q,limit,page):
+def search_provider(pid,q,limit,page,event_id=''):
     out=[];more=False
-    if pid=='aic':
+    if pid=='openverse':
+        out,more=connmod.search_openverse(q,limit,page)
+    elif pid=='flickr':
+        out,more=connmod.search_flickr(q,limit,page)
+    elif pid=='locpictures':
+        out,more=connmod.search_locpictures(q,limit,page)
+    elif pid=='aic':
         params={'q':q,'page':page,'limit':limit,'fields':'id,title,date_display,artist_display,image_id,is_public_domain,thumbnail'}
         data=fetch_catalog('https://api.artic.edu/api/v1/artworks/search?'+urlencode(params))
         pg=data.get('pagination') or {};more=int(pg.get('total',0) or 0)>page*limit
@@ -2035,17 +2056,9 @@ def search_provider(pid,q,limit,page):
             imgs=it.get('images') or {};thumb=(imgs.get('web') or imgs.get('print') or {}).get('url','')
             out.append(_entry(pid,it.get('id'),it.get('title'),it.get('url') or 'https://www.clevelandart.org/art/'+str(it.get('accession_number','')),thumb,it.get('creation_date'),', '.join(str(x.get('name','')) for x in it.get('creators',[]) if isinstance(x,dict)), 'CC0' if it.get('share_license_status')=='CC0' else 'Check museum rights'))
     elif pid=='loc':
-        data=fetch_catalog('https://www.loc.gov/photos/?'+urlencode({'fo':'json','q':q,'c':limit,'sp':page}))
-        more=int(data.get('pagination',{}).get('total',0) or 0)>page*limit
-        for it in data.get('results',[]):
-            imgs=it.get('image_url') or [];thumb=next((x for x in reversed(imgs) if safe_catalog_link(x)), '') if isinstance(imgs,list) else ''
-            out.append(_entry(pid,it.get('id'),it.get('title'),it.get('id'),thumb,it.get('date'),it.get('contributor'),it.get('rights')))
+        out,more=connmod.search_loc(q,limit,page)
     elif pid=='commons':
-        params={'action':'query','generator':'search','gsrsearch':'filetype:bitmap '+q,'gsrnamespace':6,'gsrlimit':limit,'gsroffset':(page-1)*limit,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':960,'format':'json','formatversion':2}
-        data=fetch_catalog('https://commons.wikimedia.org/w/api.php?'+urlencode(params));more=bool(data.get('continue'))
-        for it in data.get('query',{}).get('pages',[]):
-            info=(it.get('imageinfo') or [{}])[0];meta=info.get('extmetadata') or {}
-            out.append(_entry(pid,it.get('pageid'),it.get('title','').removeprefix('File:'),info.get('descriptionurl'),info.get('thumburl'),license=(meta.get('LicenseShortName') or {}).get('value','')))
+        out,more=connmod.search_commons(q,limit,page,event_id)
     elif pid=='internetarchive':
         query='('+q+') AND mediatype:(image OR movies)'
         params={'q':query,'fl[]':['identifier','title','date','creator','mediatype'],'rows':limit,'page':page,'output':'json'}
@@ -2066,14 +2079,7 @@ def search_provider(pid,q,limit,page):
             first=lambda v: v[0] if isinstance(v,list) and v else (v if isinstance(v,str) else '')
             out.append(_entry(pid,it.get('id'),first(it.get('title')),first(it.get('guid')) or first(it.get('edmIsShownAt')),first(it.get('edmPreview')),first(it.get('year')),first(it.get('dcCreator'))))
     elif pid=='smithsonian':
-        key=os.environ.get('SMITHSONIAN_API_KEY','')
-        if not key:raise ValueError('SMITHSONIAN_API_KEY not configured')
-        data=fetch_catalog('https://api.si.edu/openaccess/api/v1.0/search?'+urlencode({'api_key':key,'q':q,'rows':limit,'start':(page-1)*limit}))
-        resp=data.get('response',{});more=int(resp.get('rowCount',0))>page*limit
-        for it in resp.get('rows',[]):
-            content=it.get('content') or {};des=content.get('descriptiveNonRepeating') or {};online=des.get('online_media') or {};media=online.get('media') or []
-            thumb=(media[0].get('thumbnail') or media[0].get('content')) if media else ''
-            out.append(_entry(pid,it.get('id'),it.get('title'),des.get('record_link') or 'https://www.si.edu/object/'+quote(str(it.get('id','')),safe=''),thumb))
+        out,more=connmod.search_smithsonian(q,limit,page)
     return [x for x in out if x],more
 
 @app.get('/api/discover')
@@ -2081,19 +2087,18 @@ def discover(q:str='',provider:str='smart',limit:int=24,page:int=1,event_id:str=
     q=q.strip()
     if not q:
         return {'query':'','provider':provider,'page':1,'has_more':False,'results':[],'catalog_links':[],
-          'live_catalogs':['loc','commons','internetarchive'],'errors':[],'provider_status':[],
+          'live_catalogs':list(SMART_PROVIDERS),'errors':[],'provider_status':[],
           'catalogs_requested':0,'catalogs_ok':0,'partial':False,'excluded_low_relevance':0,'original_downloads':0,
           'hint':'Type at least 2 characters and press FIND EVIDENCE. Try "JFK Dallas 1963", "USS Liberty", "Malcolm X".',
           'note':'Smart mode ranks catalog metadata only; no image recognition or automatic authentication. Art museums require explicit selection or art intent. No original media downloaded.'}
     if not 2<=len(q)<=180:raise HTTPException(400,'Enter a search phrase (2–180 characters)')
     if provider not in ('all','smart') and provider not in CATALOG_BY_ID:raise HTTPException(400,'Unknown provider')
     limit=max(1,min(limit,50));page=max(1,min(page,100))
-    enabled=['loc','commons','internetarchive','aic','cleveland']
-    for pid,env in [('europeana','EUROPEANA_API_KEY'),('smithsonian','SMITHSONIAN_API_KEY')]:
-        if os.environ.get(env):enabled.append(pid)
+    enabled=list(LIVE_PROVIDERS)+['smithsonian']
+    if os.environ.get('EUROPEANA_API_KEY'):enabled.append('europeana')
     if provider=='smart':
         # Default global Discovery is evidence-first, not indiscriminate museum search.
-        targets=['loc','commons','internetarchive']
+        targets=list(SMART_PROVIDERS)
         if any(term in q.lower() for term in ART_TERMS):targets+=['aic','cleveland']
         if event_id not in {e[0] for e in EVENTS}:event_id='jfk'
         _,_,ev_groups=collection_config(event_id)
@@ -2103,7 +2108,7 @@ def discover(q:str='',provider:str='smart',limit:int=24,page:int=1,event_id:str=
     results=[];errors=[];more=False;provider_status=[]
     if targets:
         with ThreadPoolExecutor(max_workers=min(5,len(targets))) as pool:
-            tasks={pool.submit(search_provider,pid,q,limit,page):pid for pid in targets}
+            tasks={pool.submit(search_provider,pid,q,limit,page,event_id):pid for pid in targets}
             for future in as_completed(tasks):
                 pid=tasks[future]
                 name=CATALOG_BY_ID[pid][1]
@@ -2312,7 +2317,7 @@ def collection_records(event_id:str,collection_id:str):
 class ScoutRequest(BaseModel):
     event_id:str
     collection_id:str
-    provider:Literal['loc','commons','internetarchive']='loc'
+    provider:Literal['loc','locpictures','commons','internetarchive','openverse','flickr','smithsonian']='loc'
     query:str=Field(min_length=3,max_length=180)
     limit:int=Field(default=15,ge=1,le=30)
 
@@ -2375,7 +2380,7 @@ class MultiScoutRequest(BaseModel):
     event_id:str
     collection_id:str
     query:str=Field(min_length=3,max_length=180)
-    providers:list[Literal['loc','commons','internetarchive','aic','cleveland']]=Field(default_factory=lambda:list(MULTI_SCOUT_PROVIDERS),min_length=1,max_length=5)
+    providers:list[Literal['loc','locpictures','commons','openverse','flickr','internetarchive','smithsonian','aic','cleveland']]=Field(default_factory=lambda:list(MULTI_SCOUT_PROVIDERS),min_length=1,max_length=9)
     limit_per_provider:int=Field(default=12,ge=1,le=30)
 
 @app.post('/api/collections/scout/multi')
@@ -2644,7 +2649,7 @@ def spatial_layers(event_id:str):
 # v1.6 relevance-aware retrieval: contextual expansion + transparent lexical reranking.
 # This is lightweight semantic-intent matching, not neural embedding similarity.
 ART_PROVIDERS={'aic','cleveland'}
-DEFAULT_PROVIDERS=('loc','commons','internetarchive')
+DEFAULT_PROVIDERS=('loc','locpictures','commons','internetarchive','openverse')
 ART_TERMS={'painting','sculpture','printmaking','fine art','artwork','museum art','art history','illustration'}
 # v2.7: per-subcollection intent profiles for every seeded event. These are transparent
 # lexical defaults, not embeddings or historical authentication.
@@ -2711,6 +2716,7 @@ def relevance(item,query,event_id,collection_id):
             score-=5;penalties.append(phrase)
     provider=item.get('id','').split(':')[0]
     if provider in ART_PROVIDERS and collection_id not in ('journalists-artists','press-context'):score-=6;penalties.append('fine-art provider')
+    if item.get('fallback') and not matches:score-=4;penalties.append('commons category fallback without query match')
     # Generic query results should not be mislabeled evidence.
     return {'score':round(score,2),'matched_query_terms':matches,'matched_context_terms':contextual,'penalties':penalties,
             'method':'contextual lexical reranking; NOT image analysis or embedding-based semantic search'}
@@ -3666,6 +3672,7 @@ def job_kinds():
         {'kind': 'ocr', 'description': 'OCR a gallery or derivative image with Tesseract'},
         {'kind': 'video_probe', 'description': 'Probe a source video with ffprobe and register it'},
         {'kind': 'video_keyframes', 'description': 'Extract interval and scene-change keyframes with ffmpeg'},
+        {'kind': 'commons_harvest', 'description': 'Download Commons category thumbnails into gated gallery derivatives'},
       ], 'ffmpeg': videomod.ffmpeg_available(), 'tesseract': procmod.tesseract_available()}
 
 @app.get('/api/jobs')
@@ -4121,3 +4128,95 @@ def integration_peers():
 def integration_peers_config():
     return {'schema': 'wne.peers.v1', 'peers': _peers_config(),
             'note': 'Edit peers.json in the application root to add or change a peer.'}
+
+
+# ---- Wikimedia Commons categories + gallery harvest (Phase 4 expansion) -----
+# Curated per-event categories (commons_categories.json) use the categorymembers
+# generator, which is not hit by the anonymous Commons search rate limit.
+# Harvest downloads category thumbnails (<=1280px) through the same QC and
+# near-duplicate gate as the crawler; originals are not downloaded.
+
+@app.get('/api/commons/categories')
+def commons_categories(event_id:str=''):
+    return {'schema':'wne.commons-categories.v1','event_id':event_id,
+            'categories':connmod.commons_categories_for(event_id),
+            'note':'Curated Wikimedia Commons categories per event, verified against the Commons API. Use /api/commons/category?title= to list files.'}
+
+@app.get('/api/commons/category')
+def commons_category_files(title:str, limit:int=24):
+    if not title.startswith('Category:'):
+        raise HTTPException(400, 'title must start with Category:')
+    limit = max(1, min(limit, 50))
+    try:
+        entries, more = connmod.commons_category(title, limit)
+    except Exception as exc:
+        raise HTTPException(502, 'Commons category request failed: ' + type(exc).__name__)
+    return {'category': title, 'results': entries, 'count': len(entries), 'has_more': more,
+            'original_downloads': 0}
+
+class CommonsHarvestRequest(BaseModel):
+    event_id: str
+    category: str
+    limit: int = 12
+
+def _job_commons_harvest(payload, progress):
+    event_id = str(payload.get('event_id') or '')
+    category = str(payload.get('category') or '')
+    if not _gallery_meta(event_id):
+        raise ValueError('Unknown event: %s' % event_id)
+    if not category.startswith('Category:'):
+        raise ValueError('category must start with Category:')
+    limit = max(1, min(int(payload.get('limit') or 12), 30))
+    entries, _more = connmod.commons_category(category, limit)
+    if not entries:
+        raise ValueError('No files returned for ' + category)
+    pipeline = mediapipe.DerivativePipeline(DB, MEDIA_CACHE)
+    accepted = skipped = failed = 0
+    added = []
+    total = len(entries)
+    for i, e in enumerate(entries):
+        progress(0.05 + 0.9 * (i / max(1, total)))
+        src = e.get('source_url'); prev = e.get('preview_url')
+        if not src or not prev:
+            skipped += 1; continue
+        rid = hashlib.sha1(src.encode()).hexdigest()[:16]
+        try:
+            res = pipeline.process(rid, prev, collection=event_id, provider='commons',
+                                   title=(e.get('title') or '')[:180], source_url=src,
+                                   rights=e.get('license') or 'unknown', license=e.get('license') or '',
+                                   media_type='image', width=mediapipe.HERO_WIDTH)
+        except Exception:
+            failed += 1; continue
+        if res.get('status') != 'ready' or res.get('qc_state') not in ('pass', 'warn'):
+            failed += 1; continue
+        dup = pipeline.find_near_duplicates(res.get('phash'), res.get('dhash'))
+        if isinstance(dup, list):
+            dup = [d for d in dup if d.get('id') != res.get('id')]
+        elif dup and dup == res.get('id'):
+            dup = []
+        if dup:
+            skipped += 1; continue
+        accepted += 1
+        added.append({'id': res.get('id'), 'title': (e.get('title') or '')[:160],
+                      'license': e.get('license') or '', 'source_url': src})
+    return {'event_id': event_id, 'category': category, 'accepted': accepted, 'skipped': skipped,
+            'failed': failed, 'considered': total, 'items': added}
+
+@app.post('/api/commons/harvest')
+def commons_harvest(req: CommonsHarvestRequest, run_now: int = 1):
+    if not _gallery_meta(req.event_id):
+        raise HTTPException(404, 'Unknown event')
+    if not req.category.startswith('Category:'):
+        raise HTTPException(400, 'category must start with Category:')
+    jid = jobsmod.enqueue(DB, 'commons_harvest', {'event_id': req.event_id, 'category': req.category,
+                                                    'limit': max(1, min(req.limit, 30))})
+    if run_now:
+        claimed = jobsmod.claim_specific(DB, jid)
+        if claimed:
+            jobsmod.run_job(DB, claimed, JOB_HANDLERS)
+    job = jobsmod.get(DB, jid)
+    if job and job.get('status') == 'failed':
+        raise HTTPException(500, job.get('error') or 'Commons harvest failed')
+    return {'job': job, 'result': (job or {}).get('result')}
+
+JOB_HANDLERS['commons_harvest'] = _job_commons_harvest

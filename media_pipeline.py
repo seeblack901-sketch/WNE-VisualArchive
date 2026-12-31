@@ -38,7 +38,8 @@ from PIL import Image, ImageOps
 # Configuration
 # --------------------------------------------------------------------------
 
-USER_AGENT = "WNE-VisualArchive/3.0 (local research; thumbnail fetch only)"
+USER_AGENT = ("WNE-VisualArchive/3.0 (local research catalogue; thumbnail fetch only; "
+              "https://github.com/seeblack901-sketch/WNE-VisualArchive)")
 REQUEST_TIMEOUT = 20
 WIDTHS = (320, 640, 1280)
 GRID_WIDTH = 640
@@ -346,7 +347,8 @@ def _fetch(url: str, timeout: int, expect_image: bool, attempts: int = 3):
                 delay = float(retry_after) if retry_after else 0.0
             except (TypeError, ValueError):
                 delay = 0.0
-            time.sleep(max(delay, 1.2 * (attempt + 1)))
+            # Never sleep for an unbounded Retry-After: a 429 can carry hours.
+            time.sleep(min(max(delay, 1.2 * (attempt + 1)), 15.0))
         except Exception as exc:
             last_error = type(exc).__name__
             if attempt == attempts - 1:

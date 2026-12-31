@@ -4,7 +4,7 @@ client=TestClient(app.app)
 def test_historical_provider_policy():
  r=client.get('/api/collections/scout/policy/jfk/1963-11-22')
  assert r.status_code==200
- assert set(r.json()['default_providers'])=={'loc','commons','internetarchive'}
+ assert set(r.json()['default_providers'])==set(app.DEFAULT_PROVIDERS)
  assert 'aic' in r.json()['excluded_by_default']
 def test_art_query_opt_in():
  r=client.get('/api/collections/scout/policy/jfk/journalists-artists',params={'q':'painting of Kennedy'})
@@ -16,14 +16,14 @@ def test_contextual_ranking():
  assert app.relevance(a,'JFK assassination motorcade','jfk','1963-11-22')['score']>app.relevance(b,'JFK assassination motorcade','jfk','1963-11-22')['score']
 def test_smart_search_no_art_or_download(monkeypatch):
  called=[]
- def fake(pid,q,limit,page):
+ def fake(pid,q,limit,page,event_id=''):
   called.append(pid)
   return ([{'id':pid+':1','title':'Dealey Plaza JFK motorcade 1963','source_url':'https://example.org/'+pid,'preview_url':'','provider':pid}],False)
  monkeypatch.setattr(app,'search_provider',fake)
  r=client.post('/api/collections/scout/smart',json={'event_id':'jfk','collection_id':'1963-11-22','query':'JFK motorcade'})
  assert r.status_code==200,r.text
  data=r.json()
- assert set(called)=={'loc','commons','internetarchive'}
+ assert set(called)==set(app.DEFAULT_PROVIDERS)
  assert data['original_downloads']==0
  assert all(x['authenticity_lane']=='unverified' for x in data['results'])
  assert data['results'][0]['relevance']['method'].startswith('contextual lexical')

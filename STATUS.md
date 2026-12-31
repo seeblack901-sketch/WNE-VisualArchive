@@ -1,6 +1,6 @@
 # Visual Archive — STATUS (living)
 
-**Updated:** 2026-12-31 · **Version:** 2.9.0 · **Runtime:** Docker `wne-visarchive` on `127.0.0.1:18904` (healthy)
+**Updated:** 2026-12-31 (source expansion) · **Version:** 2.9.0 · **Runtime:** Docker `wne-visarchive` on `127.0.0.1:18904` (healthy)
 **Classifications:** BUILT AND TESTED · BUILT, NOT FULLY TESTED · PARTIALLY IMPLEMENTED ·
 CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 
@@ -15,7 +15,7 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 | Start/stop/restart/status/update scripts | BUILT AND TESTED | `START-DOCKER.bat`, `STOP-DOCKER.bat`, `RESTART-DOCKER.bat`, `STATUS.bat`, `UPDATE.bat` |
 | Health, capabilities, ping, manifest, peers | BUILT AND TESTED | `/health`, `/capabilities`, `/api/integration/ping`, `/api/manifest/download`, `/api/integration/peers` |
 | `.venv` in repo | BROKEN | no pyvenv.cfg — recreate per INSTALLATION.md; system Python 3.12 used for dev/tests |
-| Tests | BUILT AND TESTED | **127 passed, 1 skipped** (`python -m pytest tests -q`, isolated temp data dir) |
+| Tests | BUILT AND TESTED | **136 passed, 1 skipped** (`python -m pytest tests -q`, isolated temp data dir) |
 | Docker Desktop stability | BLOCKED (once) | engine crashed mid-build when C: ran out of space; freed 7 GB (pip cache) + 20 GB (builder prune), rebuilt ok. Free C: check before builds |
 
 ## Archive content
@@ -23,16 +23,30 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 | Item | Class |
 |---|---|
 | 67 events × 6 segments | BUILT AND TESTED |
-| 16 curated galleries, 133 photographs (curated local picks + 102 QC-passed crawled derivatives) | BUILT AND TESTED |
+| 19 galleries, 272 photographs (curated picks + QC-passed crawled derivatives + Commons harvest) — JFK 80, USS Liberty 15, MLK 24, Watergate 17, RFK 14 | BUILT AND TESTED |
 | JFK gallery: 24 photographs | BUILT AND TESTED |
 | Case records (31) with status vocabulary | BUILT AND TESTED |
 | Nexus map (230 events / 93 nodes / 47 edges / 9 claims / 197 tracker rows) | BUILT AND TESTED |
 | Warren Commission hearings — 14 volumes, ~26 MB, FTS5 | BUILT AND TESTED — searches for Oswald / Ruby return hits; 46 other articles/53 quotes/2 claims |
 | OCR (Tesseract) on a JFK document image (Warren Commission Exhibit 2580) | BUILT AND TESTED — 2,350 chars extracted, stored in `ocr_results` |
-| Contact sheets | BUILT AND TESTED — 3 rendered (JFK 24 photos 1468×1956; USS Liberty 6; MLK 14) |
+| Contact sheets | BUILT AND TESTED — 4 rendered (JFK 24; JFK expanded 60 photos 1700×2594; USS Liberty 6; MLK 14) |
 | Event readiness report | BUILT AND TESTED — JFK = `deep` (9/11 dimensions), USS Liberty = `developing`, Oklahoma City = `empty` |
 | `N:\vis` media archive (2.99 GB, 2,604 rows) | BLOCKED — drive not mounted |
 | Rights / authenticity fields | BUILT AND TESTED |
+
+## Sources & discovery
+
+| Item | Class | Evidence |
+|---|---|---|
+| Live discovery adapters (9) | BUILT AND TESTED | `/api/discover?provider=all` returns provider_status for loc, locpictures, commons, openverse, flickr, internetarchive, smithsonian, aic, cleveland |
+| Wikimedia Commons search + curated-category fallback | BUILT AND TESTED | "Kennedy assassination" smart → commons 8 (category fallback) after rate limiting; "USS Liberty" → 8 real Commons files |
+| Openverse | BUILT AND TESTED | 8 CC results with licence/source strings |
+| LOC Prints & Photographs + LOC /photos/ fallback | BUILT AND TESTED | locpictures ≥ 2-6 results; loc fallback when /photos/ 500s |
+| Flickr public feed | BUILT AND TESTED | 8 tag-based items (small preview, rights unknown) |
+| Smithsonian Open Access | BUILT AND TESTED | DEMO_KEY works; media coverage sparse for these events |
+| Commons category harvest job | BUILT AND TESTED | 18 categories harvested → 139 QC-passed Commons derivatives → gallery 133 → 272 photos across 19 events (JFK 80) |
+| `media_pipeline._fetch` Retry-After cap | BUILT AND TESTED | found when a harvest job hung on a 429 header; capped at 15 s |
+| Registry | BUILT AND TESTED | 68 sources (added openverse, flickr-feed; loc-pictures marked live/api) |
 
 ## Image Desk (Phase 3)
 
@@ -48,7 +62,7 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 
 | Item | Class | Evidence |
 |---|---|---|
-| Job queue (`jobs.py`: table, worker thread, retries of abandoned jobs, run_now) | BUILT AND TESTED | 6 unit tests; 17 jobs done in live DB; worker startup hook |
+| Job queue (`jobs.py`: table, worker thread, retries of abandoned jobs, run_now) | BUILT AND TESTED | 6 unit tests; 37 jobs done in live DB; worker startup hook; running jobs re-queued after restart |
 | Contact-sheet job | BUILT AND TESTED | 3 sheets created through API; images inspected |
 | OCR job | BUILT AND TESTED | Tesseract in container; 2,350 chars from Exhibit 2580; test with rendered text |
 | Video probe + register | BUILT AND TESTED | 4 JFK-related clips: sha256, duration, W×H, fps, codecs |

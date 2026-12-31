@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.9.0 — build 2026-12-31 (source expansion: Commons, Openverse, LOC Pictures, Flickr, Smithsonian)
+
+### Added
+- `connectors.py` — live source connectors returning discovery-shaped entries:
+  Openverse (`api.openverse.org`), Flickr public feed (tag-based), LOC Prints & Photographs
+  (`loc.gov/pictures/search`, skips not-digitized placeholders), LOC `/photos/` with fallback,
+  Smithsonian Open Access (key or `DEMO_KEY`), and Wikimedia Commons search with retry +
+  curated-category fallback on 429 / "cirrussearch-too-busy" (even when returned as HTTP 200 `error`).
+- `commons_categories.json` — per-event Wikimedia Commons categories verified against the
+  `categoryinfo` API (JFK 7 categories incl. Dealey Plaza, TSBD, Lee Harvey Oswald, Zapruder film, Jack Ruby).
+- Endpoints: `GET /api/commons/categories`, `GET /api/commons/category`, `POST /api/commons/harvest`
+  (job `commons_harvest`): downloads category thumbnails (≤1280 px, never originals) through the
+  media_pipeline QC gate + near-dupe check into the event gallery (`provider='commons'`).
+- Discovery: new live providers `locpictures`, `openverse`, `flickr`, plus `smithsonian` via DEMO_KEY
+  fallback; smart mode searches loc, locpictures, commons, internetarchive, openverse; `all` adds
+  flickr, smithsonian, art museums. `GET /api/discover/providers` reports active/configured per source.
+- UI: provider selector lists the new sources; "All live catalogs".
+- `tests/test_connectors.py` (parsers, fallback, endpoints) — suite 136 passed, 1 skipped.
+- Data: 18 Wikimedia Commons categories harvested across 14 events → 139 accepted derivatives → gallery
+  133 → 272 photos over 19 events (JFK 24 → 80); expanded JFK contact sheet (60 photos).
+
+### Fixed
+- `media_pipeline._fetch` slept for an unbounded `Retry-After` header value (a 429 could carry an
+  hour) — now capped at 15 s so a harvest job cannot hang.
+- Commons category-fallback entries are flagged `fallback` and penalised in smart relevance when
+  they do not match the query terms.
+- `MultiScoutRequest.providers` literal extended to the new provider ids.
+
+## 2.9.0 — build 2026-12-31 (continued): jobs, contact sheets, readiness, OCR, video pipeline, peers
+
 ## 2.9.0 — build 2026-12-31 (continued): jobs, contact sheets, readiness, OCR, video pipeline, peers
 
 ### Added

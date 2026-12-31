@@ -25,6 +25,18 @@ Base: `http://127.0.0.1:18904` (loopback). OpenAPI: `/docs`. All read routes are
 - `GET /api/case-records` · `GET /api/case-records/{id}`
 - `GET /api/leads/routing` · `POST /api/leads/inbound` (metadata-only inbound leads)
 
+## Wikimedia Commons categories
+- `GET /api/commons/categories?event_id=` — curated Commons categories for an event (verified list)
+- `GET /api/commons/category?title=Category:...&limit=24` — files in a category (thumbnail 1280 px, licence, artist, date)
+- `POST /api/commons/harvest` `{event_id, category, limit<=30}` (`run_now=1`) — job `commons_harvest`: gated gallery derivatives from a Commons category
+- Job kind `commons_harvest` is listed in `/api/jobs/kinds`
+
+## Discovery providers
+- Live: `loc`, `locpictures`, `commons`, `openverse`, `flickr`, `internetarchive`, `smithsonian`, `aic`, `cleveland` (art museums only in `all` / art queries)
+- `GET /api/discover/providers` — each catalog with `active` and `configured`
+- `GET /api/discover?q=&provider=smart|all|<id>` — `provider_status` per source, `partial`, `catalog_links`
+- `POST /api/collections/scout/multi` — providers list extended to `locpictures`, `openverse`, `flickr`, `smithsonian`
+
 ## Text layer
 - `GET /api/text/search?q=&type=` · `GET /api/text/stats` · `POST /api/text/ingest` · `POST /api/text/claims` · `GET /api/phrase-timeline`
 

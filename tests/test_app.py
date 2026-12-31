@@ -37,10 +37,18 @@ def test_scan_requires_explicit_allowlist():
 
 def test_live_discovery_catalogs_without_original_download(monkeypatch):
     import app as module
+    loc_entry={'id':'loc:123','provider':'Library of Congress','title':'Historic photo','source_url':'https://www.loc.gov/item/123/',
+               'preview_url':'https://tile.loc.gov/preview.jpg','media_type':'image','creator':'','captured_at':'1963',
+               'rights':'unknown','license':'','notes':''}
+    commons_entry={'id':'commons:42','provider':'Wikimedia Commons','title':'Archive.jpg',
+                   'source_url':'https://commons.wikimedia.org/wiki/File:Archive.jpg','preview_url':'https://upload.wikimedia.org/thumb.jpg',
+                   'media_type':'image','creator':'','captured_at':'','rights':'unknown','license':'CC BY-SA','notes':''}
+    monkeypatch.setattr(module.connmod,'search_loc',lambda *a,**k:([loc_entry],False))
+    monkeypatch.setattr(module.connmod,'search_commons',lambda *a,**k:([commons_entry],False))
+    for name in ('search_openverse','search_flickr','search_locpictures','search_smithsonian'):
+        monkeypatch.setattr(module.connmod,name,lambda *a,**k:([],False))
     def mock_fetch(url):
-        if 'loc.gov' in url:
-            return {'results':[{'id':'https://www.loc.gov/item/123/','title':'Historic photo','image_url':['https://tile.loc.gov/preview.jpg'],'date':'1963'}]}
-        return {'query':{'pages':[{'pageid':42,'title':'File:Archive.jpg','imageinfo':[{'descriptionurl':'https://commons.wikimedia.org/wiki/File:Archive.jpg','thumburl':'https://upload.wikimedia.org/thumb.jpg','extmetadata':{'LicenseShortName':{'value':'CC BY-SA'}}}]}]}}
+        return {}
     monkeypatch.setattr(module,'fetch_catalog',mock_fetch)
     r=client.get('/api/discover',params={'q':'Dallas','provider':'all'})
     assert r.status_code==200,r.text

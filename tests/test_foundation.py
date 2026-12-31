@@ -103,12 +103,13 @@ def test_discovery_reports_partial_catalog_failures_honestly():
     """A failed catalog must be named, not silently dropped."""
     import app as module
 
-    def fake(pid, q, limit, page):
+    def fake(pid, q, limit, page, event_id=''):
         if pid == 'commons':
             raise module.ProviderError('rate_limited', 'HTTP 429')
         return ([{'id': pid + ':1', 'title': 'Dealey Plaza', 'source_url': 'https://example.org/x',
                   'provider': pid}], False)
 
+    expected = len(module.LIVE_PROVIDERS) + 1   # live providers + smithsonian (demo key fallback)
     original = module.search_provider
     module.search_provider = fake
     try:
@@ -116,8 +117,8 @@ def test_discovery_reports_partial_catalog_failures_honestly():
         assert r.status_code == 200
         data = r.json()
         assert data['partial'] is True
-        assert data['catalogs_requested'] == 5
-        assert data['catalogs_ok'] == 4
+        assert data['catalogs_requested'] == expected
+        assert data['catalogs_ok'] == expected - 1
         failed = [p for p in data['provider_status'] if p['status'] == 'failed']
         assert len(failed) == 1
         assert failed[0]['reason'] == 'rate_limited'

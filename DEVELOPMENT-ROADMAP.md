@@ -6,7 +6,7 @@
 | 1 | Server recovery in Docker | DONE — `wne-visarchive` healthy on 18904; restart policy unless-stopped; volume seeded; backup + restore tested; runtime .bat scripts |
 | 2 | Foundation and organization | PARTIAL — job queue (`jobs.py` + worker + API), schema additions (jobs, contact_sheets, ocr_results, video tables), peers registry, tests. `app.py` still a monolith; error handling not refactored |
 | 3 | Image Desk | BUILT AND TESTED — 15 operations, 8 presets, derivative records, UI, 5 tests. No layers/compositing/masks |
-| 4 | Real content (JFK) | PARTIAL — 14 Warren Commission volumes (~26 MB, FTS5); 3 contact sheets; readiness report; OCR (Tesseract) on a document image; 24 JFK gallery photos. No NARA/LOC primary-document batches yet, no PDF OCR batch |
+| 4 | Real content (JFK) | PARTIAL — 14 Warren Commission volumes (~26 MB, FTS5); 3 contact sheets; readiness report; OCR (Tesseract); source expansion: 9 live discovery adapters incl. Openverse, LOC Pictures, Flickr feed, Smithsonian; Wikimedia Commons categories + harvest job feeding event galleries. No NARA/LOC primary-document batches yet, no PDF OCR batch |
 | 5 | Video + Social Media | PARTIAL — video probe, interval + scene keyframes, transcript ingest + FTS search, Video UI (4 clips, 80 keyframes, 1 transcript); transcription is a host script; social inbound contract tested; hunter services external/absent |
 | 6 | Spatial + 3D | PARTIAL — existing scaffold (spatial_leads, camera_pairs, map/export routes); no GIS ingestion, no uncertainty-aware rendering yet |
 | 7 | Visual experience | PARTIAL — 5-workspace nav + Studio pages (Image Desk, Video & Film), light/dark, gallery, present mode; discovery-nav hijack fixed; onboarding/typography polish not done |

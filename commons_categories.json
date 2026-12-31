@@ -1,0 +1,60 @@
+{
+  "schema": "wne.commons-categories.v1",
+  "note": "Curated Wikimedia Commons categories per event. Every category was verified against the Commons API (categoryinfo) on 2026-12-31. These use the categorymembers generator, which is not subject to the anonymous search rate limit.",
+  "jfk": [
+    {"category": "Category:Assassination of John F. Kennedy", "label": "Assassination of John F. Kennedy"},
+    {"category": "Category:Dealey Plaza", "label": "Dealey Plaza"},
+    {"category": "Category:Texas School Book Depository", "label": "Texas School Book Depository"},
+    {"category": "Category:Lee Harvey Oswald", "label": "Lee Harvey Oswald"},
+    {"category": "Category:Zapruder film", "label": "Zapruder film"},
+    {"category": "Category:Jack Ruby", "label": "Jack Ruby"},
+    {"category": "Category:John F. Kennedy", "label": "John F. Kennedy"}
+  ],
+  "uss-liberty": [
+    {"category": "Category:USS Liberty incident (1967)", "label": "USS Liberty incident (1967)"},
+    {"category": "Category:USS Liberty (AGTR-5)", "label": "USS Liberty (AGTR-5)"}
+  ],
+  "mlk": [
+    {"category": "Category:Assassination of Martin Luther King, Jr.", "label": "Assassination of Martin Luther King, Jr."},
+    {"category": "Category:Martin Luther King, Jr.", "label": "Martin Luther King, Jr."}
+  ],
+  "rfk": [
+    {"category": "Category:Assassination of Robert F. Kennedy", "label": "Assassination of Robert F. Kennedy"},
+    {"category": "Category:Robert F. Kennedy", "label": "Robert F. Kennedy"}
+  ],
+  "watergate": [
+    {"category": "Category:Watergate scandal", "label": "Watergate scandal"},
+    {"category": "Category:Watergate complex", "label": "Watergate complex"}
+  ],
+  "israel-1948": [
+    {"category": "Category:1948 Arab-Israeli War", "label": "1948 Arab-Israeli War"},
+    {"category": "Category:Nakba", "label": "Nakba"}
+  ],
+  "gwot": [
+    {"category": "Category:September 11 attacks", "label": "September 11 attacks"},
+    {"category": "Category:Al-Qaeda", "label": "Al-Qaeda"},
+    {"category": "Category:War in Afghanistan (2001–2021)", "label": "War in Afghanistan (2001–2021)"}
+  ],
+  "iran-contra": [
+    {"category": "Category:Iran–Contra affair", "label": "Iran–Contra affair"}
+  ],
+  "meyer-lansky": [
+    {"category": "Category:Meyer Lansky", "label": "Meyer Lansky"}
+  ],
+  "pollard": [
+    {"category": "Category:Jonathan Pollard", "label": "Jonathan Pollard"}
+  ],
+  "aipac-campaign": [
+    {"category": "Category:American Israel Public Affairs Committee", "label": "American Israel Public Affairs Committee"}
+  ],
+  "uss-cole": [
+    {"category": "Category:USS Cole bombing", "label": "USS Cole bombing"},
+    {"category": "Category:USS Cole (DDG-67)", "label": "USS Cole (DDG-67)"}
+  ],
+  "oklahoma-city": [
+    {"category": "Category:Oklahoma City bombing", "label": "Oklahoma City bombing"}
+  ],
+  "john-gunther-dean": [
+    {"category": "Category:John Gunther Dean", "label": "John Gunther Dean"}
+  ]
+}

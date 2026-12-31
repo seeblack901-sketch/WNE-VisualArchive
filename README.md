@@ -27,17 +27,17 @@ UPDATE.bat              :: git pull, rebuild, restart, health check
 |---|---|
 | Events (dossiers) | 67, each with 6 collection segments |
 | Nexus research map | 230 event leads · 93 people/entities · 47 relationships · 9 sourced claims · 197 tracker rows (1880–2023) |
-| Curated galleries | 16 events · 133 photographs (curated picks + QC-gated crawled derivatives) · JFK 24 |
+| Curated galleries | 19 events · 272 photographs (curated picks + QC-gated crawled derivatives + Wikimedia Commons category harvest) · JFK 80 |
 | Image Desk | 15 operations · 8 presets · labelled derivatives with recipes and source/output SHA-256 |
-| Contact sheets | 3 rendered (JFK 24 photos, USS Liberty 6, MLK 14) |
+| Contact sheets | 4 rendered (JFK 24, JFK expanded 60, USS Liberty 6, MLK 14) |
 | Video & Film | 4 JFK-related clips · 80 ffmpeg keyframes · 1 real 10-segment transcript, searchable with timestamps |
 | OCR | Tesseract in the container; 2,350 chars extracted from Warren Commission Exhibit 2580 |
 | Text corpus | 60 articles (incl. 14 Warren Commission hearings volumes, public domain, ~26 MB) · 53 quotes · 2 claims · FTS5 |
 | Case records | 31, with a status vocabulary that separates documented findings from allegations |
-| Jobs | durable queue + worker thread (`contact_sheet`, `ocr`, `video_probe`, `video_keyframes`) |
-| Sources | 66-entry link registry with health classes; 3 live discovery adapters (LOC, Commons, IA) |
+| Jobs | durable queue + worker thread (`contact_sheet`, `ocr`, `video_probe`, `video_keyframes`, `commons_harvest`) · 37 done |
+| Sources | 68-entry link registry · 9 live discovery adapters: LOC, LOC Prints & Photographs, Wikimedia Commons (search + curated-category fallback), Openverse, Flickr feed, Internet Archive, Smithsonian Open Access, AIC, Cleveland · Commons category harvest |
 | Peers | Timeline Engine 2.3 and Article Finder 2.0 reachable via `/api/integration/peers`; Mission Control offline |
-| Tests | 127 passed, 1 skipped |
+| Tests | 136 passed, 1 skipped |
 
 ## Workspaces
 

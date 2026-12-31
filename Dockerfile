@@ -14,10 +14,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py event_collections.json event_sources.json investigation_atlas.json \
-     link_registry.json schema_text_layer.sql lan_config.json nexus_seed.json peers.json ./
+     link_registry.json schema_text_layer.sql lan_config.json nexus_seed.json peers.json commons_categories.json ./
 COPY static ./static
 COPY app-manifests ./app-manifests
-COPY qc_agent.py provenance_audit.py media_pipeline.py desk.py jobs.py processing.py video.py ./
+COPY qc_agent.py provenance_audit.py media_pipeline.py desk.py jobs.py processing.py video.py connectors.py ./
 COPY build ./build
 
 RUN useradd --create-home --uid 10001 wne \
