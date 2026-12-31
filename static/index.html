@@ -179,7 +179,7 @@ header small{color:var(--muted);font-size:.75rem}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gal-card{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:zoom-in;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 .gal-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:var(--shadow)}
-.gal-card img{width:100%;height:210px;object-fit:cover;display:block}
+.gal-card img{width:100%;height:220px;object-fit:contain;background:#0e1116;display:block}
 .gal-card figcaption{padding:10px 12px}
 .gal-cap{display:block;font-size:.78rem;line-height:1.35;color:var(--text2);font-weight:500}
 .gal-dims{display:block;font-family:var(--font-mono);font-size:.66rem;color:var(--muted2);margin-top:4px}
@@ -603,7 +603,7 @@ let galleryData = null, galleryView = 'grid', galleryPresentIdx = 0, galleryCurr
 
 async function loadGalleryIndex(){
   const d = await api('/gallery/events');
-  galleryData = d.events || [];
+  galleryData = (d.events || []).filter(e => (e.photo_count || 0) > 0);
   return galleryData;
 }
 

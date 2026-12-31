@@ -27,7 +27,7 @@ UPDATE.bat              :: git pull, rebuild, restart, health check
 |---|---|
 | Events (dossiers) | 67, each with 6 collection segments |
 | Nexus research map | 230 event leads · 93 people/entities · 47 relationships · 9 sourced claims · 197 tracker rows (1880–2023) |
-| Curated galleries | 19 events · 272 photographs (curated picks + QC-gated crawled derivatives + Wikimedia Commons category harvest) · JFK 80 |
+| Curated galleries | 17 events · 140 curated photographs (local picks + QC-gated crawled derivatives + curated Wikimedia Commons harvest) · JFK 25 |
 | Image Desk | 15 operations · 8 presets · labelled derivatives with recipes and source/output SHA-256 |
 | Contact sheets | 4 rendered (JFK 24, JFK expanded 60, USS Liberty 6, MLK 14) |
 | Video & Film | 4 JFK-related clips · 80 ffmpeg keyframes · 1 real 10-segment transcript, searchable with timestamps |

@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.9.0 — build 2026-12-31 (Gallery curation & framing pass)
+
+### Fixed
+- **Sharpness was 0 for every container-built derivative**: `sharpness()` imports numpy, numpy was not in
+  the image → QC could only `warn` → the Commons harvest put documents, floor plans, modern snapshots and
+  near-duplicates into the galleries. `numpy>=1.26` added to requirements.
+- Gallery cards used `object-fit:cover` at 210px height (heads/edges cropped) → `object-fit:contain` on a
+  dark matte, 220px: the whole photograph is in the frame.
+
+### Added
+- `media_pipeline.curate_candidate()` + `white_ink_fraction()`, `norm_title()`, `hamming_hex()`: turns a
+  derivative into pick/reject with reasons and a score — documents (.pdf/.djvu/(page N)/doc words),
+  page-like scans (white ≥ 0.45), too small (edge < 550 or < 0.30 MP), bad frame (aspect > 2.6/< 0.38),
+  soft (sharpness < 150), modern context keywords / post-event years, duplicates.
+- `build/curate_gallery.py` (dry-run + `--apply`): re-measures sharpness, re-runs `assess_quality`,
+  curates all gallery rows, collapses near-duplicates per event (normalised title + pHash ≤ 10 /
+  dHash ≤ 8), writes `gallery_state` / `gallery_score` / `gallery_reasons` (new columns, auto-migrated).
+- `_gallery_load` now only shows `gallery_state='pick'` rows, best score first; zero-photo events are
+  hidden from the gallery index.
+- `_job_commons_harvest` runs the curation gate per item before counting it as accepted.
+
+### Data
+- 275 gallery candidates re-measured → **107 picked, 168 rejected**; galleries **272 → 140 photographs**
+  across 17 events (JFK 80 → 25, USS Liberty 15 → 7, MLK 24 → 16, Israel 1948 14 → 4, NUMEC and
+  government-influence now 0 and hidden). Local curated picks (JSON) untouched.
+
+## 2.9.0 — build 2026-12-31 (UI/UX pass)
+
 ## 2.9.0 — build 2026-12-31 (UI/UX pass)
 
 ### Added

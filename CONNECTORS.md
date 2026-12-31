@@ -55,9 +55,10 @@ Endpoints:
   licence, artist, date from `imageinfo`/`extmetadata`.
 - `POST /api/commons/harvest` `{event_id, category, limit<=30}` (`run_now=1`) — job `commons_harvest`
   downloads the category thumbnail (≤1280 px, never the original), builds derivatives through the
-  same `media_pipeline` QC gate and near-duplicate check as the crawler, and records them as
-  `provider='commons'` in `media_derivatives` for the event's gallery. Licence string is stored
-  in `license` and `rights`.
+  same `media_pipeline` QC gate and near-duplicate check as the crawler, runs
+  `media_pipeline.curate_candidate()` (rejects documents, page scans, tiny/badly framed/soft images,
+  modern snapshots, duplicates) and only counts `gallery_state='pick'` items as accepted. Licence
+  string is stored in `license` and `rights`.
 
 ## Crawler (gallery derivatives)
 

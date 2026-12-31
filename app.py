@@ -1472,11 +1472,12 @@ def _gallery_load():
         con = sqlite3.connect(str(DB), timeout=20)
         con.row_factory = sqlite3.Row
         rows = con.execute("""SELECT id, collection, title, provider, source_url, rights, license,
-                                     width, height, sharpness, phash, dhash, qc_state
+                                     width, height, sharpness, phash, dhash, qc_state, gallery_score
                               FROM media_derivatives
                               WHERE status='ready' AND media_type='image'
                                 AND qc_state IN ('pass','warn') AND collection IS NOT NULL
-                              ORDER BY collection, sharpness DESC""").fetchall()
+                                AND COALESCE(gallery_state,'')='pick'
+                              ORDER BY collection, gallery_score DESC, sharpness DESC""").fetchall()
         files_by_id = {}
         if rows:
             for f in con.execute("""SELECT derivative_id, width, format FROM media_derivative_files
@@ -4199,7 +4200,7 @@ def _job_commons_harvest(payload, progress):
     if not entries:
         raise ValueError('No files returned for ' + category)
     pipeline = mediapipe.DerivativePipeline(DB, MEDIA_CACHE)
-    accepted = skipped = failed = 0
+    accepted = skipped = failed = curation_rejected = 0
     added = []
     total = len(entries)
     for i, e in enumerate(entries):
@@ -4224,11 +4225,31 @@ def _job_commons_harvest(payload, progress):
             dup = []
         if dup:
             skipped += 1; continue
+        # gallery curation: page-scan / size / frame / soft / modern checks
+        cur = {'state': 'pick', 'score': 0, 'reasons': []}
+        try:
+            cur_file = MEDIA_CACHE / str(res.get('id')) / '640.webp'
+            if not cur_file.is_file():
+                cur_file = MEDIA_CACHE / str(res.get('id')) / '1280.webp'
+            with Image.open(cur_file) as im:
+                im = im.convert('RGB')
+                white, ink = mediapipe.white_ink_fraction(im)
+            with connect() as cc:
+                rr = cc.execute('SELECT year FROM events WHERE id=?', (event_id,)).fetchone()
+            cur = mediapipe.curate_candidate(e.get('title') or '', res.get('width') or 0, res.get('height') or 0,
+                                             res.get('sharpness') or 0, white, ink, rr['year'] if rr else None)
+        except Exception:
+            pass
+        with connect() as cc:
+            cc.execute("UPDATE media_derivatives SET gallery_state=?, gallery_score=?, gallery_reasons=? WHERE id=?",
+                       (cur['state'], cur.get('score') or 0, json.dumps(cur.get('reasons') or []), res.get('id')))
+        if cur['state'] != 'pick':
+            curation_rejected += 1; continue
         accepted += 1
         added.append({'id': res.get('id'), 'title': (e.get('title') or '')[:160],
                       'license': e.get('license') or '', 'source_url': src})
     return {'event_id': event_id, 'category': category, 'accepted': accepted, 'skipped': skipped,
-            'failed': failed, 'considered': total, 'items': added}
+            'failed': failed, 'curation_rejected': curation_rejected, 'considered': total, 'items': added}
 
 @app.post('/api/commons/harvest')
 def commons_harvest(req: CommonsHarvestRequest, run_now: int = 1):
@@ -4248,3 +4269,12 @@ def commons_harvest(req: CommonsHarvestRequest, run_now: int = 1):
     return {'job': job, 'result': (job or {}).get('result')}
 
 JOB_HANDLERS['commons_harvest'] = _job_commons_harvest
+
+# gallery curation columns (2026-12-31)
+with connect() as _gc:
+    _gcols = {r[1] for r in _gc.execute('PRAGMA table_info(media_derivatives)')}
+    for _c, _ddl in (('gallery_state', "TEXT NOT NULL DEFAULT ''"), ('gallery_score', 'REAL NOT NULL DEFAULT 0'),
+                     ('gallery_reasons', "TEXT NOT NULL DEFAULT ''")):
+        if _c not in _gcols:
+            _gc.execute('ALTER TABLE media_derivatives ADD COLUMN %s %s' % (_c, _ddl))
+    _gc.commit()

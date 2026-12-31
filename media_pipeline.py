@@ -812,3 +812,105 @@ class DerivativePipeline:
         return {"total": total, "ready": ready, "failed": failed,
                 "by_qc_state": by_qc, "derivative_bytes": total_bytes,
                 "original_downloads": 0}
+
+
+# --------------------------------------------------------------------------
+# Gallery curation (2026-12-31): what deserves to be in a gallery
+# --------------------------------------------------------------------------
+# The Commons category harvest proved that "QC pass" is not the same as
+# "good picture": page scans, floor plans, modern snapshots, crops and
+# near-duplicates all passed.  Gallery curation adds a second gate on top of
+# assess_quality: hard rejects for documents / tiny / badly framed / soft
+# images, plus a score the gallery can rank by.
+
+import re as _re
+
+CURATION_DOC_RE = _re.compile(r"(\.pdf|\.djvu)(\?|$)|\(page\s*\d+\)", _re.I)
+CURATION_DOC_WORDS = ("document", "letter from", "oral history", "press release",
+                      "memorandum", "floor plan", "funeral card", "contact sheet", "logo")
+CURATION_MODERN_WORDS = ("rally in solidarity", "graffiti", "panoramio", "protest", "anniversary of",
+                         "herdenkingstocht", "trump", "executive order", "declassify")
+CURATION_CROP_WORDS = ("cropped", "retouched", "extracted", "colorized", "reverse")
+
+
+def white_ink_fraction(image, size=200):
+    """Fraction of near-white pixels and dark pixels.
+
+    A photographed scene is mid-tone; a scanned page is mostly near-white with
+    dark ink. Works with numpy when present and falls back to pure Pillow.
+    """
+    try:
+        im = image.convert("RGB")
+        im.thumbnail((size, size))
+        try:
+            import numpy as np
+            a = np.asarray(im, dtype="float32")
+            mx = a.max(axis=2); mn = a.min(axis=2)
+            white = float(((mn > 232) & ((mx - mn) < 22)).mean())
+            lum = a.mean(axis=2)
+            ink = float((lum < 95).mean())
+            return round(white, 3), round(ink, 3)
+        except Exception:
+            px = list(im.getdata())
+            n = max(1, len(px))
+            white = sum(1 for (r, g, b) in px if min(r, g, b) > 232 and max(r, g, b) - min(r, g, b) < 22) / n
+            ink = sum(1 for (r, g, b) in px if (r + g + b) / 3 < 95) / n
+            return round(white, 3), round(ink, 3)
+    except Exception:
+        return 0.0, 0.0
+
+
+def curate_candidate(title, width, height, sharp, white, ink, event_year=None):
+    """Decide whether a derivative belongs in a gallery.
+
+    Returns {'state': 'pick'|'rejected', 'score': float, 'reasons': [...]}.
+    Reasons are kept so a rejection is explainable and reversible.
+    """
+    reasons = []
+    t = str(title or "")
+    tl = t.lower()
+    edge = min(int(width or 0), int(height or 0))
+    mp = (int(width or 0) * int(height or 0)) / 1e6
+    aspect = (float(width) / float(height)) if height else 0.0
+
+    if CURATION_DOC_RE.search(tl) or any(w in tl for w in CURATION_DOC_WORDS):
+        reasons.append("document")
+    if white >= 0.45:
+        reasons.append("page_like:%.2f" % white)
+    if edge < 550 or mp < 0.30:
+        reasons.append("small:%dx%d" % (int(width or 0), int(height or 0)))
+    if aspect and (aspect > 2.6 or aspect < 0.38):
+        reasons.append("bad_frame:%.2f" % aspect)
+    if (sharp or 0) < 150:
+        reasons.append("soft:%.0f" % (sharp or 0))
+    if any(w in tl for w in CURATION_MODERN_WORDS):
+        reasons.append("modern_context")
+    if event_year:
+        cutoff = max(int(event_year) + 25, 1985)
+        years = [int(y) for y in _re.findall(r"\b(1[89]\d\d|20[0-4]\d)\b", t) if int(y) >= cutoff]
+        if years:
+            reasons.append("modern_year:%d" % max(years))
+
+    score = float(sharp or 0) * (min(max(edge, 1), 1280) / 640.0)
+    if any(w in tl for w in CURATION_CROP_WORDS):
+        score *= 0.6
+
+    return {"state": "rejected" if reasons else "pick", "score": round(score, 1), "reasons": reasons}
+
+
+def norm_title(title):
+    """Loose title key so '(cropped)', 'retouched', 'Edit', 'Extracted' variants collapse."""
+    s = str(title or "").lower()
+    s = _re.sub(r"\.(jpe?g|png|gif|tiff?|webp|pdf|djvu)$", "", s)
+    s = _re.sub(r"\([^)]*\)", " ", s)
+    for w in ("retouched", "extracted", "edit", "cropped", "colorized", "reverse", "copy of"):
+        s = s.replace(w, " ")
+    s = _re.sub(r"[^a-z0-9]+", " ", s)
+    return _re.sub(r"\s+", " ", s).strip()
+
+
+def hamming_hex(a, b):
+    try:
+        return bin(int(a, 16) ^ int(b, 16)).count("1")
+    except (TypeError, ValueError):
+        return 64

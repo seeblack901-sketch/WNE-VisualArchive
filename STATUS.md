@@ -23,7 +23,7 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 | Item | Class |
 |---|---|
 | 67 events × 6 segments | BUILT AND TESTED |
-| 19 galleries, 272 photographs (curated picks + QC-passed crawled derivatives + Commons harvest) — JFK 80, USS Liberty 15, MLK 24, Watergate 17, RFK 14 | BUILT AND TESTED |
+| 17 galleries · 140 curated photographs — JFK 25, MLK 16, Meyer Lansky 14, Watergate 13, GWOT 11, RFK 10, USS Liberty 7 | BUILT AND TESTED |
 | JFK gallery: 24 photographs | BUILT AND TESTED |
 | Case records (31) with status vocabulary | BUILT AND TESTED |
 | Nexus map (230 events / 93 nodes / 47 edges / 9 claims / 197 tracker rows) | BUILT AND TESTED |
@@ -44,7 +44,9 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 | LOC Prints & Photographs + LOC /photos/ fallback | BUILT AND TESTED | locpictures ≥ 2-6 results; loc fallback when /photos/ 500s |
 | Flickr public feed | BUILT AND TESTED | 8 tag-based items (small preview, rights unknown) |
 | Smithsonian Open Access | BUILT AND TESTED | DEMO_KEY works; media coverage sparse for these events |
-| Commons category harvest job | BUILT AND TESTED | 18 categories harvested → 139 QC-passed Commons derivatives → gallery 133 → 272 photos across 19 events (JFK 80) |
+| Commons category harvest job | BUILT AND TESTED | 18 categories harvested; harvest now runs the curation gate; after curation: 140 photographs across 17 events (JFK 25) |
+| Gallery curation (`build/curate_gallery.py`, `media_pipeline.curate_candidate`) | BUILT AND TESTED | 275 rows re-measured (sharpness fixed — numpy was missing in image): 107 picked / 168 rejected (documents, page-like, small, bad frame, soft, modern, duplicates, manual) |
+| Gallery framing (object-fit: contain on dark matte + curated-only `_gallery_load`) | BUILT AND TESTED | browser screenshot: Israel 1948 4 real photos, JFK 25 |
 | `media_pipeline._fetch` Retry-After cap | BUILT AND TESTED | found when a harvest job hung on a 429 header; capped at 15 s |
 | Registry | BUILT AND TESTED | 68 sources (added openverse, flickr-feed; loc-pictures marked live/api) |
 
