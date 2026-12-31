@@ -12,7 +12,7 @@ Base: `http://127.0.0.1:18904` (loopback). OpenAPI: `/docs`. All read routes are
 - `GET /api/atlas` · `GET /api/featured` · `GET /api/featured/{id}` · `GET /api/dossiers/{id}`
 - `GET /api/incidents` · `GET /api/archive-map` · `GET /api/sources` · `GET /api/link-registry` · `GET /api/providers/health`
 - `GET /api/discover` · `POST /api/discover/save` · `GET /api/discover/providers`
-- `GET /api/search` · `GET /api/wayback/recover`
+- `GET /api/search` (events, assets, candidates, text, plus gallery, cases, videos, nexus) · `GET /api/wayback/recover`
 - `GET /api/events/{id}/collections` · `POST /api/collections/assign` · `GET /api/events/{id}/collections/{cid}/records`
 - `POST /api/collections/scout` (+ `/save`, `/multi`, `/smart`)
 - `GET /api/events/{id}/triage` · `POST /api/events/triage/assign`

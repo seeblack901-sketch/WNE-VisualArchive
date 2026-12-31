@@ -496,7 +496,12 @@ def home():
 
 @app.get('/api/archive-map')
 def archive_map():
-    data=json.loads((ROOT/'data'/'archive_map.json').read_text(encoding='utf-8'))
+    # In Docker /app/data is a volume (no archive_map.json); the image ships a copy at /app/archive_map.json.
+    for _p in (ROOT/'data'/'archive_map.json', ROOT/'archive_map.json'):
+        if _p.is_file():
+            data=json.loads(_p.read_text(encoding='utf-8')); break
+    else:
+        raise HTTPException(404, 'archive map data is not available')
     # Never return secrets; only expose whether expected environment variables are present.
     for k in data['api_keys']:
         k['configured']=bool(os.environ.get(k['env']))
@@ -660,7 +665,7 @@ def unified_search(q:str='',limit:int=20):
     if len(q)<2:
         return {'query':q,'events':[],'assets':[],'candidates':[],'hint':'Type at least 2 characters. Try "JFK", "Liberty", "Malcolm".'}
     like=f'%{q}%'
-    out={'query':q,'events':[],'assets':[],'candidates':[],'text':[]}
+    out={'query':q,'events':[],'assets':[],'candidates':[],'text':[],'cases':[],'nexus':[],'videos':[],'gallery':[]}
     with connect() as c:
         out['events']=[dict(r) for r in c.execute('SELECT id,name,year,category FROM events WHERE id LIKE ? OR name LIKE ? OR category LIKE ? LIMIT ?', (like,like,like,min(limit,50)))]
         out['assets']=[dict(r) for r in c.execute("SELECT id,event_id,filename,media_type,source_name FROM assets WHERE (filename LIKE ? OR description LIKE ? OR creator LIKE ? OR source_name LIKE ?) AND (source_name NOT LIKE '%Test only%') LIMIT ?", (like,like,like,like,min(limit,50)))]
@@ -672,6 +677,29 @@ def unified_search(q:str='',limit:int=20):
                 out['text'].append({'id':r['id'],'kind':'quote','title':(r['speaker'] or 'Quote')+': '+(r['text'] or '')[:80],'event_id':r['event_id']})
         except Exception:
             pass
+        try:
+            out['cases']=[dict(r) for r in c.execute('SELECT id,event_id,name,years,status FROM case_records WHERE name LIKE ? OR years LIKE ? OR actors LIKE ? OR what_happened LIKE ? LIMIT ?', (like,like,like,like,8))]
+            out['nexus']=[dict(r) for r in c.execute('SELECT id,name,year,region FROM nexus_events WHERE name LIKE ? LIMIT ?', (like,8))]
+            out['videos']=[dict(r) for r in c.execute('SELECT id,title,event_id FROM videos WHERE title LIKE ? LIMIT ?', (like,5))]
+        except sqlite3.Error:
+            pass
+    try:
+        gl=_gallery_load(); gq=q.lower(); hits=[]
+        for ev, items in gl.items():
+            if not isinstance(items, list):
+                continue
+            meta=_gallery_meta(ev) or {'name': ev}
+            for it in items:
+                cap=(it.get('caption') or '')
+                if gq in cap.lower():
+                    hits.append({'event_id': ev, 'event_name': meta.get('name', ev), 'caption': cap, 'thumb': it.get('thumb'), 'full': it.get('full')})
+                    if len(hits) >= 8:
+                        break
+            if len(hits) >= 8:
+                break
+        out['gallery']=hits
+    except Exception:
+        out['gallery']=[]
     return out
 
 @app.post('/api/candidates')

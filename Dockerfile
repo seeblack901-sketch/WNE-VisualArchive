@@ -19,6 +19,7 @@ COPY static ./static
 COPY app-manifests ./app-manifests
 COPY qc_agent.py provenance_audit.py media_pipeline.py desk.py jobs.py processing.py video.py connectors.py ./
 COPY build ./build
+COPY data/archive_map.json ./archive_map.json
 
 RUN useradd --create-home --uid 10001 wne \
  && mkdir -p /app/data /app/data/originals /app/data/thumbs /app/data/display_variants \

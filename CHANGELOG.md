@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.9.0 — build 2026-12-31 (UI/UX pass)
+
+### Added
+- **Sources & Connectors page** (`nav('sources')` → `renderSources`): 9 live discovery adapters with
+  active badge, catalogue-link/key-required sources, WNE peer probe results, full 68-entry link
+  registry with live filter box.
+- **Health & Docs page** rewritten: current build summary, evidence discipline, live sources & job
+  counts (links to Sources), link/provider health, documentation list + OpenAPI link.
+- **Discovery quick chips** (Try: JFK Dallas 1963 · Kennedy assassination · Dealey Plaza · Lee
+  Harvey Oswald · USS Liberty · Malcolm X · MLK assassination · Watergate).
+- **Global search** now also returns Gallery photos, Case records, Video & Film titles and Nexus
+  leads (API `/api/search` extended with `gallery`, `cases`, `videos`, `nexus`); dropdown sections
+  link to the event/video/nexus pages.
+- `.event > small` block styling so source cards read cleanly.
+
+### Fixed
+- Discovery searches submitted while a previous fetch was in flight were silently dropped
+  (`discoveryBusy` guard) — now queued (`discoveryQueued`) and run when the current fetch finishes.
+- `GET /api/archive-map` returned 500 in Docker (`data/archive_map.json` lives outside the volume) —
+  the image now ships `archive_map.json` at `/app/archive_map.json` and the endpoint falls back to it.
+- Build failure root cause: C: reached 0 GB free again (Docker build layers + 107 GB VHDX, 82 GB
+  pagefile); builder cache pruned before rebuilds. Watch `Get-PSDrive C` before building.
+
+## 2.9.0 — build 2026-12-31 (source expansion: Commons, Openverse, LOC Pictures, Flickr, Smithsonian)
+
 ## 2.9.0 — build 2026-12-31 (source expansion: Commons, Openverse, LOC Pictures, Flickr, Smithsonian)
 
 ### Added

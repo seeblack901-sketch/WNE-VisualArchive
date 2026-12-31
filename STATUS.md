@@ -82,6 +82,7 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 |---|---|
 | Workspace nav (Explore / Collections / Evidence / Studio / Geography / System), light/dark, gallery, present mode, Nexus, Image Desk, Video & Film | BUILT AND TESTED — screenshots inspected |
 | Fixed: async discovery fetch overwrote the page after navigating away | BUILT AND TESTED — guarded by `state.page==='discover'`; verified in browser |
+| Sources & Connectors page (live adapters + peers + 68-entry registry w/ filter), Health & Docs rewrite, discovery quick chips, queued-search fix, richer global search (gallery/cases/videos/nexus), Archive Map 500 fix | BUILT AND TESTED — browser-verified |
 | Onboarding, typography system, mobile audit | PARTIALLY IMPLEMENTED |
 
 ## Completed this cycle — files / change / why / test / result / limits
