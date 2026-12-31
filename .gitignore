@@ -17,3 +17,9 @@ ops/watchdog.pid
 nexus_seed.json.bak
 ops/crawl*.log
 ops/crawl*.err
+
+data/archive.sqlite3
+data/archive.sqlite3.pre_pathfix
+data/display_variants/
+backups/
+

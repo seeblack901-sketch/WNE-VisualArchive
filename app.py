@@ -56,6 +56,12 @@ MEDIA_CACHE = DATA / 'derivatives'
 MEDIA_CACHE.mkdir(parents=True, exist_ok=True)
 app.mount('/deriv', StaticFiles(directory=MEDIA_CACHE), name='deriv')
 app.mount('/static', StaticFiles(directory=ROOT/'static'), name='static')
+# Image Desk output (derivatives only; originals are never written)
+import desk as deskmod
+DESK_OUT = DATA / 'display_variants'
+DESK_OUT.mkdir(parents=True, exist_ok=True)
+app.mount('/desk', StaticFiles(directory=DESK_OUT), name='desk')
+
 EVENTS = [
 ('jfk','JFK / Dealey Plaza',1963,'Assassination'),('uss-liberty','USS Liberty',1967,'Military'),
 ('john-gunther-dean','John Gunther Dean assassination attempt',1980,'Intelligence'),
@@ -3244,3 +3250,199 @@ JFK_RESEARCH_SOURCES = [
 def jfk_source_guide():
     return {'sources':[{'name':n,'url':u,'focus':f,'access':access,'live_adapter':n in ('Library of Congress','Wikimedia Commons — Dealey Plaza')} for n,u,f,access in JFK_RESEARCH_SOURCES],
             'notice':'Catalog links only unless an existing adapter is explicitly marked. Rights must be checked per image.'}
+
+
+# ---- Image Desk (Phase 3) ----------------------------------------------------
+# Every operation reads a source image and writes a NEW derivative into
+# data/display_variants. The source file is hashed before and after each run and
+# is never written to. Recipes are stored so a derivative can be reproduced.
+DESK_SOURCE_ROOTS = ('static/gallery/', 'data/derivatives/')
+deskmod.ensure_schema(DB)
+
+def _desk_source_path(source):
+    rel = (source or '').replace('\\', '/').lstrip('/')
+    if '..' in rel.split('/') or not any(rel.startswith(p) for p in DESK_SOURCE_ROOTS):
+        raise HTTPException(400, 'Source must be a gallery or cached derivative image')
+    p = (ROOT / rel).resolve()
+    try:
+        p.relative_to(ROOT.resolve())
+    except ValueError:
+        raise HTTPException(400, 'Invalid path')
+    if not p.is_file():
+        raise HTTPException(404, 'Source image not found')
+    if p.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
+        raise HTTPException(400, 'Unsupported source file type')
+    return p, rel
+
+def _desk_source_url(rel):
+    rel = rel.replace('\\', '/')
+    if rel.startswith('static/'):
+        return '/' + rel
+    if rel.startswith('data/derivatives/'):
+        return '/deriv/' + rel[len('data/derivatives/'):]
+    return '/' + rel
+
+_DESK_SOURCE_CACHE = {}
+
+def _desk_sources(q='', event='', limit=300):
+    out = []
+    seen = set()
+    lp = ROOT / 'static' / 'gallery' / 'local_picks.json'
+    try:
+        picks = json.loads(lp.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError):
+        picks = {}
+    for ev, items in (picks or {}).items():
+        if event and ev != event:
+            continue
+        for it in items or []:
+            full = (it.get('full') or it.get('thumb') or '').lstrip('/')
+            if not full:
+                continue
+            if full in seen:
+                continue
+            seen.add(full)
+            title = it.get('caption') or 'Untitled'
+            if q and q.lower() not in (title + ' ' + ev).lower():
+                continue
+            out.append({'id': hashlib.sha1(full.encode()).hexdigest()[:16], 'source': full,
+                        'source_url': '/' + full, 'title': title, 'event': ev,
+                        'width': it.get('width'), 'height': it.get('height'),
+                        'kind': 'gallery', 'rights': it.get('rights') or 'unknown'})
+    try:
+        with connect() as con:
+            con.row_factory = sqlite3.Row
+            rows = con.execute("""SELECT id, collection, title, width, height, rights, qc_state
+                                  FROM media_derivatives
+                                  WHERE status='ready' AND media_type='image'
+                                    AND qc_state IN ('pass','warn') AND collection IS NOT NULL
+                                  ORDER BY sharpness DESC LIMIT 500""").fetchall()
+            ids = [r['id'] for r in rows]
+            files = {}
+            if ids:
+                for f in con.execute("SELECT derivative_id, width, path FROM media_derivative_files WHERE derivative_id IN (%s)"
+                                     % ','.join('?' * len(ids)), ids).fetchall():
+                    files.setdefault(f['derivative_id'], []).append((f['width'] or 0, f['path'] or ''))
+    except sqlite3.Error:
+        rows, files = [], {}
+    for r in rows:
+        ev = (r['collection'] or '').split('/')[0]
+        if event and ev != event:
+            continue
+        title = r['title'] or 'Untitled'
+        if q and q.lower() not in (title + ' ' + ev).lower():
+            continue
+        opts = files.get(r['id']) or []
+        if not opts:
+            continue
+        w, pth = sorted(opts)[-1] if False else sorted(opts, key=lambda x: abs(x[0] - 960))[0]
+        pth = (pth or '').replace('\\', '/')
+        if pth.startswith('data/derivatives/'):
+            src = pth
+        else:
+            src = 'data/derivatives/%s/%d.webp' % (r['id'], w)
+        if src in seen or not (ROOT / src).is_file():
+            continue
+        seen.add(src)
+        out.append({'id': hashlib.sha1(src.encode()).hexdigest()[:16], 'source': src,
+                    'source_url': _desk_source_url(src), 'title': title, 'event': ev,
+                    'width': r['width'], 'height': r['height'], 'kind': 'derivative',
+                    'rights': r['rights'] or 'unknown'})
+    return out[:max(1, min(limit, 600))]
+
+@app.get('/api/desk/catalog')
+def desk_catalog():
+    return {'ops': deskmod.OPS, 'presets': deskmod.PRESETS, 'categories': deskmod.CATEGORIES,
+            'notice': deskmod.TREATMENT_NOTICE,
+            'note': 'Every operation writes a new derivative. The source image is never modified.'}
+
+@app.get('/api/desk/sources')
+def desk_sources(q:str='', event:str='', limit:int=300):
+    items = _desk_sources(q, event, limit)
+    return {'sources': items, 'count': len(items)}
+
+class DeskDerive(BaseModel):
+    source: str
+    recipe: dict = {}
+    label: str = ''
+    category: str = 'evidence'
+    treatment: str = 'custom'
+    rights: str = 'unknown'
+    note: str = ''
+
+@app.post('/api/desk/derive')
+def desk_derive(req:DeskDerive):
+    p, rel = _desk_source_path(req.source)
+    if req.category not in deskmod.CATEGORIES:
+        raise HTTPException(400, 'Unknown category')
+    recipe = {k: v for k, v in (req.recipe or {}).items() if k in {o['key'] for o in deskmod.OPS} | {'crop', 'flip'}}
+    res = deskmod.derive(p, recipe, DESK_OUT, treatment=req.treatment or 'custom', label=req.label)
+    if not res.get('source_unchanged'):
+        raise HTTPException(500, 'Source file changed during processing')
+    did = uuid.uuid4().hex
+    label = (req.label or '').strip() or ('%s - %s' % (req.treatment or 'custom', deskmod.TREATMENT_NOTICE))
+    with connect() as con:
+        con.execute("""INSERT INTO image_desk(id,source_kind,source_id,source_path,source_sha256,
+                        treatment,recipe,label,category,rights,authenticity_lane,output_path,output_sha256,
+                        width,height,source_unchanged,note,created_at)
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (did, 'gallery' if rel.startswith('static/gallery/') else 'derivative',
+                     os.path.basename(rel), rel, res['source_sha256_before'], res['treatment'],
+                     res['recipe'], label[:300], req.category, req.rights or 'unknown', 'recreation',
+                     res['output_path'], res['output_sha256'], res['width'], res['height'], 1,
+                     (req.note or '')[:500], now()))
+    return {'id': did, 'url': '/desk/' + res['output_path'], 'width': res['width'], 'height': res['height'],
+            'label': label, 'recipe': json.loads(res['recipe']), 'source_unchanged': True,
+            'source_sha256': res['source_sha256_before'], 'output_sha256': res['output_sha256'],
+            'notice': deskmod.TREATMENT_NOTICE}
+
+@app.get('/api/desk/derivatives')
+def desk_derivatives(source:str='', limit:int=100):
+    limit = max(1, min(limit, 300))
+    with connect() as con:
+        con.row_factory = sqlite3.Row
+        if source:
+            rows = con.execute('SELECT * FROM image_desk WHERE source_path=? ORDER BY created_at DESC LIMIT ?',
+                               (source, limit)).fetchall()
+        else:
+            rows = con.execute('SELECT * FROM image_desk ORDER BY created_at DESC LIMIT ?', (limit,)).fetchall()
+    items = []
+    for r in rows:
+        d = dict(r)
+        d['url'] = '/desk/' + (d.get('output_path') or '')
+        d['source_url'] = _desk_source_url(d.get('source_path') or '')
+        try:
+            d['recipe'] = json.loads(d.get('recipe') or '{}')
+        except Exception:
+            d['recipe'] = {}
+        items.append(d)
+    return {'derivatives': items, 'count': len(items)}
+
+@app.get('/api/desk/derivative/{did}')
+def desk_derivative(did:str):
+    with connect() as con:
+        con.row_factory = sqlite3.Row
+        r = con.execute('SELECT * FROM image_desk WHERE id=?', (did,)).fetchone()
+    if not r:
+        raise HTTPException(404, 'Derivative not found')
+    d = dict(r)
+    d['url'] = '/desk/' + (d.get('output_path') or '')
+    d['source_url'] = _desk_source_url(d.get('source_path') or '')
+    try:
+        d['recipe'] = json.loads(d.get('recipe') or '{}')
+    except Exception:
+        d['recipe'] = {}
+    return d
+
+@app.delete('/api/desk/derivative/{did}')
+def desk_derivative_delete(did:str):
+    with connect() as con:
+        r = con.execute('SELECT output_path FROM image_desk WHERE id=?', (did,)).fetchone()
+        if not r:
+            raise HTTPException(404, 'Derivative not found')
+        con.execute('DELETE FROM image_desk WHERE id=?', (did,))
+    try:
+        (DESK_OUT / (r['output_path'] or '')).unlink()
+    except OSError:
+        pass
+    return {'deleted': True, 'id': did, 'note': 'Only the derivative was removed; the source is untouched.'}

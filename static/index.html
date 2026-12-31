@@ -184,6 +184,32 @@ header small{color:var(--muted);font-size:.75rem}
 .gal-h3{font-size:1.15rem;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
 
 .nexus-list{display:flex;flex-direction:column;gap:6px}
+
+.desk-shell{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.desk-sources{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px;max-height:calc(100vh - 150px);overflow-y:auto}
+.desk-src-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.desk-src{cursor:pointer;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.desk-src img{width:100%;height:64px;object-fit:cover;display:block}
+.desk-src.active{outline:2px solid var(--accent)}
+.desk-src-cap{font-size:.62rem;color:var(--muted);padding:3px 4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desk-main{min-width:0}
+.desk-editor{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.desk-preview{background:#0b0b0b;border-radius:var(--radius);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:240px}
+.desk-preview img{max-width:100%;max-height:62vh;display:block}
+.desk-controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;position:sticky;top:80px;max-height:calc(100vh - 110px);overflow-y:auto}
+.desk-group-title{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:10px 0 5px;font-weight:700}
+.desk-op{display:grid;grid-template-columns:86px 1fr 36px;gap:6px;align-items:center;margin:4px 0;font-size:.74rem;color:var(--text2)}
+.desk-op input[type=range]{width:100%;margin:0}
+.desk-op span{font-family:var(--font-mono);font-size:.68rem;color:var(--muted);text-align:right}
+.desk-label{width:100%;margin-bottom:4px}
+.desk-presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.desk-preset{padding:4px 8px;font-size:.68rem;border-radius:14px}
+.desk-preset.active{background:var(--accent);color:#1a1a2e;border-color:var(--accent)}
+.desk-status{font-size:.74rem;color:var(--muted);margin-top:8px;min-height:1.1em}
+.desk-caption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin:6px 0}
+.desk-saved{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.desk-saved img{width:88px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+@media(max-width:900px){.desk-shell{grid-template-columns:1fr}.desk-editor{grid-template-columns:1fr}.desk-controls{position:static;max-height:none}}
 .nexus-row{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
 .nexus-row:hover{border-color:var(--border2)}
 .nexus-year{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);min-width:44px;flex-shrink:0;padding-top:2px}
@@ -206,22 +232,25 @@ header small{color:var(--muted);font-size:.75rem}
 </style></head><body><header><div><h1>◈ Visual Archive <span>/ EVIDENCE</span></h1><small>Who Needs Enemies · Evidence Archive</small></div><div class="global-search"><input id="globalSearch" placeholder="Search events, assets, leads… (e.g. JFK)"><div id="globalResults" class="global-results" style="display:none;position:absolute;top:60px;z-index:100"></div></div><button id="themeToggle" title="Toggle light / dark theme" style="white-space:nowrap">☾ Dark</button><span class="muted" id="serverVersion">LOCAL-FIRST · <a href="/api/system/status" target="_blank" rel="noopener">server</a></span></header><div class="shell"><aside>
 <div class="group-label">Explore</div>
 <button class="active" data-page="discover">&#9670; Discovery</button>
+<button data-page="gallery">&#9672; Archive Gallery</button>
 <button data-page="atlas">&#9671; Atlas</button>
-<button data-page="nexus">&#9670; Nexus</button>
-<button data-page="gallery">&#9672; Gallery</button>
-<button data-page="map">&#9673; Archive Map</button>
-<div class="group-label">Evidence</div>
+<button data-page="nexus">&#9673; Nexus</button>
+<div class="group-label">Collections</div>
 <button data-page="collections">&#9674; Event Workspace</button>
 <button data-page="events">&#9675; All Events</button>
+<div class="group-label">Evidence</div>
 <button data-page="authenticity">&#9676; Authenticity</button>
-<button data-page="spatial">&#9677; Spatial</button>
-<div class="group-label">Ingest</div>
-<button data-page="ingest">&#9678; Import Media</button>
-<button data-page="queue">&#9679; Queue</button>
-<button data-page="local">&#9680; Local Index</button>
+<button data-page="queue">&#9677; Review Queue</button>
+<button data-page="map">&#9678; Archive Map</button>
+<button data-page="sources">&#9679; Sources</button>
+<div class="group-label">Studio</div>
+<button data-page="desk">&#9680; Image Desk</button>
+<button data-page="ingest">&#9681; Import Media</button>
+<button data-page="local">&#9682; Local Index</button>
+<div class="group-label">Geography</div>
+<button data-page="spatial">&#9683; Spatial / VR</button>
 <div class="group-label">System</div>
-<button data-page="sources">&#9681; Sources</button>
-<button data-page="about">&#9682; Health &amp; Docs</button>
+<button data-page="about">&#9684; Health &amp; Docs</button>
 </aside><main class="main"><div id="content"></div></main></div><section id="detail" class="detail hidden"></section><script>
 const api=async(path,opts)=>{const r=await fetch('/api'+path,opts);if(!r.ok)throw Error(await r.text());return r.json()},esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), state={page:'discover',event:'',media:'',rights:'',q:''};let events=[],sources=[],assets=[],stats={};
 async function refresh(){[events,sources,stats]=await Promise.all([api('/events'),api('/sources'),api('/stats')]);try{const hh=await (await fetch('/health')).json();const sv=document.getElementById('serverVersion');if(sv)sv.innerHTML='LOCAL-FIRST · v'+esc(hh.version)+' · <a href="/api/system/status" target="_blank" rel="noopener">server</a>'}catch(e){}await loadAssets()}
@@ -235,7 +264,7 @@ document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>nav(b.dataset
 function syncThemeLabel(){try{const t=document.documentElement.dataset.theme||'light';const b=document.getElementById('themeToggle');if(b)b.textContent=t==='light'?'\u263e Dark':'\u2600 Light'}catch(e){}}
 try{syncThemeLabel();const tb=document.getElementById('themeToggle');if(tb)tb.onclick=()=>{try{const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=cur;try{localStorage.setItem('wne-theme',cur)}catch(e){}syncThemeLabel()}catch(e){}}}catch(e){}
 function render(){const c=document.getElementById('content');if(state.page==='collections'){renderEventCollections(c);return}if(state.page==='authenticity'){renderAuthenticity(c);return}if(state.page==='spatial'){renderSpatial(c);return}if(state.page==='discover'){renderDiscovery(c);return}
- if(state.page==='nexus'){renderNexus(c);return}if(state.page==='gallery'){renderGallery(c);return}
+ if(state.page==='nexus'){renderNexus(c);return}if(state.page==='desk'){renderDesk(c);return}if(state.page==='gallery'){renderGallery(c);return}
 else if(state.page==='events'){c.innerHTML=`<div class="eyebrow">EVIDENCE / BROWSE</div><h2>All Events</h2><p class="muted">${events.length} investigations. Click an event to open its gallery. Asset counts show reviewed imports only — discovery leads live under Discovery.</p><div class="eventlist">${events.map(e=>`<div class="event" onclick="openEvent('${e.id}')"><b>${esc(e.name)}</b><small>${e.year} · ${esc(e.category)}</small><div style="margin-top:9px"><span class="badge badge-scaffold">${e.asset_count} local assets</span></div></div>`).join('')}</div>`}
 else if(state.page==='map'){renderArchiveMap(c)}else if(state.page==='queue'){renderQueue(c)}
 else if(state.page==='local'){renderLocal(c)}
@@ -779,6 +808,165 @@ async function nexusTrackerTab(){
     </div>`;
   }).join('');
   body.innerHTML = `<p class="muted">${d.count} events tracked. A zero means no primary, official or declassified record has been located yet — that is the work queue.</p><div class="nexus-list">${rows}</div>`;
+}
+
+// WNE Image Desk — Studio workspace.
+// Every change is a new derivative; the source image is never modified.
+let deskCat = null, deskSrc = null, deskRecipe = {}, deskPreset = 'documentary-neutral',
+    deskLabel = '', deskCatSel = 'b-roll', deskTimer = null, deskBusy = false, deskLast = null;
+
+async function renderDesk(c) {
+  if (!deskCat) {
+    try { deskCat = await api('/desk/catalog'); } catch (e) { deskCat = { ops: [], presets: {}, categories: [], notice: '' }; }
+  }
+  c.innerHTML = `<div class="gal-hero">
+      <div class="gal-hero-text">
+        <div class="eyebrow">STUDIO / IMAGE DESK</div>
+        <h1 class="gal-title">Image Desk</h1>
+        <p class="gal-sub">Create treatments from a source image. The original is never modified — every change is written as a new, labelled derivative.</p>
+      </div>
+      <div class="gal-actions"><span class="badge badge-verified">ORIGINAL PRESERVED</span></div>
+    </div>
+    <div class="desk-shell">
+      <aside class="desk-sources" id="deskSources"><div class="notice">Loading sources…</div></aside>
+      <section class="desk-main" id="deskMain">
+        <div class="empty"><h3>Choose a source image</h3><p>Pick a photograph on the left to open it in the Image Desk.</p></div>
+      </section>
+    </div>`;
+  await deskLoadSources();
+}
+
+async function deskLoadSources() {
+  const el = document.getElementById('deskSources');
+  if (!el) return;
+  try {
+    const d = await api('/desk/sources?limit=120');
+    const items = d.sources || [];
+    el.innerHTML = `<div class="gal-index-title">Source images (${items.length})</div>
+      <div class="desk-src-grid">${items.map((s, i) => `
+        <div class="desk-src ${deskSrc && deskSrc.source === s.source ? 'active' : ''}" data-desk-src="${i}" title="${esc(s.title)}">
+          <img loading="lazy" decoding="async" src="${esc(s.source_url)}" alt="${esc(s.title)}">
+          <div class="desk-src-cap">${esc(s.title).slice(0, 40)}</div>
+        </div>`).join('')}</div>`;
+    el.querySelectorAll('[data-desk-src]').forEach(n => n.onclick = () => deskOpenSource(items[Number(n.dataset.deskSrc)]));
+  } catch (e) {
+    el.innerHTML = '<div class="notice">Could not load sources: ' + esc(e.message) + '</div>';
+  }
+}
+
+function deskOpenSource(src) {
+  deskSrc = src;
+  deskRecipe = {};
+  deskPreset = 'documentary-neutral';
+  deskLabel = '';
+  deskLast = null;
+  deskRecipe = Object.assign({}, (deskCat.presets[deskPreset] || {}).recipe || {});
+  deskBuildEditor();
+  deskQueue();
+}
+
+function deskBuildEditor() {
+  const main = document.getElementById('deskMain');
+  if (!main || !deskSrc) return;
+  const cat = deskCat;
+  const groups = {};
+  (cat.ops || []).forEach(o => { (groups[o.group] = groups[o.group] || []).push(o); });
+  const presetBtns = Object.entries(cat.presets || {}).map(([k, v]) =>
+    `<button class="desk-preset ${deskPreset === k ? 'active' : ''}" data-desk-preset="${esc(k)}">${esc(v.label || k)}</button>`).join('');
+
+  const opsHtml = Object.entries(groups).map(([g, ops]) => `
+    <div class="desk-group-title">${esc(g)}</div>
+    ${ops.map(o => `
+      <div class="desk-op">
+        <label>${esc(o.label)}</label>
+        <input type="range" data-desk-op="${esc(o.key)}" min="${o.min}" max="${o.max}" step="${o.step}"
+               value="${deskRecipe[o.key] !== undefined ? deskRecipe[o.key] : o.default}">
+        <span data-desk-val="${esc(o.key)}">${deskRecipe[o.key] !== undefined ? deskRecipe[o.key] : o.default}</span>
+      </div>`).join('')}`).join('');
+
+  main.innerHTML = `
+    <div class="desk-editor">
+      <div>
+        <div class="desk-caption">
+          <span><b>${esc(deskSrc.title)}</b> · ${esc(deskSrc.event || '')}</span>
+          <span><a href="${esc(deskSrc.source_url)}" target="_blank" rel="noopener">Open original ↗</a></span>
+        </div>
+        <div class="desk-preview"><img id="deskPreview" src="${esc(deskSrc.source_url)}" alt="preview"></div>
+        <div class="desk-caption"><span id="deskNotice">${esc(cat.notice || 'Modern derivative treatment - not the original archival image')}</span><span id="deskDims"></span></div>
+        <div id="deskSaved" class="desk-saved"></div>
+      </div>
+      <div class="desk-controls">
+        <div class="desk-group-title">Presets</div>
+        <div class="desk-presets">${presetBtns}</div>
+        <div class="desk-group-title">Label</div>
+        <input id="deskLabel" class="desk-label" placeholder="Label for this derivative" value="${esc(deskLabel)}">
+        <div class="desk-group-title">Category</div>
+        <select id="deskCatSel">${(cat.categories || []).map(x => `<option value="${esc(x)}" ${deskCatSel === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+        ${opsHtml}
+        <div id="deskStatus" class="desk-status"></div>
+      </div>
+    </div>`;
+
+  document.querySelectorAll('[data-desk-preset]').forEach(b => b.onclick = () => {
+    deskPreset = b.dataset.deskPreset;
+    deskRecipe = Object.assign({}, (deskCat.presets[deskPreset] || {}).recipe || {});
+    deskBuildEditor();
+    deskQueue();
+  });
+  document.querySelectorAll('[data-desk-op]').forEach(inp => inp.oninput = () => {
+    const k = inp.dataset.deskOp;
+    deskRecipe[k] = Number(inp.value);
+    const v = document.querySelector(`[data-desk-val="${k}"]`);
+    if (v) v.textContent = inp.value;
+    deskPreset = 'custom';
+    document.querySelectorAll('[data-desk-preset]').forEach(b => b.classList.toggle('active', b.dataset.deskPreset === 'custom'));
+    deskQueue();
+  });
+  document.getElementById('deskLabel').oninput = e => { deskLabel = e.target.value; };
+  document.getElementById('deskCatSel').onchange = e => { deskCatSel = e.target.value; };
+}
+
+function deskQueue() {
+  clearTimeout(deskTimer);
+  deskTimer = setTimeout(deskApply, 350);
+}
+
+async function deskApply() {
+  if (!deskSrc || deskBusy) return;
+  deskBusy = true;
+  const status = document.getElementById('deskStatus');
+  if (status) status.textContent = 'Rendering derivative…';
+  try {
+    const preset = deskCat.presets[deskPreset] || {};
+    const label = (deskLabel || '').trim() || ((preset.label || deskPreset) + ' — derivative of source');
+    const r = await api('/desk/derive', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source: deskSrc.source, recipe: deskRecipe, label, category: deskCatSel,
+                             treatment: deskPreset, rights: deskSrc.rights || 'unknown' })
+    });
+    const img = document.getElementById('deskPreview');
+    if (img) img.src = r.url + '?t=' + Date.now();
+    const dims = document.getElementById('deskDims');
+    if (dims) dims.textContent = r.width + '×' + r.height + ' · derivative ' + r.id.slice(0, 8) + ' · source ' + (r.source_unchanged ? 'unchanged ✓' : 'CHANGED!');
+    if (status) status.textContent = 'Saved as derivative ' + r.id.slice(0, 8) + '. Original untouched.';
+    // remove the previous auto-preview derivative for this session so the desk doesn't accumulate
+    if (deskLast && deskLast !== r.id) { try { await api('/desk/derivative/' + deskLast, { method: 'DELETE' }); } catch (e) {} }
+    deskLast = r.id;
+    await deskLoadSaved();
+  } catch (e) {
+    if (status) status.textContent = 'Error: ' + e.message;
+  } finally {
+    deskBusy = false;
+  }
+}
+
+async function deskLoadSaved() {
+  const el = document.getElementById('deskSaved');
+  if (!el || !deskSrc) return;
+  try {
+    const d = await api('/desk/derivatives?source=' + encodeURIComponent(deskSrc.source) + '&limit=12');
+    el.innerHTML = (d.derivatives || []).map(x => `<div title="${esc(x.label)}"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.label)}"></a></div>`).join('');
+  } catch (e) { el.innerHTML = ''; }
 }
 
 </script>
