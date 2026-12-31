@@ -11,6 +11,8 @@ services:
     # for WAL, which a bind mount over 9p/gRPC cannot provide.
     volumes:
       - va-data:/app/data
+      # Read-only sample videos for the video pipeline (never modified).
+      - ./samples/videos:/sources:ro
     environment:
       - WNE_ARCHIVE_DATA=/app/data
     restart: unless-stopped

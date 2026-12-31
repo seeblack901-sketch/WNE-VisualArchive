@@ -3,17 +3,24 @@
 ## From other WNE services
 
 - **Mission Control** — register `visual-archive` (port 18904); monitor `/health`; approve/defer LAN.
-- **Social Media Hunter** — post public posts, media URLs, metadata and snapshots to
-  `POST /api/leads/inbound` (see `GET /api/leads/routing` and `aws` contract docs).
-- **Article Finder** — send article images and extracted text; share the `articles` schema.
-- **Story Engine** — read `/api/export/story-engine/{event_id}` and dossiers.
-- **Timeline Engine** — read `/api/export/timeline/{event_id}`.
-- **Relationship Nexus** — sync `nexus_nodes` and `nexus_edges` (currently imported from the workbook seed).
-- **Montage Hunter** — video keyframe/scene exchange (not built here yet).
+  (Not running at 2026-12-31 check → `/api/integration/peers` reports it unreachable.)
+- **Social Media Hunter / X Hunter / Montage Hunter** — post leads to `POST /api/leads/inbound`
+  (contract documented in `SOCIAL-MEDIA-INTEGRATION.md`). Currently no live peer.
+- **Article Finder** (reachable on 18889) — share article images and extracted text; the peer
+  currently advertises a read-only API (`GET /articles`, `/events`, `/capabilities`).
+- **Timeline Engine** (reachable on 18764) — consume `/api/export/timeline/{event_id}` or share
+  dated events; it exposes `/api/events` (62 events) read-only.
+- **Story Engine / Relationship Nexus / Montage Hunter / LIBA** — read exports
+  (`/api/export/story-engine/{id}`, `/api/dossiers/{id}`, Nexus tables) — no live peers found yet.
 
 ## From the operator
 
-- Storage: `M:` has ~0.4 GB free, `N:` (the old 12 TB drive with `N:\vis`) is not mounted;
-  the 2.99 GB media archive is not accessible. A drive for video/originals is needed.
-- Decide whether the Nexus's 230 events should be promoted to Atlas dossiers.
-- Approve LAN exposure if other engines should connect over the network.
+- **Storage**: `N:\vis` is not mounted (2.99 GB archive unavailable). `M:` is nearly full
+  (~0.3 GB free). `C:` fluctuates around 20-35 GB free after cleanup. A drive for originals/video is needed.
+- **Transcription**: runs on the host with faster-whisper (models cached). Decide whether to bake
+  a small model into the image or keep host-side.
+- **Video sources**: the 4 clips in `samples/videos/` came from local downloads; provenance of
+  each clip is not yet documented beyond its filename — add source URLs before treating them as archive items.
+- **Nexus promotion**: decide whether the 230 Nexus events should become Atlas dossiers.
+- **LAN exposure**: `lan_config.json` has `lan_mode: true` but LAN auth (`X-WNE-Key`) is not enforced; keep loopback-only until approved.
+- **Mission Control**: needs to be started for a live registration test.

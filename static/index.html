@@ -210,6 +210,19 @@ header small{color:var(--muted);font-size:.75rem}
 .desk-saved{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .desk-saved img{width:88px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
 @media(max-width:900px){.desk-shell{grid-template-columns:1fr}.desk-editor{grid-template-columns:1fr}.desk-controls{position:static;max-height:none}}
+.vid-search{display:flex;gap:8px;margin:14px 0 6px}
+.vid-q{flex:1;max-width:520px}
+.vid-results{margin:6px 0 10px}
+.vid-hit,.vid-seg{font-size:.78rem;color:var(--text2);padding:3px 0;line-height:1.35}
+.vid-ts{font-family:var(--font-mono);font-size:.7rem;color:var(--accent);margin-right:6px}
+.vid-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
+.vid-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.vid-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
+.vid-kf-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-top:6px}
+.vid-kf{flex:0 0 auto;width:120px;text-decoration:none}
+.vid-kf img{width:120px;height:68px;object-fit:cover;border-radius:4px;display:block;border:1px solid var(--border)}
+.vid-kf span{font-size:.6rem;color:var(--muted);font-family:var(--font-mono);display:block;margin-top:2px}
+.vid-tx{margin-top:6px;border-top:1px solid var(--border);padding-top:4px}
 .nexus-row{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
 .nexus-row:hover{border-color:var(--border2)}
 .nexus-year{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);min-width:44px;flex-shrink:0;padding-top:2px}
@@ -245,6 +258,7 @@ header small{color:var(--muted);font-size:.75rem}
 <button data-page="sources">&#9679; Sources</button>
 <div class="group-label">Studio</div>
 <button data-page="desk">&#9680; Image Desk</button>
+<button data-page="video">&#9685; Video &amp; Film</button>
 <button data-page="ingest">&#9681; Import Media</button>
 <button data-page="local">&#9682; Local Index</button>
 <div class="group-label">Geography</div>
@@ -264,7 +278,7 @@ document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>nav(b.dataset
 function syncThemeLabel(){try{const t=document.documentElement.dataset.theme||'light';const b=document.getElementById('themeToggle');if(b)b.textContent=t==='light'?'\u263e Dark':'\u2600 Light'}catch(e){}}
 try{syncThemeLabel();const tb=document.getElementById('themeToggle');if(tb)tb.onclick=()=>{try{const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=cur;try{localStorage.setItem('wne-theme',cur)}catch(e){}syncThemeLabel()}catch(e){}}}catch(e){}
 function render(){const c=document.getElementById('content');if(state.page==='collections'){renderEventCollections(c);return}if(state.page==='authenticity'){renderAuthenticity(c);return}if(state.page==='spatial'){renderSpatial(c);return}if(state.page==='discover'){renderDiscovery(c);return}
- if(state.page==='nexus'){renderNexus(c);return}if(state.page==='desk'){renderDesk(c);return}if(state.page==='gallery'){renderGallery(c);return}
+ if(state.page==='nexus'){renderNexus(c);return}if(state.page==='desk'){renderDesk(c);return}if(state.page==='video'){renderVideo(c);return}if(state.page==='gallery'){renderGallery(c);return}
 else if(state.page==='events'){c.innerHTML=`<div class="eyebrow">EVIDENCE / BROWSE</div><h2>All Events</h2><p class="muted">${events.length} investigations. Click an event to open its gallery. Asset counts show reviewed imports only — discovery leads live under Discovery.</p><div class="eventlist">${events.map(e=>`<div class="event" onclick="openEvent('${e.id}')"><b>${esc(e.name)}</b><small>${e.year} · ${esc(e.category)}</small><div style="margin-top:9px"><span class="badge badge-scaffold">${e.asset_count} local assets</span></div></div>`).join('')}</div>`}
 else if(state.page==='map'){renderArchiveMap(c)}else if(state.page==='queue'){renderQueue(c)}
 else if(state.page==='local'){renderLocal(c)}
@@ -306,7 +320,7 @@ function openEvent(id){state.event=id;state.page='gallery';document.querySelecto
 async function showAsset(id){const a=await api('/assets/'+id),d=document.getElementById('detail');d.classList.remove('hidden');d.classList.add('open');d.innerHTML=`<div class="top"><h2>Evidence Inspector</h2><button onclick="document.getElementById('detail').classList.remove('open')">✕ Close</button></div>${a.thumbnail?`<img class="preview" src="${a.thumbnail}">`:'<div class="notice">No generated preview for this file type</div>'}<h3>${esc(a.filename)}</h3><small>SHA-256: ${esc(a.sha256)}</small><p><span class="badge badge-unverified">${esc(a.media_type)}</span><span class="badge badge-unverified">${esc(a.authenticity_lane==='archive'?'VERIFIED ARCHIVE':a.authenticity_lane==='recreation'?'RECREATION — NOT EVIDENCE':'UNVERIFIED — REVIEW')}</span></p><div class="top"><a href="/api/assets/${id}/download">↓ Original file</a><a href="/api/assets/${id}/obsidian">↓ Obsidian note</a></div><p class="muted">Exact duplicate records: ${a.duplicates.length}. Original bytes preserved.</p><form id="metadataForm">${[['source_name','Source institution'],['source_url','Original archive URL'],['creator','Photographer / creator'],['captured_at','Capture date (ISO or approximation)'],['license','License / rights note'],['description','Description'],['latitude','Camera latitude'],['longitude','Camera longitude'],['bearing','Camera bearing (degrees)'],['notes','Research notes']].map(([k,l])=>`<div class="field"><label>${l}</label>${k==='description'||k==='notes'?`<textarea name="${k}">${esc(a[k]||'')}</textarea>`:`<input name="${k}" value="${esc(a[k]??'')}">`}</div>`).join('')}<div class="two"><div class="field"><label>Rights</label><select name="rights">${['unknown','public-domain','cc-by','cc-by-sa','permission','restricted'].map(v=>`<option ${a.rights===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>Verification</label><select name="verification">${['unreviewed','verified','disputed','reconstruction'].map(v=>`<option ${a.verification===v?'selected':''}>${v}</option>`).join('')}</select></div></div><button type="submit">Save metadata & audit</button><p id="saveResult"></p></form>`;document.getElementById('metadataForm').onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));for(const k of ['latitude','longitude','bearing'])obj[k]=obj[k]===''?null:Number(obj[k]);try{await api('/assets/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});document.getElementById('saveResult').textContent='Saved.';await refresh()}catch(err){document.getElementById('saveResult').textContent=err.message}}}
 
 let discoveryCollection="", discoveryResults=[], discoverySelected=new Set(), discoveryQuery='JFK Dallas 1963', discoveryProvider='smart', discoveryEvent='jfk', discoveryPage=0, discoveryBusy=false, discoveryMore=true, discoveryLoaded=false;
-async function fetchMoreDiscovery(reset=false){if(discoveryBusy||(!reset&&!discoveryMore))return;discoveryBusy=true;if(reset){discoveryPage=0;discoveryMore=true;discoveryResults=[];discoverySelected.clear()}const status=document.getElementById('discoveryStatus');if(status)status.textContent='Finding archival photographs…';const grid=document.getElementById('discoveryGrid');if(grid&&reset){grid.innerHTML='<div class="skeleton" style="height:230px"></div>'.repeat(6);}try{const next=discoveryPage+1;const r=await api('/discover?'+new URLSearchParams({q:discoveryQuery,provider:discoveryProvider,event_id:discoveryEvent,collection_id:discoveryCollection,limit:12,page:next}));window.catalogLinks=r.catalog_links||[];window.lastProviderStatus=r.provider_status||[];const known=new Set(discoveryResults.map(x=>x.id));let fresh=r.results.filter(x=>!known.has(x.id));discoveryResults.push(...fresh);discoveryResults.sort((a,b)=>(!!b.preview_url)-(!!a.preview_url));discoveryPage=next;discoveryMore=!!r.has_more&&next<100;discoveryLoaded=true;renderDiscovery(document.getElementById('content'));const msg=document.getElementById('discoveryStatus');if(document.getElementById('catalogLinkBar'))document.getElementById('catalogLinkBar').innerHTML=(window.catalogLinks||[]).map(x=>`<a style="color:#91caff;font-size:12px;padding:6px;border:1px solid #345674;border-radius:7px" target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.name)} ↗</a>`).join('');if(msg)msg.textContent=discoveryResults.length+' relevant catalog leads · '+(r.excluded_low_relevance||0)+' filtered this page · Sources: '+r.live_catalogs.join(', ')+' · '+(r.errors.length?'Some sources unavailable: '+r.errors.join(', '):'Scroll to discover more.');}catch(e){const msg=document.getElementById('discoveryStatus');if(msg)msg.textContent='Catalog connection failed: '+e.message+' — check internet access and retry.';}finally{discoveryBusy=false}}
+async function fetchMoreDiscovery(reset=false){if(discoveryBusy||(!reset&&!discoveryMore))return;discoveryBusy=true;if(reset){discoveryPage=0;discoveryMore=true;discoveryResults=[];discoverySelected.clear()}const status=document.getElementById('discoveryStatus');if(status)status.textContent='Finding archival photographs…';const grid=document.getElementById('discoveryGrid');if(grid&&reset){grid.innerHTML='<div class="skeleton" style="height:230px"></div>'.repeat(6);}try{const next=discoveryPage+1;const r=await api('/discover?'+new URLSearchParams({q:discoveryQuery,provider:discoveryProvider,event_id:discoveryEvent,collection_id:discoveryCollection,limit:12,page:next}));window.catalogLinks=r.catalog_links||[];window.lastProviderStatus=r.provider_status||[];const known=new Set(discoveryResults.map(x=>x.id));let fresh=r.results.filter(x=>!known.has(x.id));discoveryResults.push(...fresh);discoveryResults.sort((a,b)=>(!!b.preview_url)-(!!a.preview_url));discoveryPage=next;discoveryMore=!!r.has_more&&next<100;discoveryLoaded=true;if(state.page==='discover')renderDiscovery(document.getElementById('content'));const msg=document.getElementById('discoveryStatus');if(document.getElementById('catalogLinkBar'))document.getElementById('catalogLinkBar').innerHTML=(window.catalogLinks||[]).map(x=>`<a style="color:#91caff;font-size:12px;padding:6px;border:1px solid #345674;border-radius:7px" target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.name)} ↗</a>`).join('');if(msg)msg.textContent=discoveryResults.length+' relevant catalog leads · '+(r.excluded_low_relevance||0)+' filtered this page · Sources: '+r.live_catalogs.join(', ')+' · '+(r.errors.length?'Some sources unavailable: '+r.errors.join(', '):'Scroll to discover more.');}catch(e){const msg=document.getElementById('discoveryStatus');if(msg)msg.textContent='Catalog connection failed: '+e.message+' — check internet access and retry.';}finally{discoveryBusy=false}}
 function inspectDiscovery(i){const x=discoveryResults[i];const d=document.getElementById('detail');d.classList.remove('hidden');d.classList.add('open');d.innerHTML=`<button onclick="document.getElementById('detail').classList.remove('open')">✕ Close</button><div class="eyebrow" style="margin:18px 0">SOURCE LEAD — AUTHENTICITY UNVERIFIED</div><img class="preview" loading="eager" src="${esc(x.preview_url)}" alt="Catalog preview; resolution depends on source" style="cursor:zoom-in" onclick="openLightbox(this.src,'${esc(x.title)}','${esc(x.provider)}')"><h2>${esc(x.title)}</h2><p>${esc(x.provider)} · ${esc(x.captured_at||'Date not confirmed')}</p><p>Creator: ${esc(x.creator||'Unverified')}</p><p>Rights: ${esc(x.license||'Verify at source')}</p><p class="muted">Preview is a discovery lead. Original not downloaded; provenance and historical context require review.</p><p><a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">View original catalog record ↗</a></p><p><a href="${esc('https://web.archive.org/web/*/'+x.source_url)}" target="_blank" rel="noopener noreferrer">Find archived snapshots ↗</a></p><button onclick="searchRelated(${i})">✦ Find more like this</button><button onclick="toggleDiscovery(${i})">${discoverySelected.has(i)?'Remove selection':'Select for review'}</button>`}
 function searchRelated(i){const x=discoveryResults[i];discoveryQuery=x.title.replace(/\.(jpg|jpeg|png|tif|gif)$/i,'').replace(/[_-]/g,' ').slice(0,100);document.getElementById('detail').classList.remove('open');renderDiscovery(document.getElementById('content'));fetchMoreDiscovery(true)}
 function toggleDiscovery(i){if(discoverySelected.has(i))discoverySelected.delete(i);else if(discoverySelected.size<50)discoverySelected.add(i);else{alert('Select up to 50 per review batch');return}renderDiscovery(document.getElementById('content'));inspectDiscovery(i)}
@@ -967,6 +981,88 @@ async function deskLoadSaved() {
     const d = await api('/desk/derivatives?source=' + encodeURIComponent(deskSrc.source) + '&limit=12');
     el.innerHTML = (d.derivatives || []).map(x => `<div title="${esc(x.label)}"><a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.label)}"></a></div>`).join('');
   } catch (e) { el.innerHTML = ''; }
+}
+
+
+// WNE Studio — Video & Film workspace.
+// Shows registered videos with ffmpeg keyframes and searchable transcripts.
+let vidSearchCache = {};
+
+async function renderVideo(c) {
+  c.innerHTML = `<div class="gal-hero">
+      <div class="gal-hero-text">
+        <div class="eyebrow">STUDIO / VIDEO &amp; FILM</div>
+        <h1 class="gal-title">Video &amp; Film</h1>
+        <p class="gal-sub">Videos registered in the archive, keyframes extracted with ffmpeg, transcripts searchable with timestamps. Sources are read-only; only derived frames and metadata are stored.</p>
+      </div>
+      <div class="gal-actions"><span class="badge">READ-ONLY SOURCES</span></div>
+    </div>
+    <div class="vid-search">
+      <input id="vidQ" class="vid-q" placeholder="Search transcripts — e.g. Kennedy assassination, Dealey Plaza, documents…">
+      <button class="btn" id="vidQBtn">Search transcripts</button>
+    </div>
+    <div id="vidResults" class="vid-results"></div>
+    <div id="videoBody"><div class="notice">Loading videos…</div></div>`;
+  const q = document.getElementById('vidQ');
+  const go = () => videoSearchRun();
+  document.getElementById('vidQBtn').onclick = go;
+  q.onkeydown = e => { if (e.key === 'Enter') go(); };
+  await loadVideoList();
+}
+
+async function loadVideoList() {
+  const el = document.getElementById('videoBody');
+  if (!el) return;
+  try {
+    const d = await api('/video/catalog');
+    const list = d.videos || [];
+    if (!list.length) {
+      el.innerHTML = '<div class="empty"><h3>No videos registered yet</h3><p>Ingest a source video via <code>POST /api/video/ingest</code> (files under <code>/sources</code>), then extract keyframes.</p></div>';
+      return;
+    }
+    const details = await Promise.all(list.map(v => api('/video/' + v.id).catch(() => null)));
+    el.innerHTML = details.filter(Boolean).map(renderVideoCard).join('');
+  } catch (e) {
+    el.innerHTML = '<div class="notice">Could not load videos: ' + esc(e.message) + '</div>';
+  }
+}
+
+function renderVideoCard(v) {
+  const kfs = v.keyframes || [];
+  const tx = v.transcript || [];
+  const meta = [
+    v.event_id || '', (v.duration_s || 0).toFixed(1) + 's',
+    (v.width || '?') + '×' + (v.height || '?'),
+    (v.video_codec || '') + (v.audio_codec ? ' / ' + v.audio_codec : ''),
+    v.status || ''
+  ].filter(Boolean).join(' · ');
+  const strip = kfs.length
+    ? `<div class="vid-kf-strip">${kfs.map(k => `<a class="vid-kf" href="${esc(k.url)}" target="_blank" rel="noopener" title="${esc(k.kind + ' ' + k.timestamp)}"><img loading="lazy" src="${esc(k.url)}" alt="${esc(k.kind)} keyframe"><span>${esc(k.timestamp || '')}</span></a>`).join('')}</div>`
+    : '<div class="notice">No keyframes yet. Run keyframe extraction (POST /api/video/' + esc(v.id) + '/keyframes).</div>';
+  const seg = tx.length
+    ? `<div class="vid-tx"><div class="desk-group-title">Transcript (${tx.length} segments, ${esc(tx[0].source || 'import')})</div>${tx.slice(0, 8).map(s => `<div class="vid-seg"><span class="vid-ts">${esc(s.timestamp || '')}</span>${esc(s.text)}</div>`).join('')}</div>`
+    : '';
+  return `<div class="vid-card">
+    <div class="vid-head"><div><b>${esc(v.title)}</b><div class="vid-meta">${esc(meta)}</div></div>
+      <div class="badge">${kfs.length} keyframes · ${tx.length} transcript segments</div></div>
+    ${strip}${seg}
+  </div>`;
+}
+
+async function videoSearchRun() {
+  const q = document.getElementById('vidQ').value.trim();
+  const out = document.getElementById('vidResults');
+  if (q.length < 2) { out.innerHTML = ''; return; }
+  out.innerHTML = '<div class="notice">Searching…</div>';
+  try {
+    const d = await api('/video/search?q=' + encodeURIComponent(q));
+    const rows = d.results || [];
+    out.innerHTML = rows.length
+      ? rows.map(r => `<div class="vid-hit"><span class="vid-ts">${esc(r.timestamp || '')}</span> <b>${esc(r.title || '')}</b> — ${esc(r.text || '')}</div>`).join('')
+      : '<div class="notice">No transcript matches.</div>';
+  } catch (e) {
+    out.innerHTML = '<div class="notice">Search failed: ' + esc(e.message) + '</div>';
+  }
 }
 
 </script>

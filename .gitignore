@@ -23,3 +23,7 @@ data/archive.sqlite3.pre_pathfix
 data/display_variants/
 backups/
 
+
+data/contact_sheets/
+data/video/
+samples/videos/

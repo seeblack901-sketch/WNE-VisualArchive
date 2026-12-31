@@ -1,0 +1,27 @@
+{
+  "schema": "wne.peers.v1",
+  "note": "Local WNE services the Visual Archive can probe. Read-only health checks; no writes.",
+  "peers": [
+    {
+      "id": "timeline",
+      "name": "WNE Timeline Engine",
+      "base_url": "http://127.0.0.1:18764",
+      "health": "/health",
+      "capabilities": "/capabilities"
+    },
+    {
+      "id": "article-finder",
+      "name": "WNE Article Finder API",
+      "base_url": "http://127.0.0.1:18889",
+      "health": "/health",
+      "capabilities": "/capabilities"
+    },
+    {
+      "id": "mission-control",
+      "name": "WNE Mission Control",
+      "base_url": "http://127.0.0.1:18888",
+      "health": "/health",
+      "capabilities": ""
+    }
+  ]
+}

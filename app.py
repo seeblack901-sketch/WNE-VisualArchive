@@ -3446,3 +3446,678 @@ def desk_derivative_delete(did:str):
     except OSError:
         pass
     return {'deleted': True, 'id': did, 'note': 'Only the derivative was removed; the source is untouched.'}
+
+
+# ============================================================================
+# Phase 2/4/5: processing jobs, contact sheets, readiness, OCR, video
+# ============================================================================
+import jobs as jobsmod
+import processing as procmod
+import video as videomod
+
+jobsmod.ensure_schema(DB)
+videomod.ensure_schema(DB)
+CONTACT_DIR = DATA / 'contact_sheets'; CONTACT_DIR.mkdir(parents=True, exist_ok=True)
+VIDEO_OUT = DATA / 'video'; VIDEO_OUT.mkdir(parents=True, exist_ok=True)
+app.mount('/sheets', StaticFiles(directory=CONTACT_DIR), name='sheets')
+app.mount('/video', StaticFiles(directory=VIDEO_OUT), name='video')
+
+with connect() as _c:
+    _c.executescript('''
+    CREATE TABLE IF NOT EXISTS contact_sheets(
+      id TEXT PRIMARY KEY, event_id TEXT, title TEXT, path TEXT,
+      count INTEGER, width INTEGER, height INTEGER, items_json TEXT, created_at TEXT);
+    CREATE TABLE IF NOT EXISTS ocr_results(
+      id TEXT PRIMARY KEY, source_path TEXT NOT NULL, source_sha256 TEXT NOT NULL,
+      engine TEXT, lang TEXT, text TEXT, chars INTEGER, created_at TEXT,
+      UNIQUE(source_path, source_sha256));
+    ''')
+
+SOURCE_ROOTS = ('static/gallery/', 'data/derivatives/', 'data/display_variants/', 'data/originals/')
+
+def _source_file(rel):
+    rel = (rel or '').replace('\\', '/').lstrip('/')
+    if '..' in rel.split('/') or not any(rel.startswith(p) for p in SOURCE_ROOTS):
+        raise HTTPException(400, 'Source must be a gallery image or derivative under the archive')
+    if rel.startswith('static/'):
+        base, sub = ROOT, rel
+    else:
+        base, sub = DATA, rel[len('data/'):]
+    p = (base / sub).resolve()
+    try:
+        p.relative_to(base.resolve())
+    except ValueError:
+        raise HTTPException(400, 'Invalid path')
+    if not p.is_file():
+        raise HTTPException(404, 'Source file not found')
+    return p, rel
+
+def _url_file(url):
+    """Map a served image URL back to the file on disk (or None)."""
+    url = (url or '').split('?')[0]
+    if url.startswith('/static/'):
+        base, rel = ROOT, url.lstrip('/')
+    elif url.startswith('/deriv/'):
+        base, rel = DATA, 'derivatives/' + url[len('/deriv/'):]
+    elif url.startswith('/desk/'):
+        base, rel = DATA, 'display_variants/' + url[len('/desk/'):]
+    else:
+        return None
+    p = (base / rel).resolve()
+    try:
+        p.relative_to(base.resolve())
+    except ValueError:
+        return None
+    return p if p.is_file() else None
+
+# ---- job handlers -----------------------------------------------------------
+
+def _job_contact_sheet(payload, progress):
+    event_id = str(payload.get('event_id') or '')
+    meta = _gallery_meta(event_id)
+    if not meta:
+        raise ValueError('Unknown event: %s' % event_id)
+    data = _gallery_load()
+    photos = sorted(data.get(event_id) or [], key=lambda i: -(i.get('megapixels') or 0))
+    max_photos = max(1, min(int(payload.get('max_photos') or 24), 60))
+    photos = photos[:max_photos]
+    items = []
+    for ph in photos:
+        f = _url_file(ph.get('thumb')) or _url_file(ph.get('full'))
+        if f:
+            items.append({'file': f, 'caption': ph.get('caption') or ''})
+    if not items:
+        raise ValueError('No images available for this event')
+    progress(0.15)
+    cid = uuid.uuid4().hex[:16]
+    title = payload.get('title') or (meta['name'] + ' - Contact Sheet')
+    subtitle = payload.get('subtitle') or 'Curated picks and quality-gated catalogue derivatives'
+    filename = '%s-%s.jpg' % (event_id, cid)
+    footer = 'WNE Visual Archive - %s - %d images - %s' % (meta['name'], len(items), now()[:10])
+    res = procmod.build_contact_sheet(items, CONTACT_DIR / filename, title=title, subtitle=subtitle,
+                                      footer=footer, columns=payload.get('columns') or 4,
+                                      cell=payload.get('cell') or 340, max_photos=max_photos)
+    progress(0.95)
+    with connect() as c:
+        c.execute("INSERT INTO contact_sheets(id,event_id,title,path,count,width,height,items_json,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                  (cid, event_id, title, filename, res['count'], res['width'], res['height'],
+                   json.dumps(res['captions']), now()))
+    return {'id': cid, 'event_id': event_id, 'title': title, 'url': '/sheets/' + filename,
+            'count': res['count'], 'width': res['width'], 'height': res['height']}
+
+def _job_ocr(payload, progress):
+    p, rel = _source_file(payload.get('source') or '')
+    lang = (payload.get('lang') or 'eng').strip() or 'eng'
+    progress(0.1)
+    res = procmod.ocr_image(p, lang=lang)
+    if not res.get('ok'):
+        raise RuntimeError(res.get('error') or 'OCR failed')
+    progress(0.9)
+    sha = videomod.sha256_file(p)
+    oid = uuid.uuid4().hex[:16]
+    with connect() as c:
+        old = c.execute('SELECT id FROM ocr_results WHERE source_path=? AND source_sha256=?', (rel, sha)).fetchone()
+        if old:
+            oid = old['id']
+            c.execute('UPDATE ocr_results SET engine=?, lang=?, text=?, chars=?, created_at=? WHERE id=?',
+                      (res['engine'], lang, res['text'], res['chars'], now(), oid))
+        else:
+            c.execute('INSERT INTO ocr_results(id,source_path,source_sha256,engine,lang,text,chars,created_at) VALUES(?,?,?,?,?,?,?,?)',
+                      (oid, rel, sha, res['engine'], lang, res['text'], res['chars'], now()))
+    return {'id': oid, 'source': rel, 'chars': res['chars'], 'engine': res['engine'],
+            'preview': res['text'][:300]}
+
+def _job_video_probe(payload, progress):
+    roots = videomod.source_roots(ROOT, DATA)
+    p = videomod.resolve_video_path(payload.get('path') or '', roots)
+    progress(0.1)
+    ok, data, err = videomod.probe_video(p)
+    if not ok:
+        raise RuntimeError('ffprobe: ' + (err or 'failed'))
+    s = videomod.summarize_probe(data)
+    progress(0.5)
+    sha = payload.get('sha256') or videomod.sha256_file(p)
+    vid = uuid.uuid4().hex[:16]
+    event_id = payload.get('event_id') or 'jfk'
+    title = (payload.get('title') or p.name)[:300]
+    rights = payload.get('rights') or 'unknown'
+    with connect() as c:
+        row = c.execute('SELECT id FROM videos WHERE source_path=?', (str(p),)).fetchone()
+        if row:
+            vid = row['id']
+            c.execute("""UPDATE videos SET event_id=?, title=?, source_sha256=?, bytes=?, duration_s=?,
+                         width=?, height=?, fps=?, video_codec=?, audio_codec=?, probe_json=?,
+                         rights=COALESCE(NULLIF(?,''),rights), updated_at=? WHERE id=?""",
+                      (event_id, title, sha, s['bytes'], s['duration_s'], s['width'], s['height'], s['fps'],
+                       s['video_codec'], s['audio_codec'], json.dumps(data), rights, now(), vid))
+        else:
+            c.execute("""INSERT INTO videos(id,event_id,title,source_path,source_sha256,bytes,duration_s,
+                         width,height,fps,video_codec,audio_codec,probe_json,rights,authenticity_lane,status,
+                         created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                      (vid, event_id, title, str(p), sha, s['bytes'], s['duration_s'], s['width'], s['height'],
+                       s['fps'], s['video_codec'], s['audio_codec'], json.dumps(data), rights,
+                       'unverified', 'probed', now(), now()))
+    progress(0.9)
+    return {'video_id': vid, 'title': title, 'source_path': str(p), 'sha256': sha,
+            'duration_s': s['duration_s'], 'width': s['width'], 'height': s['height'], 'fps': s['fps'],
+            'video_codec': s['video_codec'], 'audio_codec': s['audio_codec'], 'bytes': s['bytes'],
+            'has_audio': s['has_audio']}
+
+def _job_video_keyframes(payload, progress):
+    vid = payload.get('video_id') or ''
+    with connect() as c:
+        row = c.execute('SELECT * FROM videos WHERE id=?', (vid,)).fetchone()
+    if not row:
+        raise ValueError('Unknown video: %s' % vid)
+    src = Path(row['source_path'])
+    if not src.is_file():
+        raise ValueError('Source video file is not available: ' + str(src))
+    out_dir = VIDEO_OUT / vid
+    progress(0.05)
+    interval = float(payload.get('interval') if payload.get('interval') is not None else 10.0)
+    thr = float(payload.get('scene_threshold') if payload.get('scene_threshold') is not None else 0.30)
+    kw = int(payload.get('width') or 640)
+    res = videomod.extract_keyframes(src, out_dir, interval=interval, scene_threshold=thr, width=kw)
+    if not res['keyframes']:
+        raise RuntimeError('No keyframes extracted: ' + (res.get('error') or 'unknown error'))
+    progress(0.8)
+    with connect() as c:
+        c.execute('DELETE FROM video_keyframes WHERE video_id=?', (vid,))
+        for f in res['keyframes']:
+            fpath = Path(f['file'])
+            try:
+                with Image.open(fpath) as im:
+                    fw, fh = im.size
+            except Exception:
+                fw, fh = None, None
+            c.execute("""INSERT INTO video_keyframes(id,video_id,timestamp_s,kind,path,width,height,sha256,scene_score,created_at)
+                         VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                      (uuid.uuid4().hex[:16], vid, f['timestamp_s'], f['kind'], vid + '/' + fpath.name,
+                       fw, fh, videomod.sha256_file(fpath), f.get('scene_score') or 0, now()))
+        c.execute("UPDATE videos SET status='keyframes_ready', updated_at=? WHERE id=?", (now(), vid))
+    progress(1.0)
+    return {'video_id': vid, 'count': len(res['keyframes']), 'error': res.get('error') or ''}
+
+JOB_HANDLERS = {
+    'contact_sheet': _job_contact_sheet,
+    'ocr': _job_ocr,
+    'video_probe': _job_video_probe,
+    'video_keyframes': _job_video_keyframes,
+}
+
+@app.on_event('startup')
+def _start_job_worker():
+    if os.environ.get('WNE_DISABLE_JOB_WORKER') == '1':
+        return
+    jobsmod.start_worker(DB, JOB_HANDLERS, interval=1.5)
+
+@app.on_event('shutdown')
+def _stop_job_worker():
+    jobsmod.stop_worker()
+
+class JobRequest(BaseModel):
+    kind: str
+    payload: dict = {}
+
+@app.get('/api/jobs/kinds')
+def job_kinds():
+    return {'kinds': [
+        {'kind': 'contact_sheet', 'description': 'Render a contact sheet from an event gallery'},
+        {'kind': 'ocr', 'description': 'OCR a gallery or derivative image with Tesseract'},
+        {'kind': 'video_probe', 'description': 'Probe a source video with ffprobe and register it'},
+        {'kind': 'video_keyframes', 'description': 'Extract interval and scene-change keyframes with ffmpeg'},
+      ], 'ffmpeg': videomod.ffmpeg_available(), 'tesseract': procmod.tesseract_available()}
+
+@app.get('/api/jobs')
+def job_list(status:str='', kind:str='', limit:int=50):
+    return {'jobs': jobsmod.list_jobs(DB, status or None, kind or None, limit), 'counts': jobsmod.counts(DB)}
+
+@app.post('/api/jobs')
+def job_create(req: JobRequest, run_now: int = 0):
+    if req.kind not in JOB_HANDLERS:
+        raise HTTPException(400, 'Unknown job kind: ' + req.kind)
+    jid = jobsmod.enqueue(DB, req.kind, req.payload or {})
+    if run_now:
+        claimed = jobsmod.claim_specific(DB, jid)
+        if claimed:
+            jobsmod.run_job(DB, claimed, JOB_HANDLERS)
+    return jobsmod.get(DB, jid)
+
+@app.get('/api/jobs/{jid}')
+def job_get(jid:str):
+    job = jobsmod.get(DB, jid)
+    if not job:
+        raise HTTPException(404, 'Unknown job')
+    return job
+
+# ---- contact sheets ---------------------------------------------------------
+
+class ContactSheetRequest(BaseModel):
+    event_id: str
+    title: str = ''
+    subtitle: str = ''
+    columns: int = 4
+    cell: int = 340
+    max_photos: int = 24
+
+@app.post('/api/contact-sheets')
+def contact_sheet_create(req: ContactSheetRequest, run_now: int = 1):
+    if not _gallery_meta(req.event_id):
+        raise HTTPException(404, 'Unknown event')
+    jid = jobsmod.enqueue(DB, 'contact_sheet', req.model_dump())
+    if run_now:
+        claimed = jobsmod.claim_specific(DB, jid)
+        if claimed:
+            jobsmod.run_job(DB, claimed, JOB_HANDLERS)
+    job = jobsmod.get(DB, jid)
+    if job and job.get('status') == 'failed':
+        raise HTTPException(500, job.get('error') or 'Contact sheet failed')
+    return {'job': job, 'result': (job or {}).get('result')}
+
+@app.get('/api/contact-sheets')
+def contact_sheet_list(event_id:str='', limit:int=30):
+    limit = max(1, min(limit, 100))
+    with connect() as c:
+        if event_id:
+            rows = c.execute('SELECT * FROM contact_sheets WHERE event_id=? ORDER BY created_at DESC LIMIT ?', (event_id, limit)).fetchall()
+        else:
+            rows = c.execute('SELECT * FROM contact_sheets ORDER BY created_at DESC LIMIT ?', (limit,)).fetchall()
+    items = []
+    for r in rows:
+        d = dict(r)
+        d['url'] = '/sheets/' + (d.get('path') or '')
+        items.append(d)
+    return {'sheets': items, 'count': len(items)}
+
+@app.get('/api/contact-sheets/{cid}')
+def contact_sheet_get(cid:str):
+    with connect() as c:
+        row = c.execute('SELECT * FROM contact_sheets WHERE id=?', (cid,)).fetchone()
+    if not row:
+        raise HTTPException(404, 'Unknown contact sheet')
+    d = dict(row); d['url'] = '/sheets/' + (d.get('path') or '')
+    try:
+        d['captions'] = json.loads(d.pop('items_json') or '[]')
+    except ValueError:
+        d['captions'] = []
+    return d
+
+@app.delete('/api/contact-sheets/{cid}')
+def contact_sheet_delete(cid:str):
+    with connect() as c:
+        row = c.execute('SELECT path FROM contact_sheets WHERE id=?', (cid,)).fetchone()
+        if not row:
+            raise HTTPException(404, 'Unknown contact sheet')
+        c.execute('DELETE FROM contact_sheets WHERE id=?', (cid,))
+    try:
+        (CONTACT_DIR / (row['path'] or '')).unlink()
+    except OSError:
+        pass
+    return {'deleted': True, 'id': cid}
+
+# ---- OCR --------------------------------------------------------------------
+
+class OcrRequest(BaseModel):
+    source: str
+    lang: str = 'eng'
+
+@app.post('/api/ocr')
+def ocr_create(req: OcrRequest, run_now: int = 1):
+    _source_file(req.source)  # validate early
+    jid = jobsmod.enqueue(DB, 'ocr', {'source': req.source, 'lang': req.lang})
+    if run_now:
+        claimed = jobsmod.claim_specific(DB, jid)
+        if claimed:
+            jobsmod.run_job(DB, claimed, JOB_HANDLERS)
+    job = jobsmod.get(DB, jid)
+    if job and job.get('status') == 'failed':
+        raise HTTPException(500, job.get('error') or 'OCR failed')
+    return {'job': job, 'result': (job or {}).get('result')}
+
+@app.get('/api/ocr')
+def ocr_list(source:str='', limit:int=20):
+    limit = max(1, min(limit, 100))
+    with connect() as c:
+        if source:
+            rows = c.execute('SELECT id, source_path, source_sha256, engine, lang, chars, substr(text,1,300) AS preview, created_at FROM ocr_results WHERE source_path=? ORDER BY created_at DESC LIMIT ?', (source, limit)).fetchall()
+        else:
+            rows = c.execute('SELECT id, source_path, source_sha256, engine, lang, chars, substr(text,1,300) AS preview, created_at FROM ocr_results ORDER BY created_at DESC LIMIT ?', (limit,)).fetchall()
+    return {'results': [dict(r) for r in rows], 'count': len(rows)}
+
+@app.get('/api/ocr/{oid}')
+def ocr_get(oid:str):
+    with connect() as c:
+        row = c.execute('SELECT * FROM ocr_results WHERE id=?', (oid,)).fetchone()
+    if not row:
+        raise HTTPException(404, 'Unknown OCR result')
+    return dict(row)
+
+# ---- Event readiness --------------------------------------------------------
+
+READINESS_DIMENSIONS = [
+  ('photographs', 'Gallery photographs'),
+  ('documents', 'Articles / primary documents'),
+  ('case_records', 'Case records'),
+  ('claims', 'Claims tracked'),
+  ('quotes', 'Quotes'),
+  ('candidates', 'Review-queue leads'),
+  ('assets', 'Uploaded assets'),
+  ('videos', 'Videos'),
+  ('contact_sheets', 'Contact sheets'),
+  ('nexus', 'Nexus leads mapped'),
+  ('spatial', 'Spatial leads'),
+]
+
+@app.get('/api/events/{event_id}/readiness')
+def event_readiness(event_id:str):
+    """How much material this archive holds for one event. Not a completeness claim."""
+    meta = _gallery_meta(event_id)
+    if not meta:
+        raise HTTPException(404, 'Unknown event')
+    data = _gallery_load()
+    counts = {'photographs': len(data.get(event_id) or [])}
+    with connect() as c:
+        def one(sql, args=()):
+            try:
+                return c.execute(sql, args).fetchone()[0] or 0
+            except sqlite3.Error:
+                return 0
+        counts['documents'] = one('SELECT COUNT(*) FROM articles WHERE event_id=?', (event_id,))
+        counts['case_records'] = one('SELECT COUNT(*) FROM case_records WHERE event_id=?', (event_id,))
+        counts['claims'] = one('SELECT COUNT(*) FROM claims WHERE event_id=?', (event_id,))
+        counts['quotes'] = one('SELECT COUNT(*) FROM quotes WHERE event_id=?', (event_id,))
+        counts['candidates'] = one('SELECT COUNT(*) FROM candidates WHERE event_id=?', (event_id,))
+        counts['assets'] = one('SELECT COUNT(*) FROM assets WHERE event_id=?', (event_id,))
+        counts['videos'] = one('SELECT COUNT(*) FROM videos WHERE event_id=?', (event_id,))
+        counts['contact_sheets'] = one('SELECT COUNT(*) FROM contact_sheets WHERE event_id=?', (event_id,))
+        counts['nexus'] = one('SELECT COUNT(*) FROM nexus_events WHERE wne_event_id=?', (event_id,))
+        counts['spatial'] = one('SELECT COUNT(*) FROM spatial_leads WHERE event_id=?', (event_id,))
+    dims, present = [], 0
+    for key, label in READINESS_DIMENSIONS:
+        n = counts.get(key, 0)
+        ok = n > 0
+        present += 1 if ok else 0
+        dims.append({'key': key, 'label': label, 'count': n, 'present': ok})
+    total = len(READINESS_DIMENSIONS)
+    if present == 0:
+        level = 'empty'
+    elif present <= 2:
+        level = 'seed'
+    elif present <= 4:
+        level = 'developing'
+    elif present <= 6:
+        level = 'substantial'
+    else:
+        level = 'deep'
+    return {'event_id': event_id, 'name': meta['name'], 'year': meta['year'], 'category': meta['category'],
+            'level': level, 'dimensions_present': present, 'dimensions_total': total,
+            'dimensions': dims, 'gaps': [d['label'] for d in dims if not d['present']],
+            'note': 'Readiness counts material in this archive only; it does not claim the historical record is complete.'}
+
+# ---- Video / film intelligence ---------------------------------------------
+
+def _video_view(con, vid):
+    row = con.execute('SELECT * FROM videos WHERE id=?', (vid,)).fetchone()
+    if not row:
+        return None
+    d = dict(row)
+    try:
+        d['probe'] = json.loads(d.pop('probe_json') or '{}')
+    except ValueError:
+        d['probe'] = {}
+    frames = []
+    for r in con.execute('SELECT id, timestamp_s, kind, path, width, height, scene_score FROM video_keyframes WHERE video_id=? ORDER BY timestamp_s, kind', (vid,)):
+        f = dict(r)
+        f['url'] = '/video/' + (f.get('path') or '')
+        f['timestamp'] = procmod.fmt_timestamp(f.get('timestamp_s') or 0)
+        frames.append(f)
+    d['keyframes'] = frames
+    segs = [dict(r) for r in con.execute('SELECT id, start_s, end_s, text, speaker, source FROM video_transcripts WHERE video_id=? ORDER BY start_s LIMIT 1000', (vid,))]
+    for s in segs:
+        s['timestamp'] = procmod.fmt_timestamp(s.get('start_s') or 0)
+    d['transcript'] = segs
+    return d
+
+class VideoIngestRequest(BaseModel):
+    path: str
+    event_id: str = 'jfk'
+    title: str = ''
+    rights: Literal['unknown','public-domain','cc-by','cc-by-sa','permission','restricted'] = 'unknown'
+
+@app.get('/api/video/catalog')
+def video_catalog(event_id:str=''):
+    with connect() as c:
+        if event_id:
+            rows = c.execute('SELECT * FROM videos WHERE event_id=? ORDER BY created_at DESC', (event_id,)).fetchall()
+        else:
+            rows = c.execute('SELECT * FROM videos ORDER BY created_at DESC').fetchall()
+        items = []
+        for r in rows:
+            d = dict(r); d.pop('probe_json', None)
+            d['keyframe_count'] = c.execute('SELECT COUNT(*) FROM video_keyframes WHERE video_id=?', (d['id'],)).fetchone()[0]
+            d['transcript_segments'] = c.execute('SELECT COUNT(*) FROM video_transcripts WHERE video_id=?', (d['id'],)).fetchone()[0]
+            items.append(d)
+    return {'videos': items, 'count': len(items), 'ffmpeg': videomod.ffmpeg_available()}
+
+@app.get('/api/video/sources')
+def video_sources():
+    roots = videomod.source_roots(ROOT, DATA)
+    found, seen = [], set()
+    for r in roots:
+        try:
+            base = Path(r)
+            if not base.is_dir():
+                continue
+            for p in sorted(base.iterdir()):
+                if not p.is_file() or p.suffix.lower() not in videomod.VIDEO_EXT:
+                    continue
+                key = str(p.resolve())
+                if key in seen:
+                    continue
+                seen.add(key)
+                found.append({'path': str(p), 'name': p.name, 'bytes': p.stat().st_size, 'root': str(base)})
+        except OSError:
+            continue
+    with connect() as c:
+        registered = {r['source_path'] for r in c.execute('SELECT source_path FROM videos').fetchall()}
+    for f in found:
+        f['registered'] = f['path'] in registered
+    return {'sources': found, 'count': len(found), 'roots': [str(r) for r in roots if Path(r).is_dir()],
+            'ffmpeg': videomod.ffmpeg_available()}
+
+@app.post('/api/video/ingest')
+def video_ingest(req: VideoIngestRequest, run_now: int = 1):
+    if not _gallery_meta(req.event_id):
+        raise HTTPException(400, 'Unknown event_id')
+    roots = videomod.source_roots(ROOT, DATA)
+    try:
+        p = videomod.resolve_video_path(req.path, roots)
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(400, str(exc))
+    if not videomod.ffmpeg_available():
+        raise HTTPException(503, 'ffmpeg/ffprobe are not installed in this runtime')
+    jid = jobsmod.enqueue(DB, 'video_probe', {'path': str(p), 'event_id': req.event_id,
+                                              'title': req.title, 'rights': req.rights})
+    if run_now:
+        claimed = jobsmod.claim_specific(DB, jid)
+        if claimed:
+            jobsmod.run_job(DB, claimed, JOB_HANDLERS)
+    job = jobsmod.get(DB, jid)
+    if job and job.get('status') == 'failed':
+        raise HTTPException(500, job.get('error') or 'Video probe failed')
+    return {'job': job, 'result': (job or {}).get('result')}
+
+@app.post('/api/video/{vid}/keyframes')
+def video_keyframes(vid:str, run_now: int = 1, interval: float = 10.0, scene_threshold: float = 0.30, width: int = 640):
+    with connect() as c:
+        row = c.execute('SELECT id FROM videos WHERE id=?', (vid,)).fetchone()
+    if not row:
+        raise HTTPException(404, 'Unknown video')
+    if not videomod.ffmpeg_available():
+        raise HTTPException(503, 'ffmpeg is not installed in this runtime')
+    jid = jobsmod.enqueue(DB, 'video_keyframes', {'video_id': vid, 'interval': interval,
+                                                   'scene_threshold': scene_threshold, 'width': width})
+    if run_now:
+        claimed = jobsmod.claim_specific(DB, jid)
+        if claimed:
+            jobsmod.run_job(DB, claimed, JOB_HANDLERS)
+    job = jobsmod.get(DB, jid)
+    if job and job.get('status') == 'failed':
+        raise HTTPException(500, job.get('error') or 'Keyframe extraction failed')
+    return {'job': job, 'result': (job or {}).get('result')}
+
+class TranscriptRequest(BaseModel):
+    segments: list[dict] = []
+    srt: str = ''
+    vtt: str = ''
+    text: str = ''
+    source: str = 'import'
+
+@app.post('/api/video/{vid}/transcript')
+def video_transcript(vid:str, req: TranscriptRequest):
+    with connect() as c:
+        row = c.execute('SELECT id, duration_s FROM videos WHERE id=?', (vid,)).fetchone()
+        if not row:
+            raise HTTPException(404, 'Unknown video')
+        segs = []
+        if req.segments:
+            for s in req.segments:
+                if not isinstance(s, dict):
+                    continue
+                txt = str(s.get('text') or '').strip()
+                if not txt:
+                    continue
+                try:
+                    st = float(s.get('start_s') or 0)
+                    en = float(s.get('end_s') if s.get('end_s') is not None else st)
+                except (TypeError, ValueError):
+                    st, en = 0.0, 0.0
+                segs.append({'start_s': st, 'end_s': en, 'text': txt, 'speaker': str(s.get('speaker') or '')})
+        elif req.srt or req.vtt:
+            segs = procmod.parse_subtitles(req.srt or req.vtt)
+        if not segs and (req.text or '').strip():
+            segs = [{'start_s': 0.0, 'end_s': float(row['duration_s'] or 0),
+                     'text': req.text.strip(), 'speaker': ''}]
+        if not segs:
+            raise HTTPException(400, 'No transcript text supplied')
+        c.execute('DELETE FROM video_transcripts_fts WHERE rowid IN (SELECT rowid FROM video_transcripts WHERE video_id=?)', (vid,))
+        c.execute('DELETE FROM video_transcripts WHERE video_id=?', (vid,))
+        for s in segs:
+            tid = uuid.uuid4().hex[:16]
+            cur = c.execute('INSERT INTO video_transcripts(id,video_id,start_s,end_s,text,speaker,source,created_at) VALUES(?,?,?,?,?,?,?,?)',
+                            (tid, vid, s['start_s'], s['end_s'], s['text'], s['speaker'], req.source or 'import', now()))
+            c.execute('INSERT OR REPLACE INTO video_transcripts_fts(rowid, text, speaker) VALUES(?,?,?)',
+                      (cur.lastrowid, s['text'], s['speaker']))
+    return {'video_id': vid, 'segments': len(segs), 'source': req.source or 'import'}
+
+@app.get('/api/video/search')
+def video_search(q:str='', limit:int=25):
+    q = (q or '').strip()
+    if len(q) < 2:
+        return {'query': q, 'results': [], 'hint': 'Type at least 2 characters.'}
+    limit = max(1, min(limit, 100))
+    with connect() as c:
+        try:
+            phrase = '"%s"' % q.replace('"', '""')
+            rows = c.execute("""SELECT vt.video_id, vt.start_s, vt.end_s, vt.text, vt.speaker,
+                                       v.title, v.event_id
+                                FROM video_transcripts_fts f
+                                JOIN video_transcripts vt ON vt.rowid = f.rowid
+                                JOIN videos v ON v.id = vt.video_id
+                                WHERE video_transcripts_fts MATCH ? ORDER BY rank LIMIT ?""",
+                             (phrase, limit)).fetchall()
+        except sqlite3.Error:
+            like = '%' + q + '%'
+            rows = c.execute("""SELECT vt.video_id, vt.start_s, vt.end_s, vt.text, vt.speaker,
+                                       v.title, v.event_id
+                                FROM video_transcripts vt JOIN videos v ON v.id = vt.video_id
+                                WHERE vt.text LIKE ? LIMIT ?""", (like, limit)).fetchall()
+    results = []
+    for r in rows:
+        d = dict(r)
+        d['timestamp'] = procmod.fmt_timestamp(d.get('start_s') or 0)
+        results.append(d)
+    return {'query': q, 'results': results, 'count': len(results)}
+
+@app.get('/api/video/{vid}')
+def video_detail(vid:str):
+    with connect() as c:
+        d = _video_view(c, vid)
+    if not d:
+        raise HTTPException(404, 'Unknown video')
+    return d
+
+
+# ---- Cross-application peers (Phase 8) --------------------------------------
+# Read-only health probe of the other WNE services on this machine. The peer
+# list lives in peers.json so it can be updated without touching code.
+
+PEERS_FILE = ROOT / 'peers.json'
+
+def _peers_config():
+    try:
+        data = json.loads(PEERS_FILE.read_text(encoding='utf-8'))
+        return data.get('peers') or []
+    except (OSError, ValueError):
+        return []
+
+def _probe_json(url, timeout=3.5):
+    started = time.time()
+    try:
+        req = Request(url, headers={'User-Agent': 'wne-visual-archive/2.9 (health probe)'})
+        with urlopen(req, timeout=timeout) as r:
+            raw = r.read(200000)
+            try:
+                body = json.loads(raw.decode('utf-8', 'replace'))
+            except ValueError:
+                body = {'raw': raw[:200].decode('utf-8', 'replace')}
+            return {'ok': True, 'status': r.status, 'latency_ms': round((time.time() - started) * 1000, 1), 'body': body}
+    except HTTPError as e:
+        return {'ok': False, 'status': e.code, 'latency_ms': round((time.time() - started) * 1000, 1), 'error': 'HTTP %s' % e.code}
+    except Exception as e:  # noqa: BLE001 - URLError, timeout, socket errors
+        return {'ok': False, 'status': None, 'latency_ms': round((time.time() - started) * 1000, 1), 'error': str(e)[:160]}
+
+@app.get('/api/integration/peers')
+def integration_peers():
+    """Probe the configured WNE peer services (read-only)."""
+    out = []
+    for p in _peers_config():
+        base = (p.get('base_url') or '').rstrip('/')
+        entry = {'id': p.get('id'), 'name': p.get('name'), 'base_url': base}
+        if not base:
+            entry.update(reachable=False, error='no base_url')
+            out.append(entry)
+            continue
+        h = _probe_json(base + (p.get('health') or '/health'))
+        if not h.get('ok') and ('127.0.0.1' in base or 'localhost' in base):
+            # Inside Docker the host loopback is reachable as host.docker.internal
+            alt = base.replace('127.0.0.1', 'host.docker.internal').replace('localhost', 'host.docker.internal')
+            h2 = _probe_json(alt + (p.get('health') or '/health'))
+            if h2.get('ok'):
+                h = h2
+                base = alt
+                entry['via'] = 'host.docker.internal'
+        entry['reachable'] = bool(h.get('ok'))
+        entry['latency_ms'] = h.get('latency_ms')
+        if h.get('ok'):
+            body = h.get('body') or {}
+            entry['status'] = body.get('status') or body.get('ok')
+            entry['app_id'] = body.get('app_id') or body.get('id') or ''
+            entry['version'] = body.get('version') or ''
+            entry['health'] = body
+        else:
+            entry['error'] = h.get('error') or ('HTTP %s' % h.get('status'))
+        caps = p.get('capabilities')
+        if caps and entry['reachable']:
+            c = _probe_json(base + caps)
+            if c.get('ok'):
+                entry['capabilities'] = c.get('body')
+        out.append(entry)
+    return {'schema': 'wne.peer-health.v1', 'probed_at': now(), 'peers': out,
+            'reachable': sum(1 for x in out if x.get('reachable')), 'total': len(out),
+            'note': 'Read-only health probes. Unreachable peers are reported, not hidden.'}
+
+@app.get('/api/integration/peers/config')
+def integration_peers_config():
+    return {'schema': 'wne.peers.v1', 'peers': _peers_config(),
+            'note': 'Edit peers.json in the application root to add or change a peer.'}

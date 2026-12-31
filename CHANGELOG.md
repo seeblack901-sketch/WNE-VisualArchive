@@ -1,29 +1,50 @@
 # Changelog
 
-## 2.9.0 — build 2026-12-31 (Docker recovery + Image Desk + real JFK documents)
+## 2.9.0 — build 2026-12-31 (continued): jobs, contact sheets, readiness, OCR, video pipeline, peers
 
 ### Added
-- `desk.py` — Image Desk: 15 Pillow operations, 8 presets, recipe/reason/hash records,
-  `/api/desk/*` routes, Studio → Image Desk UI (nav regrouped into Explore / Collections /
-  Evidence / Studio / Geography / System).
-- `tests/test_desk.py` — source never modified, path escape rejected, recipe persisted.
-- `build/ingest_warren.py` — ingest the 14 Project Gutenberg Warren Commission hearing volumes
-  (public domain) into `articles` + FTS5 (60 articles total; ~26 MB text).
-- Docker runtime scripts: START/STOP/RESTART-DOCKER, STATUS, BACKUP/RESTORE-DATABASE, UPDATE.
-- Docs: README, ARCHITECTURE, STATUS, IMAGE-DESK, RIGHTS-AND-AUTHENTICITY, NEEDS, ROADMAP,
-  MISSION-CONTROL-HANDOFF, CHANGELOG.
+- `jobs.py` — durable SQLite job queue (`jobs` table, in-process worker thread, `run_now` mode,
+  running jobs re-queued on restart) + `tests/test_jobs.py`.
+- `processing.py` — contact-sheet renderer (Pillow), Tesseract OCR wrapper, SRT/VTT cue parser.
+- `video.py` — ffprobe summary, interval + scene-change keyframe extraction (ffmpeg `showinfo`
+  timestamps), allowed-root path resolution, schema for `videos`, `video_keyframes`,
+  `video_transcripts` (+ FTS5).
+- `app.py` — job API (`/api/jobs`, `/api/jobs/kinds`, `/api/jobs/{id}`); contact sheets
+  (`/api/contact-sheets`); OCR (`/api/ocr`); event readiness (`/api/events/{id}/readiness`);
+  video (`/api/video/catalog|sources|ingest|{id}|{id}/keyframes|{id}/transcript|search`);
+  peer probes (`/api/integration/peers`, `/api/integration/peers/config`).
+- `build/transcribe_video.py` — host faster-whisper transcription (ffmpeg f32le decode) → SRT and
+  optional POST to `/api/video/{id}/transcript`.
+- `peers.json` — peer registry (Timeline 18764, Article Finder 18889, Mission Control 18888).
+- Frontend: Studio → **Video & Film** page (keyframe strips, transcript, transcript search).
+- `samples/videos/` (4 JFK-related clips, 38 MB) mounted read-only at `/sources`.
+- Dockerfile installs `ffmpeg` and `tesseract-ocr`; copies `jobs.py processing.py video.py peers.json`.
+- Docs: INSTALLATION, DATABASE, CONNECTORS, VIDEO-PIPELINE, SOCIAL-MEDIA-INTEGRATION, SPATIAL-DATA.
+- Tests: `test_processing.py`, `test_jobs.py`, `test_ext_api.py`, `test_video.py` (suite 127 passed, 1 skipped).
 
 ### Fixed
-- Container now boots with a seeded volume (the old `wne-visarchive_va-data` volume was replaced
-  by `visual_archive_va-data`; DB + derivatives copied in).
-- `image_desk` derivative file paths migrated from absolute Windows paths to relative.
-- Broken derivatives (10, missing files) removed from DB; 102 usable derivatives remain.
-- Restored 42 tracked files that had been deleted from the working tree (docs, app-manifests,
-  qc_agent.py, link_registry.json, tests, featured covers), and unindexed the 302 stale
-  derivative-cache blobs.
+- `processing.parse_subtitles` lost `end_s` on SRT lines with a leading space before the right timestamp.
+- Contact sheet text is ASCII-normalised (Pillow default font lacks em-dash glyphs).
+- Transcript replace deletes old FTS rows; uses `INSERT OR REPLACE` for rowid safety.
+- Discovery page no longer overwrites the current workspace when its async fetch finishes after
+  the user navigated away (`state.page==='discover'` guard).
+- `BACKUP-DATABASE.bat` checkpoints WAL first; `RESTORE-DATABASE.bat` clears stale WAL/SHM.
+- Docker build crash from C: running out of space: freed pip cache (7 GB) and build cache (20 GB).
+
+### Data
+- 4 JFK-related videos registered, 80 keyframes, 1 real transcript (10 segments).
+- 3 contact sheets (jfk, uss-liberty, mlk). 1 OCR result (2,350 chars).
+- 17 jobs completed in the live DB.
+
+## 2.9.0 — build 2026-12-31 (server recovery + Image Desk + Warren corpus)
+- Docker runtime restored (container `wne-visarchive`, volume `visual_archive_va-data` seeded from native DB).
+- `desk.py` Image Desk, `/api/desk/*`, Studio nav regroup into workspaces, 4 tests.
+- 14 Warren Commission hearing volumes ingested (`build/ingest_warren.py`), FTS5.
+- Runtime .bat scripts; derivative paths migrated to relative; 10 broken derivatives removed.
+- Untracked runtime DB and derivative cache; restored 42 deleted tracked files.
 
 ## 2.9.0 — 2026-12-02 (Nexus map + crawler)
-- Nexus research map imported (230 events / 93 nodes / 47 relationships / 9 claims).
+- Nexus research map imported (230 / 93 / 47 / 9 / 197 rows).
 - Gallery crawler with QC gate and relevance gate; 131 keyword-noise derivatives purged.
 - Fixed duplicate top-level definitions that shadowed fixes.
 

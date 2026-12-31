@@ -18,8 +18,9 @@
 | Health | `GET /health` → `{"status":"ok","app_id":"wne-visual-archive","version":"2.9.0"}` |
 | Capabilities | `GET /capabilities` |
 | Integration ping | `GET /api/integration/ping` |
-| Manifest | `GET /api/manifest/download` |
-| API docs | OpenAPI at `/docs` (FastAPI built-in) and `api.md` |
+| Peer probes | `GET /api/integration/peers` |
+| Manifest | `GET /api/manifest/download` · `/api/integration/manifest` |
+| API docs | OpenAPI at `/docs` and `API.md` |
 
 ## Paths
 
@@ -29,60 +30,69 @@
 | Database | volume `visual_archive_va-data` → `/app/data/archive.sqlite3`; native copy `M:\WNE\Visual_Archive\data\archive.sqlite3` |
 | Derivatives (crawled) | volume `/app/data/derivatives` |
 | Image Desk outputs | volume `/app/data/display_variants` |
-| Static UI + curated gallery | baked into the image from `static/` |
+| Contact sheets | volume `/app/data/contact_sheets` |
+| Video keyframes/transcripts | volume `/app/data/video` + DB |
+| Video sources (read-only) | `M:\WNE\Visual_Archive\samples\videos` → `/sources` |
 | Repository | https://github.com/seeblack901-sketch/WNE-VisualArchive (branch `master`) |
-| Backups | `BACKUP-DATABASE.bat` → `M:\WNE\Visual_Archive\backups\` |
+| Backups | `M:\WNE\Visual_Archive\backups\` |
+| Coordination package | `10-PROJECTS\SyncRepo\services\visual-archive\` (Default Project) |
+| Shared handoff | `WNE_INTELLIGENCE_CORE\09_SHARED_WORKSPACE\HANDOFFS\WNE-H-00002_visual-archive-2026-12-31.md` |
 
 ## What Visual Archive provides
 
 - `GET /api/events` — 67 dossiers with 6 segments each (`/api/events/{id}/segments`)
-- `GET /api/atlas` — investigation atlas (8 groups, research leads)
-- `GET /api/dossiers/{id}`, `/api/export/dossier/{id}`, `/api/export/story-engine/{id}`, `/api/export/timeline/{id}`
-- `GET /api/gallery/events`, `/api/gallery/{event_id}`, `/api/gallery/search` — curated, QC-gated galleries
+- `GET /api/events/{id}/readiness` — readiness report (11 dimensions, level, gaps)
+- `GET /api/atlas`, `/api/dossiers/{id}`, `/api/export/{dossier|story-engine|timeline}/{id}`
+- `GET /api/gallery/events`, `/api/gallery/{event_id}`, `/api/gallery/search`
 - `GET /api/nexus/summary|events|graph|claims|tracker` — 230-event research map
-- `GET /api/case-records` — 31 structured case records (status labels)
-- `POST /api/leads/inbound` (Social Media Hunter / X Hunter / Montage Hunter / Scout Director) + `GET /api/leads/routing`
-- `GET /api/text/search`, `GET /api/text/stats`, `POST /api/text/ingest`, `POST /api/text/claims`, `GET /api/phrase-timeline`
-- `GET /api/desk/catalog`, `POST /api/desk/derive`, `GET /api/desk/derivatives` — Image Desk
-- `GET /api/discover` (LOC / Commons / Internet Archive), `GET /api/wayback/recover`, `GET /api/link-registry`
-- `GET /api/assets`, `POST /api/assets/upload`, `GET /api/events/{id}/collections`, `GET /api/spatial/*`
+- `GET /api/case-records` — 31 structured case records
+- `POST /api/leads/inbound` + `GET /api/leads/routing` (hunter lead contract)
+- `GET /api/text/search`, `/api/text/stats`, `POST /api/text/ingest`, `POST /api/text/claims`, `GET /api/phrase-timeline`
+- `GET /api/desk/catalog`, `POST /api/desk/derive`, `GET /api/desk/derivatives`
+- `GET /api/contact-sheets`, `POST /api/contact-sheets`
+- `POST /api/ocr`, `GET /api/ocr`
+- `GET /api/video/catalog|sources|search`, `POST /api/video/ingest`, `/api/video/{id}/keyframes|transcript`
+- `GET /api/jobs`, `/api/jobs/kinds`, `POST /api/jobs`, `GET /api/jobs/{id}`
+- `GET /api/discover`, `GET /api/wayback/recover`, `GET /api/link-registry`, `GET /api/providers/health`
+- `GET /api/integration/peers` — live status of Timeline (reachable 2.3), Article Finder (reachable 2.0), Mission Control (unreachable 2026-12-31)
 
 ## What Visual Archive needs
 
 | From | Need | Status |
 |---|---|---|
-| Mission Control | Register `visual-archive`; poll `/api/integration/ping` | open |
-| Social Media Hunter | Implement `contracts/lead-ingestion-v1` → POST `/api/leads/inbound` | contract exists, hunter not built |
-| Article Finder / Discovery | Share article images/docs; use the same `articles` schema | open |
+| Mission Control | Register `visual-archive`; poll `/health`; approve/defer LAN | open — peer not running at last probe |
+| Social Media Hunter | POST leads to `/api/leads/inbound` (contract in `SOCIAL-MEDIA-INTEGRATION.md`) | contract tested; hunter not built |
+| Article Finder | Share extracted images/text; agree image-to-article association (API currently read-only) | peer reachable; no data exchange yet |
+| Timeline Engine | Consume `/api/export/timeline/{id}` or supply dated events for photo dates | peer reachable; no data exchange yet |
 | Story Engine | Consume `/api/export/story-engine/{id}` | open |
-| Timeline Engine | Consume `/api/export/timeline/{id}` | open |
 | Relationship Nexus | Accept `nexus_nodes` / `nexus_edges` export | open |
-| Montage Hunter | Video assets/keyframes feed | not started |
-| Mission Control | Approve or defer LAN exposure (`0.0.0.0` + `X-WNE-Key`) | open |
+| Montage Hunter | Video clips/keyframes exchange | not started |
+| Operator | Storage for originals; decide LAN exposure; start Mission Control | open |
 
 ## Security posture
 
-- Loopback only. No public exposure. LAN requires explicit approval plus `X-WNE-Key` (not enforced yet).
+- Loopback only. LAN requires explicit approval plus `X-WNE-Key` (not enforced yet).
 - Non-root container user (uid 10001). No secrets in source control.
-- No automatic original downloads. Discovery metadata-only.
-- TLS verification always on for outbound calls (`WNE_CA_BUNDLE` for an intercepting proxy).
+- Discovery metadata-only; no automatic original downloads.
+- Video sources mounted read-only; originals never written.
+- TLS verification stays on for outbound calls (`WNE_CA_BUNDLE` to pin a CA).
 
 ## Restart / backup / recovery
 
 ```
 START-DOCKER.bat / STOP-DOCKER.bat / RESTART-DOCKER.bat / STATUS.bat
-BACKUP-DATABASE.bat → backups/archive-<date>.sqlite3
+BACKUP-DATABASE.bat → backups/archive-<date>.sqlite3   (tested; restores verified)
 RESTORE-DATABASE.bat backups/archive-<date>.sqlite3
 ```
-If the container is lost: `docker compose up -d --build` reboots from the volume; seeding the
-volume from the native DB is documented in DOCKER.md.
+If the container is lost: `docker compose up -d --build` reboots from the volume.
 
 ## Current limitations (honest)
 
-- No video processing yet (keyframes, scenes, transcripts).
-- No OCR.
-- No background job runner/scheduler; ingestion is script-driven.
-- The 230-event Nexus tracker shows almost no records located yet — that is the real work queue.
-- 16 of 67 archived events have galleries.
-- LAN auth not enforced.
-- Image Desk has no layers/compositing/subject masking.
+- Video transcription is a host script (faster-whisper); not in the container image.
+- No video upload endpoint (files via `samples/videos` or `data/videos`).
+- No layers/compositing/masks in the Image Desk.
+- No GIS ingestion or uncertainty-aware map rendering yet.
+- Social hunters do not exist as services yet.
+- Peers are probed (health/capabilities) but no peer exchange test has been performed.
+- 16 of 67 events have galleries; JFK is the deepest slice (24 photos, 60 articles, 4 videos, 1 contact sheet, 1 OCR result).
+- `app.py` monolith; job worker single-threaded in-process.
