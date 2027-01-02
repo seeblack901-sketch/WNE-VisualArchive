@@ -37,7 +37,7 @@ UPDATE.bat              :: git pull, rebuild, restart, health check
 | Jobs | durable queue + worker thread (`contact_sheet`, `ocr`, `video_probe`, `video_keyframes`, `commons_harvest`) · 37 done |
 | Sources | 68-entry link registry · 9 live discovery adapters: LOC, LOC Prints & Photographs, Wikimedia Commons (search + curated-category fallback), Openverse, Flickr feed, Internet Archive, Smithsonian Open Access, AIC, Cleveland · Commons category harvest |
 | Peers | Timeline Engine 2.3 and Article Finder 2.0 reachable via `/api/integration/peers`; Mission Control offline |
-| Tests | 136 passed, 1 skipped |
+| Tests | 142 passed, 1 skipped |
 
 ## Workspaces
 
@@ -58,6 +58,7 @@ UPDATE.bat              :: git pull, rebuild, restart, health check
 | [DOCKER.md](DOCKER.md) | Container runtime, volume, seeding, backup/restore, rebuilding |
 | [DATABASE.md](DATABASE.md) | Tables, FTS, backups, integrity notes |
 | [API.md](API.md) | Endpoint map |
+| [CITE.md](CITE.md) | WNE Cite — citation objects, formats, cite-check, Evidence Pack |
 | [CONNECTORS.md](CONNECTORS.md) | Discovery adapters, crawler, text connectors, peers, exports |
 | [IMAGE-DESK.md](IMAGE-DESK.md) | Treatment studio: operations, presets, API, guarantees |
 | [VIDEO-PIPELINE.md](VIDEO-PIPELINE.md) | Video probe, keyframes, transcripts, search, transcription script |

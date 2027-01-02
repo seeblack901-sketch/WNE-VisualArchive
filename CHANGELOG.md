@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.9.0 — build 2026-12-31 (WNE Cite — evidence-grade citations, Evidence Pack, KPI scoreboard)
+
+### Added
+- `cite.py` — citation id scheme `wne:va:<kind>:<id>`, Chicago / MLA / APA / WNE-script / credit-line /
+  permalink formatters, `cite_checks` table.
+- `/api/cite/{id}` (+ `?style=`), `/api/cite/{id}/formats`, `POST /api/cite/{id}/check`,
+  `GET /cite/{id}` (printable HTML citation card) — photos (derivative + local pick), quotes,
+  articles, claims, case records, nexus events, videos, keyframes.
+- `GET /api/evidence-pack/{event_id}?format=md|json` — claims, quotes with locators, photos with
+  rights/licence/source/cite id, articles, case records, videos, rights summary.
+- `GET /api/kpis` — scoreboard: events by readiness level (same 11 dimensions as readiness),
+  galleries, documents, quotes, claims, videos, keyframes, case records, nexus, jobs, cite checks,
+  live sources.
+- UI: gallery lightbox **❝ Cite this** modal (formats + copy + citation card + cite-check),
+  **Evidence pack ↗** button in gallery hero, **Scoreboard** panel on Health & Docs.
+- Gallery payloads now carry `cite_id`; crawled gallery items expose their derivative `id`.
+- `tests/test_cite.py` (6 tests) — suite 142 passed, 1 skipped.
+
+### Notes
+- Cite-check verifies source URL reachability (HTTP status) and local sha256 presence; no
+  automatic Wayback snapshot yet.
+
+## 2.9.0 — build 2026-12-31 (Gallery curation & framing pass)
+
 ## 2.9.0 — build 2026-12-31 (Gallery curation & framing pass)
 
 ### Fixed

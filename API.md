@@ -37,6 +37,12 @@ Base: `http://127.0.0.1:18904` (loopback). OpenAPI: `/docs`. All read routes are
 - `GET /api/discover?q=&provider=smart|all|<id>` — `provider_status` per source, `partial`, `catalog_links`
 - `POST /api/collections/scout/multi` — providers list extended to `locpictures`, `openverse`, `flickr`, `smithsonian`
 
+## WNE Cite
+- `GET /api/cite/{cite_id}` · `GET /api/cite/{cite_id}/formats` · `POST /api/cite/{cite_id}/check` · `GET /cite/{cite_id}` (HTML card)
+- `GET /api/evidence-pack/{event_id}?format=md|json` — event Evidence Pack
+- `GET /api/kpis` — scoreboard (readiness levels, galleries, jobs, cite checks)
+- Cite ids: `wne:va:<p|lp|v|k|q|a|c|cr|nx>:<id>` — see CITE.md
+
 ## Text layer
 - `GET /api/text/search?q=&type=` · `GET /api/text/stats` · `POST /api/text/ingest` · `POST /api/text/claims` · `GET /api/phrase-timeline`
 

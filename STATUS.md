@@ -50,6 +50,18 @@ CONNECTED, NOT VERIFIED · DISCOVERY ONLY · BLOCKED · NOT STARTED.
 | `media_pipeline._fetch` Retry-After cap | BUILT AND TESTED | found when a harvest job hung on a 429 header; capped at 15 s |
 | Registry | BUILT AND TESTED | 68 sources (added openverse, flickr-feed; loc-pictures marked live/api) |
 
+## WNE Cite (Phase 8)
+
+| Item | Class | Evidence |
+|---|---|---|
+| Citation objects + formats + `/cite/{id}` card | BUILT AND TESTED | 6 tests; live: photo `wne:va:lp:…` → Chicago/MLA/APA/WNE/credit/permalink; sha256 present |
+| Cite-check (`POST /api/cite/{id}/check`) | BUILT AND TESTED | local object → verified; URL check implemented (HTTP status) — no snapshot yet |
+| Evidence Pack (`/api/evidence-pack/{id}` md/json) | BUILT AND TESTED | JFK pack rendered; hero button |
+| KPI scoreboard (`/api/kpis`) + Health & Docs panel | BUILT AND TESTED | 67 events: 1 deep (JFK), 9 developing, 11 seed, 46 empty; 140 gallery photos; jobs 42 |
+| UI Cite modal in gallery lightbox | BUILT AND TESTED | browser screenshot |
+| Automatic Wayback snapshot on cite | NOT STARTED | `snapshot_url` column reserved |
+| Semantic/CLIP search | NOT STARTED | next in plan |
+
 ## Image Desk (Phase 3)
 
 | Item | Class |

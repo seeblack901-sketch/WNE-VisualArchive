@@ -17,7 +17,7 @@ COPY app.py event_collections.json event_sources.json investigation_atlas.json \
      link_registry.json schema_text_layer.sql lan_config.json nexus_seed.json peers.json commons_categories.json ./
 COPY static ./static
 COPY app-manifests ./app-manifests
-COPY qc_agent.py provenance_audit.py media_pipeline.py desk.py jobs.py processing.py video.py connectors.py ./
+COPY qc_agent.py provenance_audit.py media_pipeline.py desk.py jobs.py processing.py video.py connectors.py cite.py ./
 COPY build ./build
 COPY data/archive_map.json ./archive_map.json
 

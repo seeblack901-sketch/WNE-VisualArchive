@@ -1503,6 +1503,7 @@ def _gallery_load():
             if any(i.get('source_url') == r['source_url'] for i in bucket):
                 continue
             bucket.append({
+                'id': r['id'],
                 'caption': (r['title'] or 'Untitled')[:140],
                 'why': "Catalog lead from %s. Verify provenance and rights at source." % (r['provider'] or 'a catalog'),
                 'source_rel': '',
@@ -1638,6 +1639,14 @@ def gallery_event(event_id:str):
                 cases.append(dict(r))
     except sqlite3.Error:
         pass
+    for _p in photos:
+        _p['cite_id'] = citemod.make_id('p', _p['id']) if _p.get('id') else citemod.make_id('lp', hashlib.sha1((_p.get('thumb') or '').encode()).hexdigest()[:12])
+    for _a in articles:
+        _a['cite_id'] = citemod.make_id('a', _a['id'])
+    for _c in claims:
+        _c['cite_id'] = citemod.make_id('c', _c['id'])
+    for _cs in cases:
+        _cs['cite_id'] = citemod.make_id('cr', _cs['id'])
     return {**meta, 'photos': photos, 'photo_count': len(photos),
             'present_order': [p.get('thumb') for p in present],
             'articles': articles, 'claims': claims, 'case_records': cases,
@@ -4278,3 +4287,406 @@ with connect() as _gc:
         if _c not in _gcols:
             _gc.execute('ALTER TABLE media_derivatives ADD COLUMN %s %s' % (_c, _ddl))
     _gc.commit()
+
+
+# ============================================================================
+# WNE Cite — evidence-grade citations, Evidence Packs, KPI scoreboard
+# ============================================================================
+import cite as citemod
+import html as _html
+
+citemod.ensure_schema(DB)
+CITE_BASE = 'http://127.0.0.1:18904'
+_CITE_SHA = {}
+
+
+def _cite_sha(path):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return ''
+    key = (str(path), st.st_mtime_ns, st.st_size)
+    if key not in _CITE_SHA:
+        try:
+            _CITE_SHA[key] = citemod.sha256_file(path)
+        except OSError:
+            return ''
+    return _CITE_SHA[key]
+
+
+def _cite_event(event_id):
+    ev = next((e for e in EVENTS if e[0] == event_id), None)
+    return (ev[1], ev[2]) if ev else (event_id or '', '')
+
+
+def _cite_build(cid):
+    kind, raw = citemod.parse_cite_id(cid)
+    if not kind:
+        return None
+    base = {'schema': 'wne.citation.v1', 'id': cid, 'kind': citemod.KIND_NAMES.get(kind, kind),
+            'kind_code': kind, 'permalink': CITE_BASE + '/cite/' + cid, 'retrieved': citemod.now()[:10]}
+    with connect() as con:
+        if kind in ('p', 'lp'):
+            if kind == 'p':
+                r = con.execute('SELECT * FROM media_derivatives WHERE id=?', (raw,)).fetchone()
+                if not r:
+                    return None
+                ev_id = (r['collection'] or '').split('/')[0]
+                ev_name, ev_year = _cite_event(ev_id)
+                frow = con.execute('SELECT width, format, path FROM media_derivative_files WHERE derivative_id=? ORDER BY width DESC LIMIT 1', (raw,)).fetchone()
+                sha = ''
+                img_url = ''
+                if frow:
+                    pth = frow['path'] or ''
+                    cand = Path(pth) if pth.startswith('/') else (DATA / pth)
+                    if cand.is_file():
+                        sha = _cite_sha(cand)
+                    if frow['width'] is not None:
+                        img_url = CITE_BASE + '/deriv/%s/%d.%s' % (raw, frow['width'], frow['format'])
+                base.update({'title': r['title'] or 'Untitled', 'event_id': ev_id, 'event_name': ev_name, 'event_year': ev_year,
+                             'source_name': r['provider'] or '', 'source_url': r['source_url'] or '',
+                             'rights': r['rights'] or 'unknown', 'license': r['license'] or '',
+                             'creator': '', 'date': '', 'sha256': sha, 'width': r['width'], 'height': r['height'],
+                             'image_url': img_url, 'locator': {'type': 'image', 'width': r['width'], 'height': r['height']}})
+            else:
+                data = _gallery_load()
+                found = None
+                for ev_key, items in data.items():
+                    if ev_key.startswith('__') or not isinstance(items, list):
+                        continue
+                    for it in items:
+                        if hashlib.sha1((it.get('thumb') or '').encode()).hexdigest()[:12] == raw:
+                            found = (ev_key, it)
+                            break
+                    if found:
+                        break
+                if not found:
+                    return None
+                ev_id, it = found
+                ev_name, ev_year = _cite_event(ev_id)
+                full_rel = (it.get('full') or '').lstrip('/')
+                sha = _cite_sha(ROOT / full_rel) if full_rel else ''
+                base.update({'title': it.get('caption') or 'Untitled', 'event_id': ev_id, 'event_name': ev_name, 'event_year': ev_year,
+                             'source_name': it.get('source_name') or 'WNE local archive', 'source_url': it.get('source_url') or '',
+                             'rights': it.get('rights') or 'unknown', 'license': it.get('license') or '',
+                             'creator': it.get('creator') or '', 'date': it.get('date') or '', 'sha256': sha,
+                             'width': it.get('width'), 'height': it.get('height'),
+                             'image_url': (CITE_BASE + '/' + full_rel) if full_rel else '',
+                             'locator': {'type': 'image', 'width': it.get('width'), 'height': it.get('height')},
+                             'notes': it.get('why') or ''})
+        elif kind == 'v':
+            r = con.execute('SELECT * FROM videos WHERE id=?', (raw,)).fetchone()
+            if not r:
+                return None
+            ev_name, ev_year = _cite_event(r['event_id'] or '')
+            base.update({'title': r['title'] or 'Untitled', 'event_id': r['event_id'] or '', 'event_name': ev_name, 'event_year': ev_year,
+                         'source_name': 'local video source', 'source_url': '', 'rights': r['rights'] or 'unknown', 'license': '',
+                         'creator': '', 'date': '', 'sha256': r['source_sha256'] or '', 'duration_s': r['duration_s'],
+                         'locator': {'type': 'video', 'duration_s': r['duration_s']}})
+        elif kind == 'k':
+            r = con.execute("""SELECT k.*, v.title AS vtitle, v.event_id AS event_id FROM video_keyframes k
+                               JOIN videos v ON v.id = k.video_id WHERE k.id=?""", (raw,)).fetchone()
+            if not r:
+                return None
+            ev_name, ev_year = _cite_event(r['event_id'] or '')
+            ts = r['timestamp_s'] or 0
+            base.update({'title': '%s @ %s' % (r['vtitle'] or 'Video', procmod.fmt_timestamp(ts)),
+                         'event_id': r['event_id'] or '', 'event_name': ev_name, 'event_year': ev_year,
+                         'source_name': 'video keyframe', 'source_url': '', 'rights': 'unknown', 'license': '',
+                         'creator': '', 'date': '', 'sha256': r['sha256'] or '',
+                         'image_url': CITE_BASE + '/video/' + (r['path'] or ''),
+                         'locator': {'type': 'video_keyframe', 'timecode': procmod.fmt_timestamp(ts), 'seconds': ts,
+                                     'kind': r['kind'] or 'interval'}})
+        elif kind == 'q':
+            r = con.execute('SELECT * FROM quotes WHERE id=?', (raw,)).fetchone()
+            if not r:
+                return None
+            ev_name, ev_year = _cite_event(r['event_id'] or '')
+            art = con.execute('SELECT source_url, title, author, publication FROM articles WHERE id=?', (r['article_id'],)).fetchone() if r['article_id'] else None
+            base.update({'title': (r['text'] or '')[:160] or 'Quote', 'event_id': r['event_id'] or '', 'event_name': ev_name, 'event_year': ev_year,
+                         'source_name': (art['publication'] if art else '') or 'WNE text corpus',
+                         'source_url': (art['source_url'] if art else '') or '',
+                         'creator': r['speaker'] or '', 'date': '', 'rights': 'unknown', 'license': '', 'sha256': '',
+                         'locator': {'type': 'quote', 'locator': r['locator'] or '', 'page': r['page_ref'] or '', 'timecode': r['timecode'] or ''},
+                         'quote': r['text'] or '', 'speaker': r['speaker'] or ''})
+        elif kind == 'a':
+            r = con.execute('SELECT * FROM articles WHERE id=?', (raw,)).fetchone()
+            if not r:
+                return None
+            ev_name, ev_year = _cite_event(r['event_id'] or '')
+            base.update({'title': r['title'] or 'Untitled', 'event_id': r['event_id'] or '', 'event_name': ev_name, 'event_year': ev_year,
+                         'source_name': r['publication'] or '', 'source_url': r['source_url'] or '',
+                         'rights': r['rights_status'] or 'unknown', 'license': '', 'authenticity_lane': r['authenticity_lane'] or 'unverified',
+                         'creator': r['author'] or '', 'date': (r['published_at'] or '')[:10], 'sha256': r['text_hash'] or '',
+                         'locator': {'type': 'article', 'published_at': r['published_at'] or ''}})
+        elif kind == 'c':
+            r = con.execute('SELECT * FROM claims WHERE id=?', (raw,)).fetchone()
+            if not r:
+                return None
+            ev_name, ev_year = _cite_event(r['event_id'] or '')
+            base.update({'title': r['statement'] or '', 'event_id': r['event_id'] or '', 'event_name': ev_name, 'event_year': ev_year,
+                         'source_name': 'WNE claim register', 'source_url': '', 'rights': 'unknown', 'license': '',
+                         'creator': '', 'date': str(r['first_use_year']) if r['first_use_year'] else '', 'sha256': '',
+                         'locator': {'type': 'claim', 'status': r['status'] or '', 'origin_ref': r['origin_ref'] or ''}})
+        elif kind == 'cr':
+            r = con.execute('SELECT * FROM case_records WHERE id=?', (raw,)).fetchone()
+            if not r:
+                return None
+            ev_name, ev_year = _cite_event(r['event_id'] or '')
+            base.update({'title': r['name'] or '', 'event_id': r['event_id'] or '', 'event_name': ev_name, 'event_year': ev_year,
+                         'source_name': r['source'] or 'WNE case records', 'source_url': r['source_url'] or '',
+                         'rights': 'unknown', 'license': '', 'creator': '', 'date': r['years'] or '', 'sha256': '',
+                         'locator': {'type': 'case_record', 'status': r['status'] or '', 'years': r['years'] or ''}})
+        elif kind == 'nx':
+            r = con.execute('SELECT * FROM nexus_events WHERE id=?', (int(raw) if str(raw).isdigit() else raw,)).fetchone()
+            if not r:
+                return None
+            ev_id = r['wne_event_id'] or ''
+            ev_name, ev_year = _cite_event(ev_id)
+            base.update({'title': r['name'] or '', 'event_id': ev_id, 'event_name': ev_name, 'event_year': ev_year or r['year'] or '',
+                         'source_name': r['source'] or 'WNE Nexus', 'source_url': '', 'rights': 'unknown', 'license': '',
+                         'creator': '', 'date': r['year'] or '', 'sha256': '',
+                         'locator': {'type': 'nexus_event', 'region': r['region'] or '', 'year': r['year'],
+                                     'status': r['status'] or '', 'evidence_tier': r['evidence_tier'] or ''}})
+        else:
+            return None
+    base['formats'] = citemod.formats(base)
+    with connect() as c2:
+        ck = c2.execute('SELECT * FROM cite_checks WHERE cite_id=?', (cid,)).fetchone()
+    if ck:
+        base['verified'] = {'status': ck['status'], 'checked_at': ck['checked_at'], 'http_status': ck['http_status'],
+                            'detail': ck['detail'] or ''}
+    else:
+        base['verified'] = {'status': 'unchecked'}
+    return base
+
+
+def _cite_is_http(url):
+    return isinstance(url, str) and url.startswith(('http://', 'https://'))
+
+
+@app.get('/api/cite/{cite_id}')
+def cite_get(cite_id: str, style: str = ''):
+    c = _cite_build(cite_id)
+    if not c:
+        raise HTTPException(404, 'Unknown citation id')
+    if style:
+        return PlainTextResponse(c['formats'].get(style) or c['formats']['chicago'])
+    return c
+
+
+@app.get('/api/cite/{cite_id}/formats')
+def cite_formats(cite_id: str):
+    c = _cite_build(cite_id)
+    if not c:
+        raise HTTPException(404, 'Unknown citation id')
+    return {'id': cite_id, 'kind': c['kind'], 'formats': c['formats'], 'verified': c['verified']}
+
+
+@app.post('/api/cite/{cite_id}/check')
+def cite_check(cite_id: str):
+    c = _cite_build(cite_id)
+    if not c:
+        raise HTTPException(404, 'Unknown citation id')
+    url = c.get('source_url') or ''
+    status = 'no-url'
+    http_status = None
+    detail = ''
+    if _cite_is_http(url):
+        try:
+            req = Request(url, headers={'User-Agent': 'WNE-VisualArchive/2.9 (cite-check; https://github.com/seeblack901-sketch/WNE-VisualArchive)'})
+            with urlopen(req, timeout=12) as r:
+                http_status = r.status
+                status = 'verified' if 200 <= r.status < 400 else 'dead'
+                detail = 'content-type: ' + (r.headers.get('Content-Type', '') or '')[:60]
+        except HTTPError as exc:
+            http_status = exc.code
+            status = 'dead' if exc.code in (404, 410) else 'error'
+            detail = 'HTTP %d' % exc.code
+        except Exception as exc:  # noqa: BLE001
+            status = 'error'
+            detail = type(exc).__name__
+    elif c.get('sha256'):
+        status = 'verified'
+        detail = 'local object; sha256 ' + c['sha256'][:16]
+    checked_at = citemod.now()
+    with connect() as cc:
+        cc.execute("""INSERT INTO cite_checks(cite_id,url,checked_at,status,http_status,detail,snapshot_url)
+                      VALUES(?,?,?,?,?,?,?)
+                      ON CONFLICT(cite_id) DO UPDATE SET url=excluded.url, checked_at=excluded.checked_at,
+                      status=excluded.status, http_status=excluded.http_status, detail=excluded.detail,
+                      snapshot_url=excluded.snapshot_url""",
+                   (cite_id, url, checked_at, status, http_status, detail, ''))
+    return {'cite_id': cite_id, 'status': status, 'http_status': http_status, 'detail': detail, 'checked_at': checked_at}
+
+
+@app.get('/cite/{cite_id}')
+def cite_page(cite_id: str):
+    c = _cite_build(cite_id)
+    if not c:
+        raise HTTPException(404, 'Unknown citation')
+    f = c['formats']
+    esc = _html.escape
+    img = ('<img src="%s" alt="%s" style="max-width:100%%;max-height:60vh;border-radius:10px;background:#0e1116">'
+           % (esc(c['image_url']), esc((c.get('title') or '')[:80]))) if c.get('image_url') else ''
+    quote = ('<blockquote style="font-size:1.05rem;border-left:3px solid #c9a860;padding-left:14px;margin:0 0 8px">%s</blockquote><p style="color:#7a7466;margin-top:0">— %s</p>'
+             % (esc(c.get('quote', '')), esc(c.get('speaker', '')))) if c.get('quote') else ''
+    pairs = [('Kind', c.get('kind')), ('Event', c.get('event_name') or ''), ('Source', c.get('source_name') or ''),
+             ('Source URL', c.get('source_url') or '—'), ('Rights', c.get('rights') or ''), ('Licence', c.get('license') or '—'),
+             ('SHA-256', c.get('sha256') or '—'), ('Verified', (c.get('verified') or {}).get('status', 'unchecked')),
+             ('Locator', json.dumps(c.get('locator') or {}, ensure_ascii=False))]
+    rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (esc(k), esc(str(v))) for k, v in pairs)
+    fm = ''.join('<div style="margin:8px 0"><span style="display:block;font:600 10px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#8a7a55">%s</span><code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#f2ede0;padding:4px 6px;border-radius:4px;display:inline-block;word-break:break-all">%s</code></div>'
+                 % (esc(name), esc(f[key])) for name, key in (('Chicago', 'chicago'), ('MLA', 'mla'), ('APA', 'apa'),
+                                                              ('WNE script', 'wne'), ('Credit line', 'credit'), ('Permalink', 'permalink')))
+    page = """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s — WNE Cite</title><style>body{font-family:Georgia,'Times New Roman',serif;background:#f5f1e8;color:#1c1e22;margin:0;padding:32px;line-height:1.45}
+main{max-width:860px;margin:0 auto} .k{font:600 11px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#8a7a55}
+h1{font-size:30px;margin:.3em 0 .2em} .card{background:#fffdf7;border:1px solid #d8d2c2;border-radius:12px;padding:18px 20px;margin:16px 0}
+table{border-collapse:collapse;width:100%%} td{border-bottom:1px solid #ece6d6;padding:6px 4px;font-size:14px;vertical-align:top;word-break:break-all}
+td:first-child{color:#7a7466;width:120px} a{color:#8a5a12}</style></head><body><main>
+<div class="k">WNE Cite · evidence-grade citation</div><h1>%s</h1>
+<p><a href="/">← Visual Archive</a> · <a href="%s">API JSON</a></p>
+%s%s<div class="card"><table>%s</table></div>
+<div class="card"><div class="k" style="margin-bottom:6px">Cite this</div>%s</div>
+<p class="k">WNE Visual Archive · %s</p></main></body></html>""" % (
+        esc(c['title'][:60]), esc(c['title']), esc('/api/cite/' + cite_id), img, quote, rows, fm, esc(c['id']))
+    return HTMLResponse(page)
+
+
+# ---- Evidence Pack -----------------------------------------------------------
+
+def _photo_cite_id(p):
+    if p.get('id'):
+        return citemod.make_id('p', p['id'])
+    return citemod.make_id('lp', hashlib.sha1((p.get('thumb') or '').encode()).hexdigest()[:12])
+
+
+@app.get('/api/evidence-pack/{event_id}')
+def evidence_pack(event_id: str, format: str = 'md'):
+    meta = _gallery_meta(event_id)
+    if not meta:
+        raise HTTPException(404, 'Unknown event')
+    data = _gallery_load()
+    photos = data.get(event_id) or []
+    with connect() as c:
+        claims_l = [dict(r) for r in c.execute('SELECT id, statement, status, origin_ref, first_use_year, last_use_year FROM claims WHERE event_id=? ORDER BY rowid', (event_id,))]
+        quotes_l = [dict(r) for r in c.execute('SELECT id, speaker, text, locator, page_ref, timecode FROM quotes WHERE event_id=? ORDER BY rowid LIMIT 60', (event_id,))]
+        articles_l = [dict(r) for r in c.execute('SELECT id, title, publication, published_at, source_url, rights_status FROM articles WHERE event_id=? ORDER BY rowid LIMIT 40', (event_id,))]
+        cases_l = [dict(r) for r in c.execute('SELECT id, name, years, status, source, source_url FROM case_records WHERE event_id=? ORDER BY y0, name', (event_id,))]
+        vids_l = [dict(r) for r in c.execute('SELECT id, title, duration_s FROM videos WHERE event_id=? ORDER BY created_at', (event_id,))]
+    rights = {}
+    for p in photos:
+        r0 = (p.get('rights') or 'unknown').strip() or 'unknown'
+        rights[r0] = rights.get(r0, 0) + 1
+    pack = {'schema': 'wne.evidence-pack.v1', 'event': {'id': event_id, **meta}, 'generated': citemod.now()[:10],
+            'claims': claims_l, 'quotes': quotes_l, 'articles': articles_l, 'case_records': cases_l, 'videos': vids_l,
+            'photos': [{'cite_id': _photo_cite_id(p), 'caption': p.get('caption'), 'width': p.get('width'), 'height': p.get('height'),
+                        'rights': p.get('rights') or 'unknown', 'license': p.get('license') or '',
+                        'source_url': p.get('source_url') or '', 'source_name': p.get('source_name') or '',
+                        'origin': p.get('origin') or ''} for p in photos],
+            'rights_summary': rights}
+    if format == 'json':
+        return pack
+    L = ['# Evidence Pack — %s (%s)' % (meta['name'], meta.get('year') or ''), '',
+         '_WNE Visual Archive · evidence-pack v1 · generated %s_' % pack['generated'], '']
+    L.append('## Claims (%d)' % len(claims_l))
+    for c_ in claims_l:
+        L.append('- **%s** — %s%s  ' % (c_['status'], (c_['statement'] or '')[:320], (' · ' + c_['origin_ref']) if c_.get('origin_ref') else ''))
+        L.append('  `cite %s`' % citemod.make_id('c', c_['id']))
+    L.append('')
+    L.append('## Quotes (%d)' % len(quotes_l))
+    for q in quotes_l:
+        loc = q.get('locator') or q.get('page_ref') or q.get('timecode') or ''
+        L.append('- "%s" — %s%s · `cite %s`' % ((q['text'] or '')[:240], q.get('speaker') or 'unknown',
+                                                  (' (' + loc + ')') if loc else '', citemod.make_id('q', q['id'])))
+    L.append('')
+    L.append('## Photos (%d)' % len(photos))
+    for i, p in enumerate(photos, 1):
+        lic = p.get('license') or ''
+        rts = p.get('rights') or 'unknown'
+        L.append('%d. **%s** — %s×%s — rights: %s%s — %s — `cite %s`' % (
+            i, p.get('caption') or 'Untitled', p.get('width'), p.get('height'), rts,
+            (' (' + lic + ')') if lic and lic != rts else '', (p.get('source_url') or 'local archive'), _photo_cite_id(p)))
+    L.append('')
+    L.append('## Articles & documents (%d)' % len(articles_l))
+    for a in articles_l:
+        L.append('- %s%s%s — `cite %s`' % (a['title'] or 'Untitled', (' · ' + a['publication']) if a.get('publication') else '',
+                                           (' — ' + a['source_url']) if a.get('source_url') else '', citemod.make_id('a', a['id'])))
+    L.append('')
+    L.append('## Case records (%d)' % len(cases_l))
+    for cse in cases_l:
+        L.append('- **%s** (%s) — %s — %s — `cite %s`' % (cse['name'], cse.get('status') or 'unassessed', cse.get('years') or '',
+                                                         (cse.get('source') or '')[:80], citemod.make_id('cr', cse['id'])))
+    L.append('')
+    L.append('## Video (%d)' % len(vids_l))
+    for v in vids_l:
+        L.append('- %s (%.1fs) — `cite %s`' % (v['title'] or 'Untitled', v.get('duration_s') or 0, citemod.make_id('v', v['id'])))
+    L.append('')
+    L.append('## Rights summary')
+    for k, v in sorted(rights.items(), key=lambda x: -x[1]):
+        L.append('- %s: %d' % (k, v))
+    L.append('')
+    L.append('_Each cite id resolves at /cite/<id> and /api/cite/<id> (JSON, formats, cite-check)._')
+    return PlainTextResponse('\n'.join(L), media_type='text/markdown; charset=utf-8')
+
+
+# ---- KPI scoreboard ----------------------------------------------------------
+
+@app.get('/api/kpis')
+def kpis():
+    data = _gallery_load()
+    all_ev = {e[0] for e in EVENTS}
+    photo_events = {k: len(v) for k, v in data.items() if k in all_ev and isinstance(v, list) and v}
+    with connect() as c:
+        def one(sql, args=()):
+            try:
+                return c.execute(sql, args).fetchone()[0] or 0
+            except sqlite3.Error:
+                return 0
+        def ids(sql, args=()):
+            try:
+                return {r[0] for r in c.execute(sql, args).fetchall() if r[0]}
+            except sqlite3.Error:
+                return set()
+        arts = ids('SELECT DISTINCT event_id FROM articles')
+        claims_ev = ids('SELECT DISTINCT event_id FROM claims')
+        quotes_ev = ids('SELECT DISTINCT event_id FROM quotes')
+        cases_ev = ids('SELECT DISTINCT event_id FROM case_records')
+        vids_ev = ids('SELECT DISTINCT event_id FROM videos')
+        sp_ev = ids('SELECT DISTINCT event_id FROM spatial_leads')
+        nx_ev = ids("SELECT DISTINCT wne_event_id FROM nexus_events WHERE wne_event_id IS NOT NULL AND wne_event_id != ''")
+        cand_ev = ids('SELECT DISTINCT event_id FROM candidates')
+        asset_ev = ids('SELECT DISTINCT event_id FROM assets')
+        cs_ev = ids('SELECT DISTINCT event_id FROM contact_sheets')
+        jobs = {r['status']: r['n'] for r in c.execute('SELECT status, COUNT(*) n FROM jobs GROUP BY status')}
+        checks = {r['status']: r['n'] for r in c.execute('SELECT status, COUNT(*) n FROM cite_checks GROUP BY status')}
+    counts = {'empty': 0, 'seed': 0, 'developing': 0, 'substantial': 0, 'deep': 0}
+    for ev in all_ev:
+        # same 11 dimensions and thresholds as /api/events/{id}/readiness
+        present = sum([ev in photo_events, ev in arts, ev in cases_ev, ev in claims_ev, ev in quotes_ev,
+                       ev in cand_ev, ev in asset_ev, ev in vids_ev, ev in cs_ev, ev in nx_ev, ev in sp_ev])
+        if present == 0:
+            counts['empty'] += 1
+        elif present <= 2:
+            counts['seed'] += 1
+        elif present <= 4:
+            counts['developing'] += 1
+        elif present <= 6:
+            counts['substantial'] += 1
+        else:
+            counts['deep'] += 1
+    return {'schema': 'wne.visual-archive.kpis.v1', 'generated': citemod.now(),
+            'events': {'total': len(all_ev), **counts},
+            'depth_rule': 'same 11 dimensions as /api/events/{id}/readiness: 0 empty, <=2 seed, <=4 developing, <=6 substantial, 7+ deep',
+            'galleries': {'events': len(photo_events), 'photos': sum(photo_events.values())},
+            'with_documents': len(arts), 'with_case_records': len(cases_ev), 'with_videos': len(vids_ev),
+            'with_nexus_leads': len(nx_ev), 'with_spatial': len(sp_ev),
+            'text': {'articles': one('SELECT COUNT(*) FROM articles'), 'quotes': one('SELECT COUNT(*) FROM quotes'),
+                     'claims': one('SELECT COUNT(*) FROM claims')},
+            'videos': one('SELECT COUNT(*) FROM videos'), 'keyframes': one('SELECT COUNT(*) FROM video_keyframes'),
+            'transcript_segments': one('SELECT COUNT(*) FROM video_transcripts'),
+            'cases': one('SELECT COUNT(*) FROM case_records'), 'nexus_events': one('SELECT COUNT(*) FROM nexus_events'),
+            'image_desk': one('SELECT COUNT(*) FROM image_desk'),
+            'jobs': jobs, 'cite_checks': checks,
+            'sources_active': len([p for p in discovery_providers() if p.get('active')])}

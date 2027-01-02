@@ -293,10 +293,11 @@ else if(state.page==='ingest'){c.innerHTML=`<h2>Ingest Media</h2><p class="muted
 else c.innerHTML=`<div class="eyebrow">SYSTEM / HEALTH &amp; DOCS</div><h2>Health &amp; Docs</h2>
 <div class="panel"><b>What this build is</b><p>WNE Visual Archive 2.9.0 — a local, loopback-only visual evidence repository: 67 event dossiers, 19 curated galleries (272 photographs), a 230-event Nexus map, a searchable text corpus (incl. 14 Warren Commission hearing volumes), the Image Desk, contact sheets, OCR, a video/keyframe pipeline and a durable job queue.</p></div>
 <div class="panel"><b>Evidence discipline</b><p>Originals are never modified; every treatment is a labelled derivative with SHA-256 checks on the source. Rights and authenticity lanes are separate fields. Discovery is metadata-only: nothing is downloaded automatically. Unknown rights stay unknown.</p></div>
+<div class="panel" id="kpiPanel"><b>Scoreboard</b><p class="muted">Loading…</p></div>
 <div class="panel"><b>Live sources &amp; jobs</b><p id="aboutSources" class="muted">Loading…</p></div>
 <div class="panel" id="healthPanel"><b>Link and provider health</b><p class="muted">Loading…</p></div>
 <div class="panel"><b>Documentation</b><p class="muted">Docs live in the application folder: README, ARCHITECTURE, STATUS, INSTALLATION, DOCKER, DATABASE, API, CONNECTORS, IMAGE-DESK, VIDEO-PIPELINE, SOCIAL-MEDIA-INTEGRATION, SPATIAL-DATA, RIGHTS-AND-AUTHENTICITY, DEVELOPMENT-ROADMAP, CHANGELOG, NEEDS, MISSION-CONTROL-HANDOFF. OpenAPI: <a href="/docs" target="_blank" rel="noopener" style="color:var(--accent)">/docs ↗</a></p></div>`;
-  if(state.page==='about'){loadHealthPanel();loadAboutSources()}
+  if(state.page==='about'){loadHealthPanel();loadAboutSources();loadKpis()}
 }
 async function loadHealthPanel(){
  const el=document.getElementById('healthPanel');if(!el)return;
@@ -661,6 +662,7 @@ async function showGallery(eventId){
       </div>
       <div class="gal-actions">
         <button class="primary" onclick="startPresent()">▶ Present this event</button>
+        <button onclick="window.open('/api/evidence-pack/'+encodeURIComponent(eventId)+'?format=md','_blank')">Evidence pack ↗</button>
         <button onclick="nav('discover')">Search catalogs ↗</button>
         <button onclick="nav('collections')">Open event workspace →</button>
       </div>
@@ -690,7 +692,7 @@ function openGalleryPhoto(i){
   const meta = document.getElementById('lightboxMeta');
   img.src = p.full || p.thumb;
   img.alt = p.caption || '';
-  meta.innerHTML = `<b>${esc(p.caption||'')}</b><br><small>${p.width}×${p.height} · ${p.megapixels} MP · ${esc(p.origin||'archive')}${p.why?' · '+esc(p.why):''}</small>`;
+  meta.innerHTML = `<b>${esc(p.caption||'')}</b><br><small>${p.width}×${p.height} · ${p.megapixels} MP · ${esc(p.origin||'archive')}${p.why?' · '+esc(p.why):''}</small>` + (p.cite_id? `<div style="margin-top:8px"><button onclick="event.stopPropagation();showCite('${esc(p.cite_id)}')">❯ Cite this</button></div>`:'');
   box.classList.remove('hidden');
   document.body.style.overflow='hidden';
 }
@@ -1122,6 +1124,54 @@ async function renderSources(c){
     document.getElementById('srcRegistry').innerHTML = '<div class="src-section-title">Link registry <span class="badge">'+rs.length+' sources</span></div><input id="srcFilter" class="vid-q" placeholder="Filter sources by name, focus, id…" style="max-width:420px;margin-bottom:10px"><div class="eventlist" id="srcRegList">'+rs.map(s=>'<div class="event" data-src="'+esc((s.id+' '+s.name+' '+(s.focus||'')).toLowerCase())+'"><b>'+esc(s.name||s.id)+'</b> <small>'+esc(s.focus||'')+'</small><div style="margin-top:6px"><span class="badge">'+esc(s.health||s.mode||'')+'</span> <a target="_blank" rel="noopener" style="color:var(--accent)" href="'+esc(s.url||'#')+'">Open ↗</a> <span class="muted2">'+esc(s.id)+'</span></div></div>').join('')+'</div>';
     const f=document.getElementById('srcFilter'); if(f) f.oninput=()=>{const q=f.value.toLowerCase().trim(); document.querySelectorAll('#srcRegList .event').forEach(el=>{ el.style.display=(!q||el.dataset.src.indexOf(q)>=0)?'':'none'; });};
   }catch(e){ const el=document.getElementById('srcLive'); if(el) el.innerHTML='<div class="notice">Could not load sources: '+esc(e.message)+'</div>'; }
+}
+
+
+
+// --- WNE Cite (citation layer) ---
+let _citeBox = null;
+function copyText(t){ try{ navigator.clipboard.writeText(t); }catch(e){} }
+async function showCite(cid){
+  try{
+    const c = await api('/cite/' + encodeURIComponent(cid));
+    if(_citeBox){ _citeBox.remove(); _citeBox = null; }
+    const d = document.createElement('div');
+    d.id = 'citeModal';
+    d.style.cssText = 'position:fixed;inset:0;background:rgba(6,10,18,.82);z-index:1200;display:grid;place-items:center;padding:20px';
+    d.onclick = (e)=>{ if(e.target === d){ d.remove(); _citeBox = null; } };
+    const f = c.formats || {};
+    const rows = [['Chicago','chicago'],['MLA','mla'],['APA','apa'],['WNE script','wne'],['Credit line','credit'],['Permalink','permalink']].map(([n,k])=>{
+      const val = String(f[k] || '');
+      return `<div style="margin:8px 0"><div class="muted2" style="font-size:.64rem;text-transform:uppercase;letter-spacing:.1em">${n}</div><code style="font-size:.78rem;word-break:break-all;color:var(--text)">${esc(val)}</code> <button class="chip" onclick="copyText(this.dataset.t);this.textContent='copied';setTimeout(()=>this.textContent='copy',1200)" data-t="${esc(val)}">copy</button></div>`;
+    }).join('');
+    const v = c.verified || {};
+    d.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;max-width:640px;width:100%;max-height:86vh;overflow:auto">
+      <div class="eyebrow">WNE CITE · ${esc(c.kind||'')} · ${esc(c.event_name||'')}</div>
+      <h3 style="margin:6px 0 2px">${esc((c.title||'').slice(0,90))}</h3>
+      <div class="muted" style="font-size:.76rem">rights: ${esc(c.rights||'unknown')}${(c.license && c.license !== c.rights)?' · '+esc(c.license):''} · verified: ${esc(v.status||'unchecked')}${c.sha256?' · sha256 '+esc(c.sha256.slice(0,16))+'…':''}</div>
+      ${rows}
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="chip" href="/cite/${encodeURIComponent(c.id)}" target="_blank" rel="noopener" style="text-decoration:none">Open citation card ↗</a>
+        <button class="chip" onclick="checkCite('${esc(c.id)}', this)">Run cite-check</button>
+        <button class="chip" onclick="this.closest('#citeModal').remove()">Close</button>
+      </div></div>`;
+    document.body.appendChild(d); _citeBox = d;
+  }catch(e){ alert('Citation error: ' + e.message); }
+}
+async function checkCite(cid, btn){
+  try{ btn.textContent = 'checking…'; const r = await api('/cite/' + encodeURIComponent(cid) + '/check', {method:'POST'}); btn.textContent = 'cite-check: ' + r.status + (r.http_status ? ' (HTTP ' + r.http_status + ')' : ''); }
+  catch(e){ btn.textContent = 'check failed'; }
+}
+async function loadKpis(){
+  const el = document.getElementById('kpiPanel'); if(!el) return;
+  try{
+    const k = await api('/kpis'); const e = k.events || {}; const t = k.text || {};
+    const cells = [['Events', e.total], ['Deep', e.deep], ['Developing', e.developing], ['Seed', e.seed], ['Empty', e.empty],
+                   ['Gallery photos', (k.galleries||{}).photos], ['Documents', t.articles], ['Quotes', t.quotes], ['Claims', t.claims],
+                   ['Videos', k.videos], ['Keyframes', k.keyframes], ['Case records', k.cases], ['Nexus leads', k.nexus_events],
+                   ['Cite checks', Object.values(k.cite_checks||{}).reduce((a,b)=>a+b, 0)], ['Jobs done', (k.jobs||{}).done||0], ['Live sources', k.sources_active]];
+    el.innerHTML = '<b>Scoreboard</b><div class="stats">' + cells.map(([n,v])=>'<div class="stat"><small>' + esc(n) + '</small><strong>' + esc(String(v==null?0:v)) + '</strong></div>').join('') + '</div><p class="muted">' + esc(k.depth_rule||'') + '</p>';
+  }catch(err){ el.innerHTML = '<b>Scoreboard</b><p class="muted">Unavailable: ' + esc(err.message) + '</p>'; }
 }
 
 </script>
